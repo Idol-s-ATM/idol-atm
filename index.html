@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>偶像的ATM — 追星記帳本</title>
+  <meta name="theme-color" id="metaThemeColor" content="#181a1f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="偶像的ATM" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234c5361'/%3E%3Cpath d='M32 14l4.5 13.5L50 32l-13.5 4.5L32 50l-4.5-13.5L14 32l13.5-4.5z' fill='%23f4f6f8'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234c5361'/%3E%3Cpath d='M32 14l4.5 13.5L50 32l-13.5 4.5L32 50l-4.5-13.5L14 32l13.5-4.5z' fill='%23f4f6f8'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -281,6 +288,32 @@
       #filterDropdownGrid select {
         font-size: 14px !important;
         width: 100%;
+      }
+      #entryModal select, #entryModal input:not([type="checkbox"]):not([type="color"]):not([type="file"]), #entryModal textarea {
+        font-size: 14px !important;
+      }
+    }
+    @media (max-width: 639px) {
+      #viewSettings > div.settings-acc-collapsed > :not(:first-child) {
+        display: none !important;
+      }
+      #viewSettings > div.settings-acc-card > :first-child {
+        cursor: pointer;
+        user-select: none;
+      }
+      #viewSettings > div.settings-acc-collapsed > :first-child {
+        margin-bottom: 0 !important;
+      }
+      #viewSettings > div.settings-acc-card .settings-acc-chevron {
+        transition: transform 0.18s ease;
+      }
+      #viewSettings > div.settings-acc-collapsed .settings-acc-chevron {
+        transform: rotate(-90deg);
+      }
+    }
+    @media (min-width: 640px) {
+      .settings-acc-chevron {
+        display: none !important;
       }
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -601,7 +634,7 @@
             <span>每月追星預算 (TWD)</span>
           </h2>
           <div class="flex items-center gap-2">
-            <input id="settingBudget" type="number" min="0" step="500" class="focus-accent flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm tabular-nums" />
+            <input id="settingBudget" type="number" inputmode="decimal" min="0" step="500" class="focus-accent flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm tabular-nums" />
             <button id="btnSaveBudget" class="btn-accent px-4 py-2 rounded-xl text-sm font-semibold">儲存</button>
           </div>
         </div>
@@ -765,169 +798,176 @@
   </main>
 
   <!-- Add / Edit Entry Modal -->
-  <div id="entryModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
-    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 sticky top-0 bg-white rounded-t-2xl z-10">
-        <h3 id="modalTitle" class="text-base font-bold text-slate-900">新增追星紀錄</h3>
-        <button id="btnCloseModal" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500">
+  <div id="entryModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 modal-backdrop">
+    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 max-h-[94dvh] sm:max-h-[92vh] overflow-y-auto overflow-x-hidden">
+      <div class="flex items-center justify-between px-4 sm:px-5 py-3 sm:py-4 border-b border-slate-100 sticky top-0 bg-white rounded-t-2xl z-10">
+        <h3 id="modalTitle" class="text-sm sm:text-base font-bold text-slate-900">新增追星紀錄</h3>
+        <button id="btnCloseModal" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
-      <form id="entryForm" class="p-5 space-y-4">
+      <form id="entryForm" class="p-3.5 sm:p-5 space-y-3 sm:space-y-4">
         <input type="hidden" id="entryId" />
 
-        <!-- Status segmented selector -->
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1.5">選擇收支 / 付款狀態</label>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="statusPicker">
-            <button type="button" data-status="paid" class="status-opt py-2 px-2 rounded-xl border text-xs font-semibold transition">全額已付</button>
-            <button type="button" data-status="deposit" class="status-opt py-2 px-2 rounded-xl border text-xs font-semibold transition">已付訂金</button>
-            <button type="button" data-status="pending" class="status-opt py-2 px-2 rounded-xl border text-xs font-semibold transition">待付尾款</button>
-            <button type="button" data-status="income" class="status-opt py-2 px-2 rounded-xl border text-xs font-semibold transition">出售回血</button>
-          </div>
+        <!-- Mobile-only 2-tab switcher so form fits on one screen without scrolling -->
+        <div class="sm:hidden grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl text-xs font-medium">
+          <button type="button" data-modal-tab="basic" class="modal-tab-btn py-1.5 rounded-lg transition bg-white text-slate-900 shadow-sm font-semibold">基本資料</button>
+          <button type="button" data-modal-tab="extra" class="modal-tab-btn py-1.5 rounded-lg transition text-slate-500">代購・照片・備註</button>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <!-- Panel 1: Basic Info (always visible on desktop) -->
+        <div id="modalPanelBasic" class="space-y-2.5 sm:space-y-4">
           <div>
-            <label for="entryDate" class="block text-xs font-semibold text-slate-600 mb-1">日期</label>
-            <input id="entryDate" type="date" required class="focus-accent w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
-          </div>
-          <div>
-            <label for="entryPayment" class="block text-xs font-semibold text-slate-600 mb-1">選擇付款方式</label>
-            <select id="entryPayment" required class="focus-accent w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></select>
-          </div>
-        </div>
-
-        <div id="entryPaymentDetailWrap" class="hidden">
-          <label for="entryPaymentDetail" id="entryPaymentDetailLabel" class="block text-xs font-semibold text-slate-600 mb-1">付款備註</label>
-          <input id="entryPaymentDetail" type="text" list="paymentDetailDatalist" placeholder="" class="focus-accent w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
-          <datalist id="paymentDetailDatalist"></datalist>
-        </div>
-
-        <!-- Group & Member selectors -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
-            <label for="entryIdol" class="block text-xs font-semibold text-slate-600 mb-1">選擇團體</label>
-            <select id="entryIdol" required class="focus-accent w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></select>
-          </div>
-          <div>
-            <label for="entryMember" class="block text-xs font-semibold text-slate-600 mb-1">指定成員</label>
-            <select id="entryMember" class="focus-accent w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-          <div class="sm:col-span-2">
-            <label for="entryItem" class="block text-xs font-semibold text-slate-600 mb-1">品項名稱</label>
-            <input id="entryItem" type="text" required placeholder="例如：克拉盤、Weverse 特典小卡、手燈" class="focus-accent w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
-          </div>
-          <div>
-            <label for="entryCategory" class="block text-xs font-semibold text-slate-600 mb-1">選擇分類</label>
-            <select id="entryCategory" required class="focus-accent w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-3 gap-2.5">
-          <div>
-            <label for="entryCurrency" class="block text-xs font-semibold text-slate-600 mb-1">選擇幣別</label>
-            <select id="entryCurrency" class="focus-accent w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium"></select>
-          </div>
-          <div class="col-span-2">
-            <label for="entryAmount" class="block text-xs font-semibold text-slate-600 mb-1">商品 / 一次付款金額</label>
-            <input id="entryAmount" type="number" min="0" step="0.01" required placeholder="0" class="focus-accent w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm tabular-nums" />
-          </div>
-        </div>
-
-        <!-- Group Buy & Second Payment Section -->
-        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 space-y-3">
-          <div class="flex items-center gap-1.5 text-xs font-bold text-slate-700">
-            <i data-lucide="package" class="w-3.5 h-3.5 accent-text"></i>
-            <span>代購與二補資訊（選填）</span>
-          </div>
-          <div>
-            <label for="entryGroupBuyName" class="block text-[11px] font-semibold text-slate-500 mb-1">代購名稱</label>
-            <input id="entryGroupBuyName" type="text" list="groupBuyDatalist" placeholder="例如：小花代購、克拉 12 月通路團、梯子日專團..." class="focus-accent w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm" />
-            <datalist id="groupBuyDatalist"></datalist>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div>
-              <label for="entrySecondPayStatus" class="block text-[11px] font-semibold text-slate-500 mb-1">代購二補狀態</label>
-              <select id="entrySecondPayStatus" class="focus-accent w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm">
-                <option value="none">非代購 / 無二補</option>
-                <option value="pending">待二補（未付款）</option>
-                <option value="paid">已二補（計入總支出）</option>
-              </select>
-            </div>
-            <div>
-              <label for="entrySecondPayAmount" class="block text-[11px] font-semibold text-slate-500 mb-1">二補金額 (TWD)</label>
-              <input id="entrySecondPayAmount" type="number" min="0" step="1" placeholder="0" class="focus-accent w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm tabular-nums disabled:bg-slate-100 disabled:text-slate-400" />
+            <label class="block text-[11px] sm:text-xs font-semibold text-slate-600 mb-1 sm:mb-1.5">收支 / 付款狀態</label>
+            <div class="grid grid-cols-4 gap-1.5 sm:gap-2" id="statusPicker">
+              <button type="button" data-status="paid" class="status-opt py-1.5 sm:py-2 px-1 sm:px-2 rounded-xl border text-[11px] sm:text-xs font-semibold whitespace-nowrap transition">全額已付</button>
+              <button type="button" data-status="deposit" class="status-opt py-1.5 sm:py-2 px-1 sm:px-2 rounded-xl border text-[11px] sm:text-xs font-semibold whitespace-nowrap transition">已付訂金</button>
+              <button type="button" data-status="pending" class="status-opt py-1.5 sm:py-2 px-1 sm:px-2 rounded-xl border text-[11px] sm:text-xs font-semibold whitespace-nowrap transition">待付尾款</button>
+              <button type="button" data-status="income" class="status-opt py-1.5 sm:py-2 px-1 sm:px-2 rounded-xl border text-[11px] sm:text-xs font-semibold whitespace-nowrap transition">出售回血</button>
             </div>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 border-t border-slate-200/70">
-            <div>
-              <label for="entryItemStatus" class="block text-[11px] font-semibold text-slate-500 mb-1">商品狀態</label>
-              <select id="entryItemStatus" class="focus-accent w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm">
-                <option value="instock">現貨</option>
-                <option value="preorder">預購</option>
-              </select>
+
+          <div class="grid grid-cols-2 gap-2.5 sm:gap-3.5">
+            <div class="min-w-0">
+              <label for="entryDate" class="block text-[11px] sm:text-xs font-semibold text-slate-600 mb-1">日期</label>
+              <input id="entryDate" type="date" required class="focus-accent w-full min-w-0 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
             </div>
-            <div id="entryExpectedShipWrap" class="hidden">
-              <label for="entryExpectedShip" class="block text-[11px] font-semibold text-slate-500 mb-1">預計出貨時間</label>
-              <input id="entryExpectedShip" type="text" placeholder="例如：2027/02 下旬、2027 Q1" class="focus-accent w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm" />
+            <div class="min-w-0">
+              <label for="entryPayment" class="block text-[11px] sm:text-xs font-semibold text-slate-600 mb-1">付款方式</label>
+              <select id="entryPayment" required class="focus-accent w-full min-w-0 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></select>
             </div>
+          </div>
+
+          <div id="entryPaymentDetailWrap" class="hidden">
+            <label for="entryPaymentDetail" id="entryPaymentDetailLabel" class="block text-[11px] sm:text-xs font-semibold text-slate-600 mb-1">付款備註</label>
+            <input id="entryPaymentDetail" type="text" list="paymentDetailDatalist" placeholder="" class="focus-accent w-full min-w-0 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+            <datalist id="paymentDetailDatalist"></datalist>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 sm:gap-3.5">
+            <div class="min-w-0">
+              <label for="entryIdol" class="block text-[11px] sm:text-xs font-semibold text-slate-600 mb-1">選擇團體</label>
+              <select id="entryIdol" required class="focus-accent w-full min-w-0 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></select>
+            </div>
+            <div class="min-w-0">
+              <label for="entryMember" class="block text-[11px] sm:text-xs font-semibold text-slate-600 mb-1">指定成員</label>
+              <select id="entryMember" class="focus-accent w-full min-w-0 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3.5">
+            <div class="col-span-2 min-w-0">
+              <label for="entryItem" class="block text-[11px] sm:text-xs font-semibold text-slate-600 mb-1">品項名稱</label>
+              <input id="entryItem" type="text" required placeholder="例如：克拉盤、特典小卡" class="focus-accent w-full min-w-0 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+            </div>
+            <div class="min-w-0">
+              <label for="entryCategory" class="block text-[11px] sm:text-xs font-semibold text-slate-600 mb-1">分類</label>
+              <select id="entryCategory" required class="focus-accent w-full min-w-0 px-2 sm:px-3 py-1.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="min-w-0">
+              <label for="entryCurrency" class="block text-[11px] sm:text-xs font-semibold text-slate-600 mb-1">幣別</label>
+              <select id="entryCurrency" class="focus-accent w-full min-w-0 px-2 sm:px-2.5 py-1.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium"></select>
+            </div>
+            <div class="col-span-2 min-w-0">
+              <label for="entryAmount" class="block text-[11px] sm:text-xs font-semibold text-slate-600 mb-1">商品 / 一次付款金額</label>
+              <input id="entryAmount" type="number" inputmode="decimal" min="0" step="0.01" required placeholder="0" class="focus-accent w-full min-w-0 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm tabular-nums" />
+            </div>
+          </div>
+
+          <div class="px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2 text-xs">
+            <span id="entryPreviewLabel" class="text-slate-500">折合新台幣預估</span>
+            <span id="entryTwdPreview" class="text-sm font-bold text-slate-900 tabular-nums">$0 TWD</span>
           </div>
         </div>
 
-        <div class="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2 text-xs">
-          <span id="entryPreviewLabel" class="text-slate-500">折合新台幣預估</span>
-          <span id="entryTwdPreview" class="text-sm font-bold text-slate-900 tabular-nums">$0 TWD</span>
-        </div>
-
-        <!-- Catalog Auto-Match & Photo Upload -->
-        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
+        <!-- Panel 2: Extra Info (hidden on mobile until switched, always visible on desktop) -->
+        <div id="modalPanelExtra" class="hidden sm:block space-y-2.5 sm:space-y-4">
+          <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2.5 sm:space-y-3">
             <div class="flex items-center gap-1.5 text-xs font-bold text-slate-700">
-              <i data-lucide="image" class="w-3.5 h-3.5 accent-text"></i>
-              <span>周邊照片與圖鑑配對（選填）</span>
+              <i data-lucide="package" class="w-3.5 h-3.5 accent-text"></i>
+              <span>代購與二補資訊（選填）</span>
             </div>
-            <span id="catalogMatchBadge" class="hidden px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[10px] font-semibold text-emerald-700">已找到圖鑑</span>
-          </div>
-          <div class="flex items-start gap-3">
-            <button type="button" id="btnPreviewEntryPhoto" class="w-16 h-20 rounded-xl border border-dashed border-slate-200 bg-white overflow-hidden flex items-center justify-center shrink-0 text-slate-400 hover:border-slate-300 transition" title="點擊預覽照片">
-              <img id="entryPhotoPreviewImg" src="" alt="周邊預覽" class="hidden w-full h-full object-cover" />
-              <span id="entryPhotoPlaceholder" class="text-[10px] text-center px-1 leading-tight">無照片</span>
-            </button>
-            <div class="flex-1 min-w-0 space-y-2">
-              <div class="flex flex-wrap items-center gap-2">
-                <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition">
-                  <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                  <span>上傳周邊照片</span>
-                  <input id="entryPhotoInput" type="file" accept="image/*" class="hidden" />
-                </label>
-                <button type="button" id="btnRemoveEntryPhoto" class="hidden px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-600 text-xs font-medium text-slate-600 transition">移除照片</button>
+            <div>
+              <label for="entryGroupBuyName" class="block text-[11px] font-semibold text-slate-500 mb-1">代購名稱</label>
+              <input id="entryGroupBuyName" type="text" list="groupBuyDatalist" placeholder="例如：小花代購、克拉 12 月通路團..." class="focus-accent w-full min-w-0 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-white border border-slate-200 rounded-xl text-sm" />
+              <datalist id="groupBuyDatalist"></datalist>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="min-w-0">
+                <label for="entrySecondPayStatus" class="block text-[11px] font-semibold text-slate-500 mb-1">代購二補狀態</label>
+                <select id="entrySecondPayStatus" class="focus-accent w-full min-w-0 px-2 sm:px-3 py-1.5 sm:py-2 bg-white border border-slate-200 rounded-xl text-sm">
+                  <option value="none">非代購 / 無二補</option>
+                  <option value="pending">待二補（未付款）</option>
+                  <option value="paid">已二補（計入總支出）</option>
+                </select>
               </div>
-              <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-600 cursor-pointer select-none">
-                <input id="entrySaveToCatalog" type="checkbox" checked class="rounded border-slate-300" />
-                <span>自動收錄至「我的圖鑑」，下次輸入同名周邊自動配對</span>
-              </label>
-              <p class="text-[10px] text-slate-400 leading-relaxed">註：KOCA 目前未開放外部網頁直接串接圖鑑 API 或以圖搜圖，這裡會優先比對你的本地圖鑑庫，找不到時可直接上傳照片存於瀏覽器。</p>
+              <div class="min-w-0">
+                <label for="entrySecondPayAmount" class="block text-[11px] font-semibold text-slate-500 mb-1">二補金額 (TWD)</label>
+                <input id="entrySecondPayAmount" type="number" inputmode="decimal" min="0" step="1" placeholder="0" class="focus-accent w-full min-w-0 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-white border border-slate-200 rounded-xl text-sm tabular-nums disabled:bg-slate-100 disabled:text-slate-400" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 pt-1 border-t border-slate-200/70">
+              <div class="min-w-0">
+                <label for="entryItemStatus" class="block text-[11px] font-semibold text-slate-500 mb-1">商品狀態</label>
+                <select id="entryItemStatus" class="focus-accent w-full min-w-0 px-2 sm:px-3 py-1.5 sm:py-2 bg-white border border-slate-200 rounded-xl text-sm">
+                  <option value="instock">現貨</option>
+                  <option value="preorder">預購</option>
+                </select>
+              </div>
+              <div id="entryExpectedShipWrap" class="hidden min-w-0">
+                <label for="entryExpectedShip" class="block text-[11px] font-semibold text-slate-500 mb-1">預計出貨時間</label>
+                <input id="entryExpectedShip" type="text" placeholder="2027/02 下旬" class="focus-accent w-full min-w-0 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-white border border-slate-200 rounded-xl text-sm" />
+              </div>
             </div>
           </div>
-          <div id="catalogMatchBox" class="hidden pt-1 space-y-1.5">
-            <div class="text-[10px] font-semibold text-slate-500">符合的本地圖鑑（點擊套用照片）</div>
-            <div id="catalogMatchList" class="flex flex-wrap gap-1.5"></div>
+
+          <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 text-xs font-bold text-slate-700">
+                <i data-lucide="image" class="w-3.5 h-3.5 accent-text"></i>
+                <span>周邊照片與圖鑑配對（選填）</span>
+              </div>
+              <span id="catalogMatchBadge" class="hidden px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[10px] font-semibold text-emerald-700">已找到圖鑑</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <button type="button" id="btnPreviewEntryPhoto" class="w-14 h-16 sm:w-16 sm:h-20 rounded-xl border border-dashed border-slate-200 bg-white overflow-hidden flex items-center justify-center shrink-0 text-slate-400 hover:border-slate-300 transition" title="點擊預覽照片">
+                <img id="entryPhotoPreviewImg" src="" alt="周邊預覽" class="hidden w-full h-full object-cover" />
+                <span id="entryPhotoPlaceholder" class="text-[10px] text-center px-1 leading-tight">無照片</span>
+              </button>
+              <div class="flex-1 min-w-0 space-y-1.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <label class="cursor-pointer px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                    <span>上傳周邊照片</span>
+                    <input id="entryPhotoInput" type="file" accept="image/*" class="hidden" />
+                  </label>
+                  <button type="button" id="btnRemoveEntryPhoto" class="hidden px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-600 text-xs font-medium text-slate-600 whitespace-nowrap transition">移除照片</button>
+                </div>
+                <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-600 cursor-pointer select-none">
+                  <input id="entrySaveToCatalog" type="checkbox" checked class="rounded border-slate-300 shrink-0" />
+                  <span>自動收錄至「我的圖鑑」供下次自動配對</span>
+                </label>
+              </div>
+            </div>
+            <div id="catalogMatchBox" class="hidden pt-1 space-y-1.5">
+              <div class="text-[10px] font-semibold text-slate-500">符合的本地圖鑑（點擊套用照片）</div>
+              <div id="catalogMatchList" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+
+          <div>
+            <label for="entryNote" class="block text-[11px] sm:text-xs font-semibold text-slate-600 mb-1">備註（選填）</label>
+            <textarea id="entryNote" rows="2" placeholder="可填寫特典版本、匯款末五碼、寄送方式..." class="focus-accent w-full min-w-0 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm resize-none"></textarea>
           </div>
         </div>
 
-        <div>
-          <label for="entryNote" class="block text-xs font-semibold text-slate-600 mb-1">備註（選填）</label>
-          <textarea id="entryNote" rows="2" placeholder="可填寫特典版本、匯款末五碼、寄送方式..." class="focus-accent w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm resize-none"></textarea>
-        </div>
-
-        <div class="flex items-center justify-end gap-2 pt-2">
-          <button type="button" id="btnCancelModal" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50 transition">取消</button>
-          <button type="submit" class="btn-accent px-5 py-2 rounded-xl text-sm font-semibold">儲存紀錄</button>
+        <div class="flex items-center justify-end gap-2 pt-1 sm:pt-2">
+          <button type="button" id="btnCancelModal" class="flex-1 sm:flex-none px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50 transition">取消</button>
+          <button type="submit" class="flex-1 sm:flex-none btn-accent px-5 py-2 rounded-xl text-sm font-semibold">儲存紀錄</button>
         </div>
       </form>
     </div>
@@ -1034,6 +1074,11 @@
   <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2 transition">
     <span id="toastText"></span>
   </div>
+
+  <!-- Mobile Floating Action Button (Quick Add) -->
+  <button type="button" id="mobileFabAdd" aria-label="快速新增一筆" class="sm:hidden fixed right-4 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-30 w-12 h-12 rounded-full btn-accent shadow-xl flex items-center justify-center active:scale-95 transition">
+    <i data-lucide="plus" class="w-5 h-5"></i>
+  </button>
 
   <!-- Mobile Fixed Bottom Navigation -->
   <nav id="mobileBottomNav" class="sm:hidden fixed bottom-0 inset-x-0 z-30 grid grid-cols-3 gap-1 px-3 py-1.5" aria-label="手機版主選單">
@@ -1401,7 +1446,13 @@
       }
 
       function applyTheme() {
-        document.body.setAttribute("data-theme", state.theme || "plum_wine");
+        const activeThemeId = state.theme || "obsidian_dark";
+        document.body.setAttribute("data-theme", activeThemeId);
+        const metaTheme = document.getElementById("metaThemeColor");
+        if (metaTheme) {
+          const themeBgMap = { obsidian_dark: "#181a1f", plum_wine: "#f4f2f4", mist_slate: "#f2f4f4" };
+          metaTheme.setAttribute("content", themeBgMap[activeThemeId] || "#181a1f");
+        }
         applyBranding();
       }
 
@@ -1923,8 +1974,8 @@
               `).join("")}
             </div>
             <div class="flex gap-1.5 pt-1">
-              <input type="text" data-add-member-input="${i.id}" placeholder="新增成員名稱..." class="focus-accent flex-1 px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-xs" />
-              <button type="button" data-add-member-btn="${i.id}" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-medium transition">新增成員</button>
+              <input type="text" data-add-member-input="${i.id}" placeholder="新增成員名稱..." class="focus-accent flex-1 min-w-0 px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs" />
+              <button type="button" data-add-member-btn="${i.id}" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-medium whitespace-nowrap shrink-0 transition">新增成員</button>
             </div>
           </div>
         `).join("");
@@ -1981,7 +2032,7 @@
                 <span class="text-xs font-bold text-slate-700 tracking-[0.08em]" title="${escapeHtml(curMap[c])}">${escapeHtml(c)}</span>
               </div>
               <span class="text-xs font-medium text-slate-400 shrink-0">=</span>
-              <input type="number" step="0.0001" min="0.0001" data-rate-cur="${escapeHtml(c)}" value="${state.rates[c] ?? 1}" class="focus-accent flex-1 min-w-0 px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-sm tabular-nums text-right" />
+              <input type="number" inputmode="decimal" step="0.0001" min="0.0001" data-rate-cur="${escapeHtml(c)}" value="${state.rates[c] ?? 1}" class="focus-accent flex-1 min-w-0 px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-sm tabular-nums text-right" />
               <span class="text-[11px] font-semibold text-slate-500 tracking-[0.08em] shrink-0">TWD</span>
               <button type="button" data-del-cur="${escapeHtml(c)}" class="w-6 h-6 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center shrink-0 transition" title="移除幣別">×</button>
             </div>
@@ -2218,6 +2269,27 @@
         document.getElementById("photoLightbox").classList.remove("hidden");
       }
 
+      function setModalTab(tabName) {
+        const pBasic = document.getElementById("modalPanelBasic");
+        const pExtra = document.getElementById("modalPanelExtra");
+        if (pBasic && pExtra) {
+          pBasic.classList.toggle("hidden", tabName !== "basic");
+          pBasic.classList.add("sm:block");
+          pExtra.classList.toggle("hidden", tabName !== "extra");
+          pExtra.classList.add("sm:block");
+        }
+        document.querySelectorAll(".modal-tab-btn").forEach((btn) => {
+          const active = btn.dataset.modalTab === tabName;
+          btn.className = "modal-tab-btn py-1.5 rounded-lg transition " + (
+            active ? "bg-white text-slate-900 shadow-sm font-semibold" : "text-slate-500"
+          );
+        });
+      }
+
+      document.querySelectorAll(".modal-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setModalTab(btn.dataset.modalTab));
+      });
+
       function openEntryModal(entry = null) {
         populateModalSelects();
         const modal = document.getElementById("entryModal");
@@ -2281,6 +2353,7 @@
         syncEntryPhotoUI();
         refreshCatalogMatches();
         updateTwdPreview();
+        setModalTab("basic");
         modal.classList.remove("hidden");
       }
 
@@ -3330,6 +3403,39 @@
       document.getElementById("btnCloudPullNow").addEventListener("click", () => pullStateFromCloud(false));
 
       // Init
+      // Mobile Floating Action Button
+      const fabAdd = document.getElementById("mobileFabAdd");
+      if (fabAdd) fabAdd.addEventListener("click", () => openEntryModal(null));
+
+      // Mobile Settings Accordion (keeps desktop permanently expanded)
+      const settingsCards = Array.from(document.querySelectorAll("#viewSettings > div"));
+      settingsCards.forEach((card, idx) => {
+        const headerRow = card.firstElementChild;
+        if (!headerRow) return;
+        card.classList.add("settings-acc-card");
+        const titleEl = headerRow.matches("h2") ? headerRow : headerRow.querySelector("h2");
+        if (titleEl && !headerRow.querySelector(".settings-acc-chevron")) {
+          const chev = document.createElement("span");
+          chev.className = "settings-acc-chevron inline-flex items-center justify-center text-slate-400 ml-auto pl-2 shrink-0";
+          chev.innerHTML = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
+          if (headerRow.matches("h2")) {
+            headerRow.classList.add("w-full");
+            headerRow.appendChild(chev);
+          } else {
+            headerRow.appendChild(chev);
+          }
+        }
+        // Keep first card (主題/標題/預算/備份) & last card (雲端帳號同步) open by default on mobile
+        if (idx > 0 && idx < settingsCards.length - 1) {
+          card.classList.add("settings-acc-collapsed");
+        }
+        headerRow.addEventListener("click", (ev) => {
+          if (window.innerWidth >= 640) return;
+          if (ev.target.closest("button, a, input, select, label")) return;
+          card.classList.toggle("settings-acc-collapsed");
+        });
+      });
+
       renderAll();
       initSupabaseClient();
       if (!state.ratesLastUpdated || !state.ratesLastUpdated.startsWith(getTodayStr())) {
