@@ -599,9 +599,6 @@
               <span>匯入 JSON</span>
               <input id="inputImportJson" type="file" accept="application/json" class="hidden" />
             </label>
-            <button id="btnRestoreSample" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 transition">
-              載入範例資料
-            </button>
             <button id="btnClearAll" class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs sm:text-sm font-medium text-rose-600 transition">
               清空所有紀錄
             </button>
@@ -1130,9 +1127,6 @@
       }
 
       function makeDefaultState() {
-        const cur = getCurrentMonthStr();
-        const prev1 = shiftMonth(cur, -1);
-        const prev2 = shiftMonth(cur, -2);
         return {
           appTitle: "偶像的ATM",
           appSubtitle: "追星記帳・成員・代購二補管理",
@@ -1160,104 +1154,7 @@
             "機票住宿",
             "其他"
           ],
-          entries: [
-            {
-              id: "e1",
-              date: `${cur}-14`,
-              idolId: "bts",
-              member: "Jimin",
-              item: "SOLO 寫真集特裝版",
-              category: "官方周邊",
-              currency: "KRW",
-              amount: 42000,
-              payment: "轉帳/匯款", paymentDetail: "", itemStatus: "instock", expectedShip: "",
-              status: "paid",
-              groupBuyName: "阿米代購小團",
-              secondPayStatus: "paid",
-              secondPayAmount: 185,
-              note: "含 Weverse 特典明信片"
-            },
-            {
-              id: "e2",
-              date: `${cur}-10`,
-              idolId: "svt",
-              member: "WONWOO",
-              item: "克拉盤 + 通路特典卡",
-              category: "專輯",
-              currency: "TWD",
-              amount: 520,
-              payment: "轉帳/匯款", paymentDetail: "台新 Richart", itemStatus: "preorder", expectedShip: "2027/01 下旬",
-              status: "deposit",
-              groupBuyName: "克拉 12 月通路團",
-              secondPayStatus: "pending",
-              secondPayAmount: 120,
-              note: "已匯款本體，待國際運費二補"
-            },
-            {
-              id: "e3",
-              date: `${cur}-06`,
-              idolId: "ateez",
-              member: "SAN",
-              item: "日本巡迴周邊徽章",
-              category: "官方周邊",
-              currency: "JPY",
-              amount: 3800,
-              payment: "信用卡", paymentDetail: "國泰 CUBE", itemStatus: "preorder", expectedShip: "2027/02 中旬",
-              status: "pending",
-              groupBuyName: "梯子日專應援團",
-              secondPayStatus: "pending",
-              secondPayAmount: 150,
-              note: "預計月底到台補款"
-            },
-            {
-              id: "e4",
-              date: `${cur}-03`,
-              idolId: "svt",
-              member: "MINGYU",
-              item: "重複專卡出售",
-              category: "小卡 / 特典",
-              currency: "TWD",
-              amount: 320,
-              payment: "轉帳/匯款", paymentDetail: "", itemStatus: "instock", expectedShip: "",
-              status: "income",
-              groupBuyName: "",
-              secondPayStatus: "none",
-              secondPayAmount: 0,
-              note: "賣貨便已取貨"
-            },
-            {
-              id: "e5",
-              date: `${prev1}-21`,
-              idolId: "bts",
-              member: "Jung Kook",
-              item: "Weverse Membership 續會",
-              category: "會員 / Bubble",
-              currency: "KRW",
-              amount: 25000,
-              payment: "信用卡", paymentDetail: "", itemStatus: "instock", expectedShip: "",
-              status: "paid",
-              groupBuyName: "",
-              secondPayStatus: "none",
-              secondPayAmount: 0,
-              note: "數位會員"
-            },
-            {
-              id: "e6",
-              date: `${prev2}-15`,
-              idolId: "ateez",
-              member: "",
-              item: "全體回歸迷你專 PB 版",
-              category: "專輯",
-              currency: "TWD",
-              amount: 640,
-              payment: "超商貨到付款", paymentDetail: "", itemStatus: "instock", expectedShip: "",
-              status: "paid",
-              groupBuyName: "梯子小幫手團",
-              secondPayStatus: "paid",
-              secondPayAmount: 95,
-              note: "全專含海報"
-            }
-          ]
+          entries: []
         };
       }
 
@@ -3008,15 +2905,6 @@
           e.target.value = "";
         };
         reader.readAsText(file);
-      });
-
-      document.getElementById("btnRestoreSample").addEventListener("click", () => {
-        openConfirm("載入範例資料", "這會覆蓋目前的紀錄並還原為初始範例資料，確定繼續嗎？", () => {
-          state = makeDefaultState();
-          saveState();
-          renderAll();
-          showToast("已載入範例資料");
-        });
       });
 
       document.getElementById("btnClearAll").addEventListener("click", () => {
