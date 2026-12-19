@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234c5361'/%3E%3Cpath d='M32 14l4.5 13.5L50 32l-13.5 4.5L32 50l-4.5-13.5L14 32l13.5-4.5z' fill='%23f4f6f8'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -284,8 +284,94 @@
       padding-bottom: env(safe-area-inset-bottom);
     }
     @media (max-width: 639px) {
+      /* Centered calm editorial mobile header (Bear.saving style) */
+      header .header-inner {
+        height: auto !important;
+        padding-top: 14px !important;
+        padding-bottom: 12px !important;
+        justify-content: center !important;
+      }
+      #appHeaderTitle {
+        font-family: "Noto Serif TC", "PingFang TC", serif !important;
+        font-size: 1.55rem !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.02em !important;
+        text-align: center !important;
+      }
+      #appHeaderSubtitle {
+        display: block !important;
+        text-align: center !important;
+        margin-top: 3px !important;
+        font-size: 11px !important;
+        letter-spacing: 0.02em !important;
+      }
+      /* Softer airy card corners, Noto Serif TC title & top-right corner icon on mobile */
+      .kpi-card {
+        position: relative !important;
+        border-radius: 22px !important;
+        text-align: center !important;
+        padding: 20px 12px 15px !important;
+      }
+      .kpi-card > div:first-child {
+        justify-content: center !important;
+        margin-bottom: 6px !important;
+        padding-right: 0 !important;
+      }
+      .kpi-card > div:first-child > span:first-child {
+        font-family: "Noto Serif TC", "PingFang TC", serif !important;
+        letter-spacing: 0.02em !important;
+        font-size: 10.5px !important;
+        line-height: 1.3 !important;
+      }
+      .kpi-card > div:first-child > span:last-child {
+        position: absolute !important;
+        top: 9px !important;
+        right: 9px !important;
+        width: 22px !important;
+        height: 22px !important;
+        border-radius: 7px !important;
+      }
+      .kpi-card > div:first-child > span:last-child svg {
+        width: 12px !important;
+        height: 12px !important;
+      }
+      #filterBar, #viewSettings > div, #viewDashboard > div:not(.grid), #viewDashboard .grid > div {
+        border-radius: 22px !important;
+      }
+      #viewSettings > div {
+        padding: 16px 18px !important;
+      }
+      /* Remove boxy active border inside mobile bottom bar for cleaner native feel */
+      #mobileBottomNav .nav-tab.tab-active {
+        background-color: transparent !important;
+        border-color: transparent !important;
+        color: var(--accent-text) !important;
+      }
+      #mobileBottomNav {
+        font-family: "Noto Serif TC", "PingFang TC", serif !important;
+        padding-bottom: calc(8px + env(safe-area-inset-bottom)) !important;
+      }
+      #mobileBottomNav .nav-tab:not(.tab-active) {
+        color: var(--text-muted) !important;
+      }
+      h2, h3, #modalTitle {
+        font-family: "Noto Serif TC", "PingFang TC", serif !important;
+        letter-spacing: 0.015em !important;
+      }
+    }
+    @media (max-width: 639px) {
       select, input:not([type="checkbox"]):not([type="color"]):not([type="file"]), textarea {
         font-size: 16px !important;
+      }
+      input::placeholder,
+      textarea::placeholder {
+        font-size: 12px !important;
+        letter-spacing: 0.01em;
+      }
+      input::-webkit-input-placeholder,
+      textarea::-webkit-input-placeholder {
+        font-size: 12px !important;
+        letter-spacing: 0.01em;
       }
       #filterDropdownGrid select {
         font-size: 14px !important;
@@ -351,12 +437,12 @@
 <body data-theme="obsidian_dark" class="min-h-screen flex flex-col">
   <!-- Header -->
   <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <div class="header-inner max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl btn-accent flex items-center justify-center shadow-sm shrink-0">
+        <div class="hidden sm:flex w-9 h-9 rounded-xl btn-accent items-center justify-center shadow-sm shrink-0">
           <i data-lucide="sparkles" class="w-5 h-5"></i>
         </div>
-        <button type="button" id="btnQuickEditTitle" title="點擊修改標頭名稱" class="min-w-0 text-left group flex items-center gap-1.5 rounded-lg px-1 -mx-1 py-0.5 hover:bg-slate-100/70 transition">
+        <button type="button" id="btnQuickEditTitle" title="點擊修改標頭名稱" class="min-w-0 text-center sm:text-left group flex items-center justify-center sm:justify-start gap-1.5 rounded-lg px-1 -mx-1 py-0.5 hover:bg-slate-100/70 transition">
           <div class="min-w-0">
             <h1 id="appHeaderTitle" class="text-base sm:text-lg font-bold tracking-tight text-slate-900 truncate">偶像的ATM</h1>
             <p id="appHeaderSubtitle" class="text-[11px] text-slate-500 hidden sm:block leading-tight truncate">追星記帳・成員・代購二補管理</p>
@@ -381,8 +467,8 @@
         </button>
       </nav>
 
-      <!-- Right actions: Cloud Sync + Add button -->
-      <div class="flex items-center gap-2 shrink-0">
+      <!-- Right actions: Cloud Sync + Add button (hidden on mobile; lives in bottom tab bar) -->
+      <div class="hidden sm:flex items-center gap-2 shrink-0">
         <button type="button" id="btnOpenAuth" class="px-2.5 sm:px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 flex items-center gap-1.5 transition shrink-0" title="信箱雲端同步">
           <span id="headerSyncDot" class="w-2 h-2 rounded-full bg-slate-300 shrink-0"></span>
           <span id="headerSyncLabel" class="hidden md:inline max-w-[110px] truncate">登入同步</span>
@@ -1111,24 +1197,25 @@
     <span id="toastText"></span>
   </div>
 
-  <!-- Mobile Floating Action Button (Quick Add) -->
-  <button type="button" id="mobileFabAdd" aria-label="快速新增一筆" class="sm:hidden fixed right-4 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-30 w-12 h-12 rounded-full btn-accent shadow-xl flex items-center justify-center active:scale-95 transition">
-    <i data-lucide="plus" class="w-5 h-5"></i>
-  </button>
-
-  <!-- Mobile Fixed Bottom Navigation -->
-  <nav id="mobileBottomNav" class="sm:hidden fixed bottom-0 inset-x-0 z-30 grid grid-cols-3 gap-1 px-3 py-1.5" aria-label="手機版主選單">
-    <button type="button" data-tab="dashboard" class="nav-tab flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[11px] font-medium transition border border-transparent">
-      <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-      <span>總覽</span>
+  <!-- Mobile Fixed Bottom Navigation (Evenly spaced 4-slot bar with Noto Serif TC) -->
+  <nav id="mobileBottomNav" class="sm:hidden fixed bottom-0 inset-x-0 z-30 grid grid-cols-4 items-center px-3 pt-2 pb-2" aria-label="手機版主選單">
+    <button type="button" data-tab="dashboard" class="nav-tab flex flex-col items-center justify-center gap-1 py-1 rounded-xl text-[11px] font-medium transition border border-transparent">
+      <i data-lucide="wallet" class="w-5 h-5"></i>
+      <span class="leading-none tracking-[0.06em]">總覽</span>
     </button>
-    <button type="button" data-tab="ledger" class="nav-tab flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[11px] font-medium transition border border-transparent">
-      <i data-lucide="list" class="w-4 h-4"></i>
-      <span>明細</span>
+    <button type="button" data-tab="ledger" class="nav-tab flex flex-col items-center justify-center gap-1 py-1 rounded-xl text-[11px] font-medium transition border border-transparent">
+      <i data-lucide="receipt-text" class="w-5 h-5"></i>
+      <span class="leading-none tracking-[0.06em]">明細</span>
     </button>
-    <button type="button" data-tab="settings" class="nav-tab flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[11px] font-medium transition border border-transparent">
-      <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
-      <span>設定</span>
+    <button type="button" id="mobileFabAdd" aria-label="新增記帳" class="flex flex-col items-center justify-center gap-1 py-0.5 active:scale-95 transition">
+      <span class="w-9 h-9 rounded-full btn-accent shadow-sm flex items-center justify-center">
+        <i data-lucide="plus" class="w-5 h-5"></i>
+      </span>
+      <span class="text-[11px] font-semibold text-slate-700 leading-none tracking-[0.06em]">記帳</span>
+    </button>
+    <button type="button" data-tab="settings" class="nav-tab flex flex-col items-center justify-center gap-1 py-1 rounded-xl text-[11px] font-medium transition border border-transparent">
+      <i data-lucide="list" class="w-5 h-5"></i>
+      <span class="leading-none tracking-[0.06em]">設定</span>
     </button>
   </nav>
 
