@@ -942,10 +942,18 @@
                 <div class="flex flex-wrap items-center gap-1.5">
                   <label class="cursor-pointer px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition">
                     <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                    <span>上傳周邊照片</span>
+                    <span>上傳照片</span>
                     <input id="entryPhotoInput" type="file" accept="image/*" class="hidden" />
                   </label>
-                  <button type="button" id="btnRemoveEntryPhoto" class="hidden px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-600 text-xs font-medium text-slate-600 whitespace-nowrap transition">移除照片</button>
+                  <button type="button" id="btnWebSearchPhoto" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 inline-flex items-center gap-1 whitespace-nowrap transition" title="自動帶入團體、成員與品項搜尋圖片">
+                    <i data-lucide="search" class="w-3.5 h-3.5"></i>
+                    <span>網路搜尋圖鑑</span>
+                  </button>
+                  <button type="button" id="btnRemoveEntryPhoto" class="hidden px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-600 text-xs font-medium text-slate-600 whitespace-nowrap transition">移除</button>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <input id="entryPhotoUrlInput" type="url" placeholder="貼上圖片網址（https://...）或直接 Ctrl+V 貼圖" class="focus-accent flex-1 min-w-0 px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-[11px]" />
+                  <button type="button" id="btnApplyPhotoUrl" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-[11px] font-semibold text-slate-700 whitespace-nowrap shrink-0 transition">套用</button>
                 </div>
                 <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-600 cursor-pointer select-none">
                   <input id="entrySaveToCatalog" type="checkbox" checked class="rounded border-slate-300 shrink-0" />
@@ -2225,6 +2233,8 @@
           imgEl.classList.add("hidden");
           phEl.classList.remove("hidden");
           rmBtn.classList.add("hidden");
+          const uInp = document.getElementById("entryPhotoUrlInput");
+          if (uInp) uInp.value = "";
         }
       }
 
@@ -2592,7 +2602,49 @@
       });
       document.getElementById("btnRemoveEntryPhoto").addEventListener("click", () => {
         modalPhotoData = "";
+        const urlInp = document.getElementById("entryPhotoUrlInput");
+        if (urlInp) urlInp.value = "";
         syncEntryPhotoUI();
+      });
+      document.getElementById("btnWebSearchPhoto").addEventListener("click", () => {
+        const idol = getIdol(document.getElementById("entryIdol").value);
+        const member = document.getElementById("entryMember").value || "";
+        const item = (document.getElementById("entryItem").value || "").trim();
+        const cat = document.getElementById("entryCategory").value || "";
+        const parts = [idol?.name || "", member, item, cat === "小卡" ? "小卡 photocard" : "周邊"].filter(Boolean);
+        const q = encodeURIComponent(parts.join(" "));
+        window.open(`https://www.google.com/search?tbm=isch&q=${q}`, "_blank", "noopener,noreferrer");
+      });
+      document.getElementById("btnApplyPhotoUrl").addEventListener("click", () => {
+        const raw = (document.getElementById("entryPhotoUrlInput").value || "").trim();
+        if (!raw) {
+          showToast("請先貼上圖片網址");
+          return;
+        }
+        if (!/^https?:\/\//i.test(raw) && !raw.startsWith("data:image/")) {
+          showToast("請輸入有效的 http(s) 圖片網址");
+          return;
+        }
+        modalPhotoData = raw;
+        syncEntryPhotoUI();
+        showToast("已套用網路圖片");
+      });
+      document.getElementById("entryModal").addEventListener("paste", async (e) => {
+        const items = e.clipboardData?.items || [];
+        for (const it of items) {
+          if (it.type && it.type.startsWith("image/")) {
+            const file = it.getAsFile();
+            if (!file) continue;
+            try {
+              modalPhotoData = await compressImageFile(file);
+              syncEntryPhotoUI();
+              showToast("已貼上剪貼簿圖片");
+            } catch (err) {
+              showToast("貼上圖片失敗，請改用上傳檔案");
+            }
+            return;
+          }
+        }
       });
       document.getElementById("btnPreviewEntryPhoto").addEventListener("click", () => {
         if (modalPhotoData) openPhotoLightbox(modalPhotoData, document.getElementById("entryItem").value || "周邊照片預覽");
