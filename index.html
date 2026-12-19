@@ -267,6 +267,22 @@
     [data-theme="obsidian_dark"] .border-black\/10 {
       border-color: rgba(255, 255, 255, 0.22) !important;
     }
+    #mobileBottomNav {
+      background-color: var(--bg-header-glass) !important;
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      border-top: 1px solid var(--border-soft) !important;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    @media (max-width: 639px) {
+      select, input:not([type="checkbox"]):not([type="color"]):not([type="file"]), textarea {
+        font-size: 16px !important;
+      }
+      #filterDropdownGrid select {
+        font-size: 14px !important;
+        width: 100%;
+      }
+    }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
@@ -289,7 +305,7 @@
       </div>
 
       <!-- Navigation tabs -->
-      <nav class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl shrink-0">
+      <nav class="hidden sm:flex items-center gap-1 bg-slate-100 p-1 rounded-xl shrink-0">
         <button data-tab="dashboard" class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium flex items-center gap-1.5 transition border border-transparent">
           <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
           <span>總覽</span>
@@ -321,11 +337,18 @@
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-6 py-4 sm:py-6 pb-24 sm:pb-6 space-y-4 sm:space-y-5">
     <!-- Global Filter Strip (shown on dashboard & ledger) -->
-    <section id="filterBar" class="bg-white border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 shadow-sm space-y-3">
-      <div class="flex flex-wrap items-center gap-2.5">
-        <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 mr-1">
+    <section id="filterBar" class="bg-white border border-slate-200/80 rounded-2xl p-3 sm:p-4 shadow-sm space-y-2.5 sm:space-y-3">
+      <div class="flex sm:hidden items-center justify-between gap-2">
+        <button type="button" id="btnToggleMobileFilters" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 transition">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+          <span id="mobileFilterBtnText">進階篩選</span>
+        </button>
+        <button type="button" id="btnResetFiltersMobile" class="text-xs text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg hover:bg-slate-100 transition">重設篩選</button>
+      </div>
+      <div id="filterDropdownGrid" class="hidden sm:flex flex-wrap items-center gap-2.5 grid-cols-2 sm:grid-cols-none">
+        <div class="hidden sm:flex items-center gap-1.5 text-xs font-semibold text-slate-500 mr-1">
           <i data-lucide="filter" class="w-3.5 h-3.5"></i>
           <span>篩選</span>
         </div>
@@ -363,7 +386,7 @@
           <option value="preorder">預購</option>
         </select>
 
-        <button id="btnResetFilters" class="ml-auto text-xs text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg hover:bg-slate-100 transition">
+        <button id="btnResetFilters" class="hidden sm:inline-flex ml-auto text-xs text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg hover:bg-slate-100 transition">
           重設篩選
         </button>
       </div>
@@ -376,47 +399,47 @@
     <section id="viewDashboard" class="space-y-5">
       <!-- KPI Cards -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div class="kpi-card bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm">
+        <div class="kpi-card bg-white border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 shadow-sm">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-medium text-slate-500">淨花費 (TWD)</span>
             <span class="w-7 h-7 rounded-lg accent-bg-soft accent-text flex items-center justify-center">
               <i data-lucide="wallet" class="w-4 h-4"></i>
             </span>
           </div>
-          <div id="kpiNet" class="kpi-number text-xl sm:text-2xl font-bold text-slate-900 tabular-nums">$0</div>
+          <div id="kpiNet" class="kpi-number text-lg sm:text-2xl font-bold text-slate-900 tabular-nums">$0</div>
           <p id="kpiCount" class="text-[11px] text-slate-500 mt-1">共 0 筆紀錄（含已二補）</p>
         </div>
 
-        <div class="kpi-card bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm">
+        <div class="kpi-card bg-white border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 shadow-sm">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-medium text-slate-500">總支出 (TWD)</span>
             <span class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center">
               <i data-lucide="trending-up" class="w-4 h-4"></i>
             </span>
           </div>
-          <div id="kpiExpense" class="kpi-number text-xl sm:text-2xl font-bold text-slate-900 tabular-nums">$0</div>
+          <div id="kpiExpense" class="kpi-number text-lg sm:text-2xl font-bold text-slate-900 tabular-nums">$0</div>
           <p id="kpiSecondPayInfo" class="text-[11px] text-slate-500 mt-1">含已付二補 $0</p>
         </div>
 
-        <div class="kpi-card bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm">
+        <div class="kpi-card bg-white border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 shadow-sm">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-medium text-slate-500">出售回血</span>
             <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
               <i data-lucide="recycle" class="w-4 h-4"></i>
             </span>
           </div>
-          <div id="kpiIncome" class="kpi-number text-xl sm:text-2xl font-bold text-emerald-600 tabular-nums">$0</div>
+          <div id="kpiIncome" class="kpi-number text-lg sm:text-2xl font-bold text-emerald-600 tabular-nums">$0</div>
           <p id="kpiIncomeCount" class="text-[11px] text-slate-500 mt-1">0 筆回血紀錄</p>
         </div>
 
-        <div class="kpi-card bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm">
+        <div class="kpi-card bg-white border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 shadow-sm">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-medium text-slate-500">訂金 / 尾款 / 待二補</span>
             <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
               <i data-lucide="clock" class="w-4 h-4"></i>
             </span>
           </div>
-          <div id="kpiPendingAmount" class="kpi-number text-xl sm:text-2xl font-bold text-amber-600 tabular-nums">$0</div>
+          <div id="kpiPendingAmount" class="kpi-number text-lg sm:text-2xl font-bold text-amber-600 tabular-nums">$0</div>
           <p id="kpiPendingCount" class="text-[11px] text-slate-500 mt-1">0 筆未結清</p>
         </div>
       </div>
@@ -512,7 +535,8 @@
 
       <div class="bg-white border border-slate-200/80 rounded-2xl shadow-sm overflow-hidden">
         <div id="ledgerSummaryStrip" class="px-4 py-2.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600"></div>
-        <div class="overflow-x-auto">
+        <div id="ledgerMobileList" class="md:hidden divide-y divide-slate-100"></div>
+        <div class="hidden md:block overflow-x-auto">
           <table class="w-full text-sm text-left">
             <thead class="bg-slate-50/70 text-xs text-slate-500 border-b border-slate-200/70">
               <tr>
@@ -1010,6 +1034,22 @@
   <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2 transition">
     <span id="toastText"></span>
   </div>
+
+  <!-- Mobile Fixed Bottom Navigation -->
+  <nav id="mobileBottomNav" class="sm:hidden fixed bottom-0 inset-x-0 z-30 grid grid-cols-3 gap-1 px-3 py-1.5" aria-label="手機版主選單">
+    <button type="button" data-tab="dashboard" class="nav-tab flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[11px] font-medium transition border border-transparent">
+      <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+      <span>總覽</span>
+    </button>
+    <button type="button" data-tab="ledger" class="nav-tab flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[11px] font-medium transition border border-transparent">
+      <i data-lucide="list" class="w-4 h-4"></i>
+      <span>明細</span>
+    </button>
+    <button type="button" data-tab="settings" class="nav-tab flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[11px] font-medium transition border border-transparent">
+      <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+      <span>設定</span>
+    </button>
+  </nav>
 
   <script>
     (function () {
@@ -1798,6 +1838,55 @@
             </td>
           </tr>`;
         }).join("");
+
+        const mobileList = document.getElementById("ledgerMobileList");
+        if (mobileList) {
+          mobileList.innerHTML = filtered.map((e) => {
+            const idol = getIdol(e.idolId);
+            const stMeta = STATUS_META[e.status] || STATUS_META.paid;
+            const spMeta = SECOND_PAY_META[e.secondPayStatus || "none"] || SECOND_PAY_META.none;
+            const spAmt = Number(e.secondPayAmount) || 0;
+            const totalTwd = getEntryTotalTwd(e);
+            const isInc = e.status === "income";
+            const itemMeta = ITEM_STATUS_META[e.itemStatus] || ITEM_STATUS_META.instock;
+            return `<div class="p-3.5 space-y-2">
+              <div class="flex items-start gap-2.5">
+                ${e.photo
+                  ? `<button type="button" data-zoom-photo="${escapeHtml(e.id)}" class="w-11 h-12 rounded-lg overflow-hidden border border-slate-200 shrink-0" title="檢視周邊照片"><img src="${e.photo}" alt="" class="w-full h-full object-cover" /></button>`
+                  : `<span class="w-10 h-10 rounded-xl flex items-center justify-center text-base shrink-0 border border-slate-100 bg-slate-50">${escapeHtml(idol.emoji)}</span>`}
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="font-semibold text-sm text-slate-900 leading-snug">${escapeHtml(e.item)}</div>
+                    <div class="text-sm font-bold tabular-nums shrink-0 ${isInc ? "text-emerald-600" : "text-slate-900"}">${isInc ? "+" : ""}${fmtTwd(totalTwd)}</div>
+                  </div>
+                  <div class="text-[11px] text-slate-500 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 mt-0.5">
+                    <span>${escapeHtml(e.date)}</span>
+                    <span>·</span>
+                    <span>${escapeHtml(idol.name)}${e.member ? "・" + escapeHtml(e.member) : ""}</span>
+                    <span>·</span>
+                    <span>${escapeHtml(e.category)}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-0.5">
+                <div class="flex flex-wrap items-center gap-1">
+                  <span class="px-1.5 py-0.5 rounded border ${stMeta.badge} text-[10px] font-medium">${stMeta.label}</span>
+                  <span class="px-1.5 py-0.5 rounded border ${itemMeta.badge} text-[10px] font-medium">${itemMeta.label}</span>
+                  ${e.groupBuyName ? `<span class="px-1.5 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200 text-[10px] font-medium">代購：${escapeHtml(e.groupBuyName)}</span>` : ""}
+                  ${e.secondPayStatus !== "none" ? `<span class="px-1.5 py-0.5 rounded border ${spMeta.badge} text-[10px] font-medium">${spMeta.label}${spAmt > 0 ? ` ${fmtTwd(spAmt)}` : ""}</span>` : ""}
+                </div>
+                <div class="inline-flex items-center gap-1 shrink-0">
+                  <button type="button" data-edit-id="${e.id}" class="p-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 transition" title="編輯">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button type="button" data-del-id="${e.id}" class="p-1.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-600 transition" title="刪除">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+            </div>`;
+          }).join("");
+        }
       }
 
       function renderSettings() {
@@ -2463,7 +2552,7 @@
       });
 
       // Ledger delegated actions
-      document.getElementById("ledgerTableBody").addEventListener("click", (e) => {
+      const handleLedgerActionClick = (e) => {
         const editBtn = e.target.closest("[data-edit-id]");
         if (editBtn) {
           const item = state.entries.find((x) => x.id === editBtn.dataset.editId);
@@ -2494,7 +2583,26 @@
             showToast(`狀態已切換為：${STATUS_META[item.status].label}`);
           }
         }
-      });
+      };
+      document.getElementById("ledgerTableBody").addEventListener("click", handleLedgerActionClick);
+      const mobileListEl = document.getElementById("ledgerMobileList");
+      if (mobileListEl) mobileListEl.addEventListener("click", handleLedgerActionClick);
+
+      const toggleMobileFiltersBtn = document.getElementById("btnToggleMobileFilters");
+      const filterDropdownGridEl = document.getElementById("filterDropdownGrid");
+      if (toggleMobileFiltersBtn && filterDropdownGridEl) {
+        toggleMobileFiltersBtn.addEventListener("click", () => {
+          const isHidden = filterDropdownGridEl.classList.toggle("hidden");
+          filterDropdownGridEl.classList.toggle("grid", !isHidden);
+          document.getElementById("mobileFilterBtnText").textContent = isHidden ? "進階篩選" : "收合篩選";
+        });
+      }
+      const resetMobileBtn = document.getElementById("btnResetFiltersMobile");
+      if (resetMobileBtn) {
+        resetMobileBtn.addEventListener("click", () => {
+          document.getElementById("btnResetFilters")?.click();
+        });
+      }
 
       // Settings delegated actions
       document.getElementById("themePicker").addEventListener("click", (e) => {
