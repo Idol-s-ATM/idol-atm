@@ -1,0 +1,3393 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>偶像的ATM — 追星記帳本</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    /* 3 Themes: 霧灰海鹽藍, 絲絨酒紅紫, 霧感曜石黑 */
+    :root, [data-theme="plum_wine"] {
+      /* 圖 1：絲絨酒紅紫（降飽和度版本）+ 乾淨低眩光底色 + 低飽和綠/紅 */
+      --bg-page: #f4f2f4;
+      --bg-card: #fdfcfd;
+      --bg-header: #fdfcfd;
+      --bg-soft: #efe9ed;
+      --bg-input: #f7f4f6;
+      --bg-nav: #e6dde3;
+      --bg-thead: #4e2d3b;
+      --thead-text: #f7f3f5;
+      --border-soft: #dfd5dc;
+      --text-main: #33252b;
+      --text-sub: #5c4952;
+      --text-muted: #826f78;
+      --accent: #824d61;
+      --accent-hover: #6e3e50;
+      --accent-ink: #ffffff;
+      --accent-soft: #e6dce2;
+      --accent-text: #592e3f;
+      --accent-ring: rgba(130, 77, 97, 0.24);
+      --green-bg: #e8f1ed; --green-text: #4d7364; --green-border: #c2d4cc; --green-solid: #6d9183;
+      --red-bg: #f6ebee;   --red-text: #9c5362;   --red-border: #dec1c8;   --red-solid: #b3707f;
+      --amber-bg: #f6f0ea; --amber-text: #8f6c50; --amber-border: #e0cbb8; --amber-solid: #b39072;
+      --tag-bg: #ece3ef;   --tag-text: #5e4469;   --tag-border: #d2c1d9;
+      --info-bg: #f2edf4;  --info-text: #53405b;  --info-border: #d6c8dc;
+      --bg-header-glass: rgba(253, 252, 253, 0.78);
+      --shadow-card: 0 1px 2px rgba(78, 45, 59, 0.04), 0 6px 18px rgba(78, 45, 59, 0.04);
+      --shadow-card-hover: 0 2px 6px rgba(78, 45, 59, 0.06), 0 12px 28px rgba(78, 45, 59, 0.08);
+      --accent-grad: linear-gradient(90deg, #824d61 0%, #9c7fa8 100%);
+    }
+    [data-theme="mist_slate"] {
+      /* 保留：霧灰海鹽藍 + 清爽低眩光灰白底 + 主題搭配低飽和綠/紅 */
+      --bg-page: #f2f4f4;
+      --bg-card: #fcfdfd;
+      --bg-header: #fcfdfd;
+      --bg-soft: #edf1f1;
+      --bg-input: #f6f8f8;
+      --bg-nav: #e4eaea;
+      --bg-thead: #e4eaea;
+      --thead-text: #38464d;
+      --border-soft: #d7dfdf;
+      --text-main: #2e373d;
+      --text-sub: #52616a;
+      --text-muted: #74838b;
+      --accent: #a2c0cc;
+      --accent-hover: #8cb0be;
+      --accent-ink: #ffffff;
+      --accent-soft: #c6d8e4;
+      --accent-text: #2e424c;
+      --accent-ring: rgba(162, 192, 204, 0.36);
+      --green-bg: #e8f0ed; --green-text: #4c7365; --green-border: #c2d4cc; --green-solid: #6d9184;
+      --red-bg: #f5ecec;   --red-text: #9a5f5f;   --red-border: #dec3c3;   --red-solid: #b37a7a;
+      --amber-bg: #f6efe9; --amber-text: #8f6c4f; --amber-border: #e0cbb9; --amber-solid: #b59275;
+      --tag-bg: #ead8cc;   --tag-text: #594639;   --tag-border: #d9c2b2;
+      --info-bg: #eef4f7;  --info-text: #364d57;  --info-border: #c6d8e4;
+      --bg-header-glass: rgba(252, 253, 253, 0.78);
+      --shadow-card: 0 1px 2px rgba(56, 70, 77, 0.04), 0 6px 18px rgba(56, 70, 77, 0.045);
+      --shadow-card-hover: 0 2px 6px rgba(56, 70, 77, 0.07), 0 12px 28px rgba(56, 70, 77, 0.09);
+      --accent-grad: linear-gradient(90deg, #85a7b6 0%, #a2c0cc 100%);
+    }
+    [data-theme="obsidian_dark"] {
+      /* 新增：霧感曜石黑（柔和深炭灰黑底，不刺眼、久看舒適）+ 低飽和綠/紅 */
+      color-scheme: dark;
+      --bg-page: #181a1f;
+      --bg-card: #22252b;
+      --bg-header: #1d2026;
+      --bg-soft: #2a2e36;
+      --bg-input: #1b1e24;
+      --bg-nav: #262a31;
+      --bg-thead: #2e333c;
+      --thead-text: #d7dce3;
+      --border-soft: #353a44;
+      --text-main: #e6e9ee;
+      --text-sub: #b4bcc8;
+      --text-muted: #848d9b;
+      --accent: #4c5361;
+      --accent-hover: #5e6675;
+      --accent-ink: #f4f6f8;
+      --accent-soft: #313640;
+      --accent-text: #dfe4ec;
+      --accent-ring: rgba(154, 165, 184, 0.28);
+      --green-bg: #22322d; --green-text: #86b8a5; --green-border: #334d44; --green-solid: #6ea38f;
+      --red-bg: #352427;   --red-text: #d48c95;   --red-border: #52353a;   --red-solid: #b8707a;
+      --amber-bg: #342c22; --amber-text: #d4b083; --amber-border: #4f4130; --amber-solid: #b89469;
+      --tag-bg: #2d313a;   --tag-text: #c9d0db;   --tag-border: #3f4552;
+      --info-bg: #252a33;  --info-text: #b7c2d0;  --info-border: #38404d;
+      --bg-header-glass: rgba(29, 32, 38, 0.78);
+      --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 22px rgba(0, 0, 0, 0.22);
+      --shadow-card-hover: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 12px 28px rgba(0, 0, 0, 0.34);
+      --accent-grad: linear-gradient(90deg, #5e6675 0%, #98a2b3 100%);
+    }
+    html, body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      background-color: var(--bg-header-glass) !important;
+      backdrop-filter: blur(12px) saturate(140%);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
+      border-bottom: 1px solid var(--border-soft) !important;
+    }
+    h1, h2, .kpi-number {
+      letter-spacing: -0.02em;
+    }
+    .shadow-sm {
+      box-shadow: var(--shadow-card) !important;
+    }
+    #filterBar {
+      background-color: var(--bg-card) !important;
+      box-shadow: none !important;
+      border-color: var(--border-soft) !important;
+    }
+    .kpi-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card-hover) !important;
+    }
+    .kpi-card .kpi-icon {
+      transition: transform 0.18s ease;
+    }
+    .kpi-card:hover .kpi-icon {
+      transform: scale(1.06);
+    }
+    #budgetBar.accent-bar {
+      background: var(--accent-grad) !important;
+    }
+    @keyframes panelFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-panel:not(.hidden) {
+      animation: panelFadeIn 0.2s ease-out;
+    }
+    #ledgerTableBody tr {
+      transition: background-color 0.14s ease;
+    }
+    @media (hover: hover) {
+      #ledgerTableBody .row-actions {
+        opacity: 0.35;
+        transition: opacity 0.15s ease;
+      }
+      #ledgerTableBody tr:hover .row-actions {
+        opacity: 1;
+      }
+    }
+    nav {
+      background-color: var(--bg-nav) !important;
+    }
+    thead, thead tr {
+      background-color: var(--bg-thead) !important;
+      color: var(--thead-text) !important;
+    }
+    thead th {
+      color: var(--thead-text) !important;
+    }
+    .btn-accent {
+      background-color: var(--accent) !important;
+      color: var(--accent-ink) !important;
+      font-weight: 700;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn-accent:hover {
+      background-color: var(--accent-hover) !important;
+    }
+    .btn-accent:active {
+      transform: scale(0.98);
+    }
+    .tab-active {
+      background-color: var(--bg-card) !important;
+      color: var(--accent-text) !important;
+      border-color: var(--accent) !important;
+      font-weight: 600;
+    }
+    .focus-accent:focus {
+      outline: none;
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 3px var(--accent-ring) !important;
+    }
+    .accent-bar {
+      background-color: var(--accent) !important;
+    }
+    .accent-text {
+      color: var(--accent-text) !important;
+    }
+    .accent-bg-soft {
+      background-color: var(--accent-soft) !important;
+    }
+    .chip-active {
+      background-color: var(--accent) !important;
+      color: var(--accent-ink) !important;
+      border-color: var(--accent) !important;
+      font-weight: 600;
+    }
+    .bg-white { background-color: var(--bg-card) !important; }
+    .bg-white\/90 { background-color: var(--bg-header) !important; }
+    .bg-slate-50 { background-color: var(--bg-soft) !important; }
+    .bg-slate-50\/70 { background-color: var(--bg-soft) !important; }
+    .bg-slate-100 { background-color: var(--bg-nav) !important; }
+    .hover\:bg-slate-50:hover, .hover\:bg-slate-50\/80:hover, .hover\:bg-slate-100:hover, .hover\:bg-slate-100\/70:hover {
+      background-color: var(--bg-soft) !important;
+    }
+    select, input:not([type="color"]):not([type="checkbox"]), textarea {
+      background-color: var(--bg-input) !important;
+      border-color: var(--border-soft) !important;
+      color: var(--text-main) !important;
+    }
+    .border-slate-200, .border-slate-200\/80, .border-slate-200\/90, .border-slate-200\/70, .border-slate-100 {
+      border-color: var(--border-soft) !important;
+    }
+    .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+      border-color: var(--bg-soft) !important;
+    }
+    .text-slate-900, .text-slate-800 { color: var(--text-main) !important; }
+    .text-slate-700, .text-slate-600 { color: var(--text-sub) !important; }
+    .text-slate-500, .text-slate-400 { color: var(--text-muted) !important; }
+    /* Theme-matched low-saturation green (出售回血) & red/amber (支出/待二補) */
+    .bg-rose-50 { background-color: var(--red-bg) !important; }
+    .text-rose-600, .text-rose-700 { color: var(--red-text) !important; }
+    .border-rose-200 { border-color: var(--red-border) !important; }
+    .bg-rose-500, .bg-rose-600 { background-color: var(--red-solid) !important; color: #ffffff !important; }
+    .hover\:bg-rose-700:hover { background-color: var(--red-text) !important; }
+    .bg-emerald-50 { background-color: var(--green-bg) !important; }
+    .text-emerald-600, .text-emerald-700 { color: var(--green-text) !important; }
+    .border-emerald-200 { border-color: var(--green-border) !important; }
+    .bg-emerald-600 { background-color: var(--green-solid) !important; color: #ffffff !important; }
+    .bg-amber-50 { background-color: var(--amber-bg) !important; }
+    .text-amber-600, .text-amber-700 { color: var(--amber-text) !important; }
+    .border-amber-200 { border-color: var(--amber-border) !important; }
+    .bg-amber-500 { background-color: var(--amber-solid) !important; color: #ffffff !important; }
+    .bg-purple-50 { background-color: var(--tag-bg) !important; }
+    .text-purple-700 { color: var(--tag-text) !important; }
+    .border-purple-200 { border-color: var(--tag-border) !important; }
+    .bg-indigo-50, .bg-sky-50, .bg-teal-50 { background-color: var(--info-bg) !important; }
+    .text-indigo-700, .text-indigo-600, .text-sky-700, .text-teal-700 { color: var(--info-text) !important; }
+    .border-indigo-200, .border-sky-200, .border-teal-200 { border-color: var(--info-border) !important; }
+    .bg-slate-800, .bg-slate-900 { background-color: var(--accent) !important; color: var(--accent-ink) !important; }
+    .hover\:bg-slate-900:hover, .hover\:bg-slate-800:hover { background-color: var(--accent-hover) !important; }
+    .modal-backdrop {
+      background-color: rgba(46, 55, 68, 0.35);
+      backdrop-filter: blur(4px);
+    }
+    [data-theme="obsidian_dark"] .modal-backdrop {
+      background-color: rgba(10, 11, 14, 0.62);
+    }
+    [data-theme="obsidian_dark"] .hover\:bg-slate-200:hover {
+      background-color: #3a404c !important;
+    }
+    [data-theme="obsidian_dark"] .border-black\/10 {
+      border-color: rgba(255, 255, 255, 0.22) !important;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body data-theme="obsidian_dark" class="min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl btn-accent flex items-center justify-center shadow-sm shrink-0">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+        </div>
+        <button type="button" id="btnQuickEditTitle" title="點擊修改標頭名稱" class="min-w-0 text-left group flex items-center gap-1.5 rounded-lg px-1 -mx-1 py-0.5 hover:bg-slate-100/70 transition">
+          <div class="min-w-0">
+            <h1 id="appHeaderTitle" class="text-base sm:text-lg font-bold tracking-tight text-slate-900 truncate">偶像的ATM</h1>
+            <p id="appHeaderSubtitle" class="text-[11px] text-slate-500 hidden sm:block leading-tight truncate">追星記帳・成員・代購二補管理</p>
+          </div>
+          <i data-lucide="pencil" class="w-3.5 h-3.5 text-slate-400 opacity-0 group-hover:opacity-100 transition shrink-0"></i>
+        </button>
+      </div>
+
+      <!-- Navigation tabs -->
+      <nav class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl shrink-0">
+        <button data-tab="dashboard" class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium flex items-center gap-1.5 transition border border-transparent">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>總覽</span>
+        </button>
+        <button data-tab="ledger" class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium flex items-center gap-1.5 transition border border-transparent">
+          <i data-lucide="list" class="w-4 h-4"></i>
+          <span>明細</span>
+        </button>
+        <button data-tab="settings" class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium flex items-center gap-1.5 transition border border-transparent">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+          <span>設定</span>
+        </button>
+      </nav>
+
+      <!-- Right actions: Cloud Sync + Add button -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="btnOpenAuth" class="px-2.5 sm:px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 flex items-center gap-1.5 transition shrink-0" title="信箱雲端同步">
+          <span id="headerSyncDot" class="w-2 h-2 rounded-full bg-slate-300 shrink-0"></span>
+          <span id="headerSyncLabel" class="hidden md:inline max-w-[110px] truncate">登入同步</span>
+          <i data-lucide="cloud" class="w-4 h-4 md:hidden"></i>
+        </button>
+        <button id="btnOpenAdd" class="btn-accent px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm shrink-0">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">記一筆</span>
+          <span class="sm:hidden">新增</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
+    <!-- Global Filter Strip (shown on dashboard & ledger) -->
+    <section id="filterBar" class="bg-white border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 mr-1">
+          <i data-lucide="filter" class="w-3.5 h-3.5"></i>
+          <span>篩選</span>
+        </div>
+
+        <select id="filterMonth" aria-label="選擇月份" class="focus-accent bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm text-slate-700 font-medium">
+          <option value="all">全部月份</option>
+        </select>
+
+        <select id="filterIdol" aria-label="選擇團體" class="focus-accent bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm text-slate-700 font-medium">
+          <option value="all">全部團體</option>
+        </select>
+
+        <select id="filterMember" aria-label="選擇成員" class="focus-accent bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm text-slate-700 font-medium">
+          <option value="all">全部成員</option>
+        </select>
+
+        <select id="filterCategory" aria-label="選擇分類" class="focus-accent bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm text-slate-700 font-medium">
+          <option value="all">全部分類</option>
+        </select>
+
+        <select id="filterStatus" aria-label="選擇狀態" class="focus-accent bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm text-slate-700 font-medium">
+          <option value="all">全部狀態</option>
+          <option value="paid">全額已付</option>
+          <option value="deposit">已付訂金</option>
+          <option value="pending">待付尾款</option>
+          <option value="income">已出售/回血</option>
+          <option value="gb_all">僅看代購</option>
+          <option value="gb_pending">代購：待二補</option>
+          <option value="gb_paid">代購：已二補</option>
+        </select>
+
+        <select id="filterItemStatus" aria-label="選擇商品狀態" class="focus-accent bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm text-slate-700 font-medium">
+          <option value="all">全部商品狀態</option>
+          <option value="instock">現貨</option>
+          <option value="preorder">預購</option>
+        </select>
+
+        <button id="btnResetFilters" class="ml-auto text-xs text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg hover:bg-slate-100 transition">
+          重設篩選
+        </button>
+      </div>
+
+      <!-- Quick Group chips -->
+      <div id="idolQuickChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+    </section>
+
+    <!-- View: Dashboard -->
+    <section id="viewDashboard" class="space-y-5">
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="kpi-card bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-medium text-slate-500">淨花費 (TWD)</span>
+            <span class="w-7 h-7 rounded-lg accent-bg-soft accent-text flex items-center justify-center">
+              <i data-lucide="wallet" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <div id="kpiNet" class="kpi-number text-xl sm:text-2xl font-bold text-slate-900 tabular-nums">$0</div>
+          <p id="kpiCount" class="text-[11px] text-slate-500 mt-1">共 0 筆紀錄（含已二補）</p>
+        </div>
+
+        <div class="kpi-card bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-medium text-slate-500">總支出 (TWD)</span>
+            <span class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center">
+              <i data-lucide="trending-up" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <div id="kpiExpense" class="kpi-number text-xl sm:text-2xl font-bold text-slate-900 tabular-nums">$0</div>
+          <p id="kpiSecondPayInfo" class="text-[11px] text-slate-500 mt-1">含已付二補 $0</p>
+        </div>
+
+        <div class="kpi-card bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-medium text-slate-500">出售回血</span>
+            <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <i data-lucide="recycle" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <div id="kpiIncome" class="kpi-number text-xl sm:text-2xl font-bold text-emerald-600 tabular-nums">$0</div>
+          <p id="kpiIncomeCount" class="text-[11px] text-slate-500 mt-1">0 筆回血紀錄</p>
+        </div>
+
+        <div class="kpi-card bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-medium text-slate-500">訂金 / 尾款 / 待二補</span>
+            <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+              <i data-lucide="clock" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <div id="kpiPendingAmount" class="kpi-number text-xl sm:text-2xl font-bold text-amber-600 tabular-nums">$0</div>
+          <p id="kpiPendingCount" class="text-[11px] text-slate-500 mt-1">0 筆未結清</p>
+        </div>
+      </div>
+
+      <!-- Budget Bar -->
+      <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2">
+            <i data-lucide="target" class="w-4 h-4 accent-text"></i>
+            <h2 class="text-sm font-semibold text-slate-800">本月預算進度</h2>
+            <span id="budgetMonthLabel" class="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-600"></span>
+          </div>
+          <div class="text-xs sm:text-sm font-medium text-slate-600 tabular-nums">
+            <span id="budgetUsedText" class="font-bold text-slate-900">$0</span> / <span id="budgetTargetText">$10,000</span>
+          </div>
+        </div>
+        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+          <div id="budgetBar" class="h-full accent-bar rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="flex items-center justify-between mt-2 text-xs text-slate-500">
+          <span id="budgetPercentText">0% 已使用</span>
+          <span id="budgetRemainText">剩餘 $10,000</span>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+        <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <h2 class="text-sm font-semibold text-slate-800">支出佔比分析</h2>
+            <div class="inline-flex bg-slate-100 p-0.5 rounded-lg text-xs">
+              <button data-chart-mode="category" class="chart-mode-btn px-2.5 py-1 rounded-md font-medium transition">依分類</button>
+              <button data-chart-mode="idol" class="chart-mode-btn px-2.5 py-1 rounded-md font-medium transition">依團體</button>
+              <button data-chart-mode="member" class="chart-mode-btn px-2.5 py-1 rounded-md font-medium transition">依成員</button>
+            </div>
+          </div>
+          <div class="relative h-64 sm:h-72">
+            <canvas id="donutChart"></canvas>
+            <div id="donutCenterLabel" class="pointer-events-none absolute inset-x-0 top-0 bottom-7 flex flex-col items-center justify-center">
+              <span class="text-[11px] font-medium text-slate-500">總支出</span>
+              <span id="donutCenterValue" class="kpi-number text-base sm:text-lg font-bold text-slate-900 tabular-nums mt-0.5">$0</span>
+            </div>
+            <div id="donutEmpty" class="hidden absolute inset-0 flex items-center justify-center text-sm text-slate-400">
+              目前篩選條件下沒有支出資料
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <h2 class="text-sm font-semibold text-slate-800">每月淨花費趨勢</h2>
+            <span class="text-xs text-slate-500">單位：TWD</span>
+          </div>
+          <div class="relative h-64 sm:h-72">
+            <canvas id="barChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Transactions -->
+      <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-semibold text-slate-800">最近紀錄</h2>
+          <button id="btnViewAllLedger" class="text-xs font-semibold accent-text hover:underline flex items-center gap-0.5">
+            <span>查看全部明細</span>
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <div id="recentList" class="divide-y divide-slate-100"></div>
+      </div>
+    </section>
+
+    <!-- View: Ledger -->
+    <section id="viewLedger" class="hidden space-y-4">
+      <div class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="relative flex-1 min-w-[200px]">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="searchInput" type="text" placeholder="搜尋品項、成員、代購名稱、備註..." class="focus-accent w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+        </div>
+        <div class="flex items-center gap-2">
+          <select id="sortSelect" aria-label="排序方式" class="focus-accent bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium text-slate-700">
+            <option value="date_desc">日期：新 → 舊</option>
+            <option value="date_asc">日期：舊 → 新</option>
+            <option value="amount_desc">金額：高 → 低</option>
+            <option value="amount_asc">金額：低 → 高</option>
+          </select>
+          <button id="btnExportCsv" class="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 flex items-center gap-1.5 transition">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">匯出 CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200/80 rounded-2xl shadow-sm overflow-hidden">
+        <div id="ledgerSummaryStrip" class="px-4 py-2.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600"></div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50/70 text-xs text-slate-500 border-b border-slate-200/70">
+              <tr>
+                <th class="px-4 py-3 font-semibold whitespace-nowrap">日期</th>
+                <th class="px-4 py-3 font-semibold">品項 / 代購二補與備註</th>
+                <th class="px-4 py-3 font-semibold whitespace-nowrap">團體 / 成員</th>
+                <th class="px-4 py-3 font-semibold whitespace-nowrap">分類</th>
+                <th class="px-4 py-3 font-semibold whitespace-nowrap">狀態</th>
+                <th class="px-4 py-3 font-semibold whitespace-nowrap">付款方式</th>
+                <th class="px-4 py-3 font-semibold text-right whitespace-nowrap">總額 (TWD)</th>
+                <th class="px-4 py-3 font-semibold text-right whitespace-nowrap">操作</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+        <div id="ledgerEmpty" class="hidden py-12 text-center text-slate-400">
+          <i data-lucide="inbox" class="w-10 h-10 mx-auto mb-2 opacity-60"></i>
+          <p class="text-sm font-medium">找不到符合條件的紀錄</p>
+          <p class="text-xs mt-1">試著調整上方篩選條件，或點擊「記一筆」新增資料。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- View: Settings -->
+    <section id="viewSettings" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+      <!-- Theme & Budget -->
+      <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm space-y-5">
+        <div>
+          <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2 mb-2.5">
+            <i data-lucide="type" class="w-4 h-4 accent-text"></i>
+            <span>網站標頭名稱</span>
+          </h2>
+          <div class="space-y-2">
+            <div>
+              <label for="settingAppTitle" class="block text-[11px] font-semibold text-slate-500 mb-1">主標題</label>
+              <input id="settingAppTitle" type="text" maxlength="30" placeholder="例如：偶像的ATM" class="focus-accent w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+            </div>
+            <div>
+              <label for="settingAppSubtitle" class="block text-[11px] font-semibold text-slate-500 mb-1">副標題（選填）</label>
+              <input id="settingAppSubtitle" type="text" maxlength="50" placeholder="例如：追星記帳・成員・代購二補管理" class="focus-accent w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+            </div>
+            <button id="btnSaveTitle" type="button" class="btn-accent px-4 py-2 rounded-xl text-sm font-semibold">儲存標頭</button>
+          </div>
+        </div>
+
+        <hr class="border-slate-100" />
+
+        <div>
+          <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2 mb-3">
+            <i data-lucide="palette" class="w-4 h-4 accent-text"></i>
+            <span>選擇網頁主題配色</span>
+          </h2>
+          <p class="text-xs text-slate-500 mb-2.5">提供霧灰海鹽藍、絲絨酒紅紫與霧感曜石黑三款主題，皆採用耐看低眩光底色與主題綠／紅重點色。</p><div id="themePicker" class="flex flex-wrap gap-2.5"></div>
+        </div>
+
+        <hr class="border-slate-100" />
+
+        <div>
+          <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2 mb-2">
+            <i data-lucide="piggy-bank" class="w-4 h-4 accent-text"></i>
+            <span>每月追星預算 (TWD)</span>
+          </h2>
+          <div class="flex items-center gap-2">
+            <input id="settingBudget" type="number" min="0" step="500" class="focus-accent flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm tabular-nums" />
+            <button id="btnSaveBudget" class="btn-accent px-4 py-2 rounded-xl text-sm font-semibold">儲存</button>
+          </div>
+        </div>
+
+        <hr class="border-slate-100" />
+
+        <div>
+          <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2 mb-2">
+            <i data-lucide="database" class="w-4 h-4 accent-text"></i>
+            <span>資料備份與還原</span>
+          </h2>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnBackupJson" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 flex items-center gap-1.5 transition">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>匯出 JSON 備份</span>
+            </button>
+            <label class="cursor-pointer px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 flex items-center gap-1.5 transition">
+              <i data-lucide="upload" class="w-4 h-4"></i>
+              <span>匯入 JSON</span>
+              <input id="inputImportJson" type="file" accept="application/json" class="hidden" />
+            </label>
+            <button id="btnRestoreSample" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 transition">
+              載入範例資料
+            </button>
+            <button id="btnClearAll" class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs sm:text-sm font-medium text-rose-600 transition">
+              清空所有紀錄
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-2">資料保存在此瀏覽器的本機儲存空間，建議定期匯出備份。</p>
+        </div>
+      </div>
+
+      <!-- Manage Groups & Members -->
+      <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm space-y-4">
+        <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+          <i data-lucide="heart" class="w-4 h-4 accent-text"></i>
+          <span>管理團體與成員名單</span>
+        </h2>
+        <form id="formAddIdol" class="space-y-2">
+          <div class="flex flex-wrap gap-2">
+            <input id="newIdolEmoji" type="text" maxlength="2" placeholder="Emoji" value="⭐" class="focus-accent w-16 text-center px-2 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+            <input id="newIdolName" type="text" placeholder="新增團體名稱..." class="focus-accent flex-1 min-w-[140px] px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+            <button type="submit" class="btn-accent px-4 py-2 rounded-xl text-sm font-semibold">新增</button>
+          </div>
+          <input id="newIdolMembers" type="text" placeholder="成員名單（選填，用逗號分隔，例如：成員A, 成員B）" class="focus-accent w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs" />
+        </form>
+        <div id="idolManageList" class="space-y-3 pt-1"></div>
+      </div>
+
+      <!-- Manage Categories -->
+      <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm space-y-4">
+        <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+          <i data-lucide="tags" class="w-4 h-4 accent-text"></i>
+          <span>管理消費分類選項</span>
+        </h2>
+        <form id="formAddCategory" class="flex gap-2">
+          <input id="newCategoryName" type="text" placeholder="例如：簽售、海報、聯名..." class="focus-accent flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+          <button type="submit" class="btn-accent px-4 py-2 rounded-xl text-sm font-semibold">新增</button>
+        </form>
+        <div id="categoryManageList" class="flex flex-wrap gap-2 pt-1"></div>
+      </div>
+
+      <!-- Manage Payment Methods -->
+      <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm space-y-4">
+        <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+          <i data-lucide="credit-card" class="w-4 h-4 accent-text"></i>
+          <span>管理付款方式</span>
+        </h2>
+        <form id="formAddPayment" class="space-y-2">
+          <div class="flex gap-2">
+            <input id="newPaymentName" type="text" placeholder="例如：禮券、LINE Bank 轉帳、悠遊卡..." class="focus-accent flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+            <button type="submit" class="btn-accent px-4 py-2 rounded-xl text-sm font-semibold shrink-0">新增</button>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
+            <input id="newPaymentNeedsDetail" type="checkbox" class="rounded border-slate-300" />
+            <span>選擇此付款方式時，顯示備註欄位（例如卡別／帳號／支付工具）</span>
+          </label>
+        </form>
+        <div id="paymentManageList" class="flex flex-wrap gap-2 pt-1"></div>
+      </div>
+
+      <!-- Currency Exchange Rates & Daily Tracker -->
+      <div class="lg:col-span-2 bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+            <i data-lucide="coins" class="w-4 h-4 accent-text"></i>
+            <span>幣別與每日匯率追蹤</span>
+          </h2>
+          <div class="flex items-center gap-2">
+            <button id="btnSaveRates" type="button" class="btn-accent px-3.5 py-1.5 rounded-xl text-xs font-semibold transition">儲存手動匯率</button>
+            <button id="btnFetchRates" type="button" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>更新今日匯率</span>
+            </button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Left: Compact rates list + status + add currency -->
+          <div class="lg:col-span-5 space-y-3">
+            <div id="ratesStatusBox" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-600 flex items-center justify-between gap-2">
+              <span id="ratesStatusText" class="truncate">尚未同步每日匯率（目前使用預設值）</span>
+              <span id="ratesSourceBadge" class="px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[10px] font-semibold text-slate-500 shrink-0">手動 / 快取</span>
+            </div>
+            <div id="ratesManageList" class="space-y-2"></div>
+            <form id="formAddCurrency" class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+              <label for="newCurrencyPreset" class="block text-[11px] font-semibold text-slate-600">新增其他幣別</label>
+              <div class="flex gap-2">
+                <select id="newCurrencyPreset" class="focus-accent flex-1 min-w-0 px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-medium text-slate-700"></select>
+                <button type="submit" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition shrink-0">新增幣別</button>
+              </div>
+              <div id="customCurrencyInputs" class="hidden grid grid-cols-2 gap-2 pt-1">
+                <input id="customCurCode" type="text" maxlength="5" placeholder="代碼 (例: EUR)" class="focus-accent px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs uppercase" />
+                <input id="customCurLabel" type="text" maxlength="12" placeholder="名稱 (例: 歐元)" class="focus-accent px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs" />
+              </div>
+            </form>
+          </div>
+          <!-- Right: Daily rate trend chart -->
+          <div class="lg:col-span-7 p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-700">每日匯率紀錄趨勢</span>
+              <select id="rateChartCurrency" aria-label="選擇匯率幣別" class="focus-accent bg-white border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-medium text-slate-700"></select>
+            </div>
+            <div class="relative h-52">
+              <canvas id="rateTrendChart"></canvas>
+              <div id="rateTrendEmpty" class="hidden absolute inset-0 flex items-center justify-center text-xs text-slate-400">
+                點擊「更新今日匯率」後開始累積每日匯率趨勢
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cloud Email Sync (Supabase) -->
+      <div class="lg:col-span-2 bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <i data-lucide="cloud" class="w-4 h-4 accent-text"></i>
+            <h2 class="text-sm font-bold text-slate-800">雲端信箱同步（Supabase）</h2>
+            <span id="settingsSyncBadge" class="px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-[10px] font-semibold text-slate-600">未連線</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btnSettingsOpenAuth" class="btn-accent px-3.5 py-1.5 rounded-xl text-xs font-semibold transition">登入 / 註冊信箱</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <div class="lg:col-span-6 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="text-slate-500">目前登入帳號</span>
+              <span id="settingsAuthEmail" class="font-semibold text-slate-800 truncate">尚未登入（僅儲存於本機）</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="text-slate-500">上次雲端同步</span>
+              <span id="settingsLastSync" class="font-medium text-slate-600 tabular-nums">尚未同步</span>
+            </div>
+            <div id="settingsCloudActions" class="hidden flex flex-wrap gap-2 pt-1">
+              <button type="button" id="btnCloudPushNow" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition">立即上傳至雲端</button>
+              <button type="button" id="btnCloudPullNow" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">從雲端重新載入</button>
+              <button type="button" id="btnSettingsLogout" class="px-3 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold transition">登出帳號</button>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-relaxed">登入後每次新增、編輯或刪除紀錄都會自動同步至 Supabase 雲端，每位使用者透過 RLS 安全規則完全隔離自己的帳本。</p>
+          </div>
+
+          <form id="formSupabaseConfig" class="lg:col-span-6 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-700">Supabase 專案連線設定（版主設定用）</span>
+              <span class="text-[10px] text-slate-400">可寫入 HTML 內供朋友免設定使用</span>
+            </div>
+            <div class="space-y-2">
+              <input id="inputSupabaseUrl" type="url" placeholder="Project URL（例：https://xxxx.supabase.co）" class="focus-accent w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs" />
+              <input id="inputSupabaseKey" type="text" placeholder="Publishable / anon key" class="focus-accent w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs" />
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button type="submit" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition">儲存並連線</button>
+              <button type="button" id="btnClearSupabaseConfig" class="text-[11px] text-slate-400 hover:text-rose-600 transition">清除本機連線設定</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add / Edit Entry Modal -->
+  <div id="entryModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 sticky top-0 bg-white rounded-t-2xl z-10">
+        <h3 id="modalTitle" class="text-base font-bold text-slate-900">新增追星紀錄</h3>
+        <button id="btnCloseModal" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="entryForm" class="p-5 space-y-4">
+        <input type="hidden" id="entryId" />
+
+        <!-- Status segmented selector -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">選擇收支 / 付款狀態</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="statusPicker">
+            <button type="button" data-status="paid" class="status-opt py-2 px-2 rounded-xl border text-xs font-semibold transition">全額已付</button>
+            <button type="button" data-status="deposit" class="status-opt py-2 px-2 rounded-xl border text-xs font-semibold transition">已付訂金</button>
+            <button type="button" data-status="pending" class="status-opt py-2 px-2 rounded-xl border text-xs font-semibold transition">待付尾款</button>
+            <button type="button" data-status="income" class="status-opt py-2 px-2 rounded-xl border text-xs font-semibold transition">出售回血</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="entryDate" class="block text-xs font-semibold text-slate-600 mb-1">日期</label>
+            <input id="entryDate" type="date" required class="focus-accent w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label for="entryPayment" class="block text-xs font-semibold text-slate-600 mb-1">選擇付款方式</label>
+            <select id="entryPayment" required class="focus-accent w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></select>
+          </div>
+        </div>
+
+        <div id="entryPaymentDetailWrap" class="hidden">
+          <label for="entryPaymentDetail" id="entryPaymentDetailLabel" class="block text-xs font-semibold text-slate-600 mb-1">付款備註</label>
+          <input id="entryPaymentDetail" type="text" list="paymentDetailDatalist" placeholder="" class="focus-accent w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+          <datalist id="paymentDetailDatalist"></datalist>
+        </div>
+
+        <!-- Group & Member selectors -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="entryIdol" class="block text-xs font-semibold text-slate-600 mb-1">選擇團體</label>
+            <select id="entryIdol" required class="focus-accent w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></select>
+          </div>
+          <div>
+            <label for="entryMember" class="block text-xs font-semibold text-slate-600 mb-1">指定成員</label>
+            <select id="entryMember" class="focus-accent w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="sm:col-span-2">
+            <label for="entryItem" class="block text-xs font-semibold text-slate-600 mb-1">品項名稱</label>
+            <input id="entryItem" type="text" required placeholder="例如：克拉盤、Weverse 特典小卡、手燈" class="focus-accent w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label for="entryCategory" class="block text-xs font-semibold text-slate-600 mb-1">選擇分類</label>
+            <select id="entryCategory" required class="focus-accent w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label for="entryCurrency" class="block text-xs font-semibold text-slate-600 mb-1">選擇幣別</label>
+            <select id="entryCurrency" class="focus-accent w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium"></select>
+          </div>
+          <div class="col-span-2">
+            <label for="entryAmount" class="block text-xs font-semibold text-slate-600 mb-1">商品 / 一次付款金額</label>
+            <input id="entryAmount" type="number" min="0" step="0.01" required placeholder="0" class="focus-accent w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm tabular-nums" />
+          </div>
+        </div>
+
+        <!-- Group Buy & Second Payment Section -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 space-y-3">
+          <div class="flex items-center gap-1.5 text-xs font-bold text-slate-700">
+            <i data-lucide="package" class="w-3.5 h-3.5 accent-text"></i>
+            <span>代購與二補資訊（選填）</span>
+          </div>
+          <div>
+            <label for="entryGroupBuyName" class="block text-[11px] font-semibold text-slate-500 mb-1">代購名稱</label>
+            <input id="entryGroupBuyName" type="text" list="groupBuyDatalist" placeholder="例如：小花代購、克拉 12 月通路團、梯子日專團..." class="focus-accent w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm" />
+            <datalist id="groupBuyDatalist"></datalist>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="entrySecondPayStatus" class="block text-[11px] font-semibold text-slate-500 mb-1">代購二補狀態</label>
+              <select id="entrySecondPayStatus" class="focus-accent w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm">
+                <option value="none">非代購 / 無二補</option>
+                <option value="pending">待二補（未付款）</option>
+                <option value="paid">已二補（計入總支出）</option>
+              </select>
+            </div>
+            <div>
+              <label for="entrySecondPayAmount" class="block text-[11px] font-semibold text-slate-500 mb-1">二補金額 (TWD)</label>
+              <input id="entrySecondPayAmount" type="number" min="0" step="1" placeholder="0" class="focus-accent w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm tabular-nums disabled:bg-slate-100 disabled:text-slate-400" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 border-t border-slate-200/70">
+            <div>
+              <label for="entryItemStatus" class="block text-[11px] font-semibold text-slate-500 mb-1">商品狀態</label>
+              <select id="entryItemStatus" class="focus-accent w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm">
+                <option value="instock">現貨</option>
+                <option value="preorder">預購</option>
+              </select>
+            </div>
+            <div id="entryExpectedShipWrap" class="hidden">
+              <label for="entryExpectedShip" class="block text-[11px] font-semibold text-slate-500 mb-1">預計出貨時間</label>
+              <input id="entryExpectedShip" type="text" placeholder="例如：2027/02 下旬、2027 Q1" class="focus-accent w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm" />
+            </div>
+          </div>
+        </div>
+
+        <div class="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2 text-xs">
+          <span id="entryPreviewLabel" class="text-slate-500">折合新台幣預估</span>
+          <span id="entryTwdPreview" class="text-sm font-bold text-slate-900 tabular-nums">$0 TWD</span>
+        </div>
+
+        <!-- Catalog Auto-Match & Photo Upload -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-700">
+              <i data-lucide="image" class="w-3.5 h-3.5 accent-text"></i>
+              <span>周邊照片與圖鑑配對（選填）</span>
+            </div>
+            <span id="catalogMatchBadge" class="hidden px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[10px] font-semibold text-emerald-700">已找到圖鑑</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <button type="button" id="btnPreviewEntryPhoto" class="w-16 h-20 rounded-xl border border-dashed border-slate-200 bg-white overflow-hidden flex items-center justify-center shrink-0 text-slate-400 hover:border-slate-300 transition" title="點擊預覽照片">
+              <img id="entryPhotoPreviewImg" src="" alt="周邊預覽" class="hidden w-full h-full object-cover" />
+              <span id="entryPhotoPlaceholder" class="text-[10px] text-center px-1 leading-tight">無照片</span>
+            </button>
+            <div class="flex-1 min-w-0 space-y-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition">
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                  <span>上傳周邊照片</span>
+                  <input id="entryPhotoInput" type="file" accept="image/*" class="hidden" />
+                </label>
+                <button type="button" id="btnRemoveEntryPhoto" class="hidden px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-600 text-xs font-medium text-slate-600 transition">移除照片</button>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-600 cursor-pointer select-none">
+                <input id="entrySaveToCatalog" type="checkbox" checked class="rounded border-slate-300" />
+                <span>自動收錄至「我的圖鑑」，下次輸入同名周邊自動配對</span>
+              </label>
+              <p class="text-[10px] text-slate-400 leading-relaxed">註：KOCA 目前未開放外部網頁直接串接圖鑑 API 或以圖搜圖，這裡會優先比對你的本地圖鑑庫，找不到時可直接上傳照片存於瀏覽器。</p>
+            </div>
+          </div>
+          <div id="catalogMatchBox" class="hidden pt-1 space-y-1.5">
+            <div class="text-[10px] font-semibold text-slate-500">符合的本地圖鑑（點擊套用照片）</div>
+            <div id="catalogMatchList" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <div>
+          <label for="entryNote" class="block text-xs font-semibold text-slate-600 mb-1">備註（選填）</label>
+          <textarea id="entryNote" rows="2" placeholder="可填寫特典版本、匯款末五碼、寄送方式..." class="focus-accent w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm resize-none"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" id="btnCancelModal" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50 transition">取消</button>
+          <button type="submit" class="btn-accent px-5 py-2 rounded-xl text-sm font-semibold">儲存紀錄</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Auth Modal (Supabase Email Sync) -->
+  <div id="authModal" class="hidden fixed inset-0 z-[55] flex items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <i data-lucide="cloud" class="w-4 h-4 accent-text"></i>
+          <h3 class="text-base font-bold text-slate-900">信箱雲端同步</h3>
+        </div>
+        <button type="button" id="btnCloseAuthModal" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div id="authNotConfiguredBox" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-700 leading-relaxed space-y-1">
+          <div class="font-bold">尚未設定 Supabase 連線資訊</div>
+          <div>請先到「設定 → 雲端信箱同步（Supabase）」填入 Project URL 與 anon key，或直接將它們寫進 HTML 檔頭後上傳至 GitHub Pages。</div>
+        </div>
+
+        <div id="authLoggedInBox" class="hidden space-y-3">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5 text-xs">
+            <div class="text-slate-500">已登入信箱帳號</div>
+            <div id="authCurrentEmail" class="text-sm font-bold text-slate-900 break-all"></div>
+            <div id="authCurrentSyncInfo" class="text-[11px] text-slate-500">尚未同步</div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="btnModalPushNow" class="btn-accent flex-1 px-4 py-2 rounded-xl text-xs font-semibold">立即上傳至雲端</button>
+            <button type="button" id="btnModalPullNow" class="flex-1 px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">從雲端還原</button>
+          </div>
+          <button type="button" id="btnModalLogout" class="w-full px-4 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs font-semibold text-rose-600 transition">登出帳號</button>
+        </div>
+
+        <div id="authFormWrap" class="space-y-4">
+          <button type="button" id="btnGoogleSignIn" class="w-full py-2.5 px-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-700 flex items-center justify-center gap-2.5 transition">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+            </svg>
+            <span>使用 Google 帳號登入</span>
+          </button>
+          <div class="flex items-center gap-3 text-[11px] text-slate-400">
+            <span class="flex-1 h-px bg-slate-200"></span>
+            <span>或使用一般信箱</span>
+            <span class="flex-1 h-px bg-slate-200"></span>
+          </div>
+          <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl text-xs font-medium">
+            <button type="button" data-auth-mode="signin" class="auth-mode-btn py-1.5 rounded-lg transition">密碼登入</button>
+            <button type="button" data-auth-mode="signup" class="auth-mode-btn py-1.5 rounded-lg transition">註冊帳號</button>
+            <button type="button" data-auth-mode="magic" class="auth-mode-btn py-1.5 rounded-lg transition">免密碼信箱</button>
+          </div>
+
+          <form id="authForm" class="space-y-3">
+            <div>
+              <label for="authEmailInput" class="block text-xs font-semibold text-slate-600 mb-1">電子信箱</label>
+              <input id="authEmailInput" type="email" required placeholder="you@example.com" class="focus-accent w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+            </div>
+            <div id="authPasswordWrap">
+              <label for="authPasswordInput" class="block text-xs font-semibold text-slate-600 mb-1">密碼（至少 6 碼）</label>
+              <input id="authPasswordInput" type="password" minlength="6" placeholder="請輸入密碼" class="focus-accent w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+            </div>
+            <div id="authMessageBox" class="hidden p-2.5 rounded-xl text-xs leading-relaxed"></div>
+            <button id="btnAuthSubmit" type="submit" class="btn-accent w-full py-2.5 rounded-xl text-sm font-semibold transition">登入並同步</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="photoLightbox" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-sm w-full overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100">
+        <span id="lightboxTitle" class="text-xs font-bold text-slate-800 truncate">周邊照片預覽</span>
+        <button type="button" id="btnCloseLightbox" class="w-7 h-7 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-4 flex items-center justify-center bg-slate-50">
+        <img id="lightboxImg" src="" alt="周邊照片" class="max-h-[65vh] w-auto rounded-xl object-contain" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-slate-200 p-5 space-y-4">
+      <h3 id="confirmTitle" class="text-base font-bold text-slate-900">確認操作</h3>
+      <p id="confirmMessage" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2">
+        <button id="btnConfirmCancel" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50">取消</button>
+        <button id="btnConfirmOk" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-sm font-semibold text-white">確定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2 transition">
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "starledger_data_v4";
+      const SUPABASE_CFG_KEY = "starledger_supabase_cfg_v1";
+      // ★ 部署到 GitHub Pages 給朋友使用前，可將你的 Supabase Project URL 與 Publishable/anon key 填在這裡，朋友開啟網址即可直接註冊登入（完全免設定）
+      const DEFAULT_SUPABASE_URL = "https://llderkmzxjxozjciyuqi.supabase.co";
+      const DEFAULT_SUPABASE_ANON_KEY = "sb_publishable_ref5cqdQ9S8l_mSKuJAtOA_bZ-oQ-F6";
+      const LEGACY_KEYS = ["starledger_data_v3"];
+
+      const THEMES = [
+        { id: "mist_slate", label: "霧灰海鹽藍", colors: ["#e4eaea", "#c6d8e4", "#a2c0cc", "#ead8cc"] },
+        { id: "plum_wine", label: "絲絨酒紅紫", colors: ["#4e2d3b", "#824d61", "#9c7fa8", "#e6dce2"] },
+        { id: "obsidian_dark", label: "霧感曜石黑", colors: ["#181a1f", "#2e333c", "#5e6675", "#b4bcc8"] }
+      ];
+
+      const DEFAULT_PAYMENT_METHODS = [
+        { name: "現金", needsDetail: false, detailLabel: "", placeholder: "", suggestions: [] },
+        { name: "轉帳/匯款", needsDetail: true, detailLabel: "轉帳戶頭備註", placeholder: "例如：國泰世華、台新 Richart、郵局...", suggestions: [] },
+        { name: "信用卡", needsDetail: true, detailLabel: "信用卡名稱備註", placeholder: "例如：國泰 CUBE、玉山 U Bear、台新 @GoGo...", suggestions: [] },
+        { name: "行動支付", needsDetail: true, detailLabel: "行動支付方式（可選擇或自行輸入）", placeholder: "例如：LINE Pay、街口支付、Apple Pay...", suggestions: ["LINE Pay", "街口支付", "Apple Pay", "Google Pay", "全支付", "悠遊付", "台灣 Pay", "icash Pay"] },
+        { name: "超商貨到付款", needsDetail: false, detailLabel: "", placeholder: "", suggestions: [] }
+      ];
+
+      const ITEM_STATUS_META = {
+        instock: { label: "現貨", badge: "bg-teal-50 text-teal-700 border-teal-200" },
+        preorder: { label: "預購", badge: "bg-sky-50 text-sky-700 border-sky-200" }
+      };
+
+      const STATUS_META = {
+        paid: { label: "全額已付", badge: "bg-slate-100 text-slate-700 border-slate-200" },
+        deposit: { label: "已付訂金", badge: "bg-amber-50 text-amber-700 border-amber-200" },
+        pending: { label: "待付尾款", badge: "bg-rose-50 text-rose-700 border-rose-200" },
+        income: { label: "出售回血", badge: "bg-emerald-50 text-emerald-700 border-emerald-200" }
+      };
+
+      const SECOND_PAY_META = {
+        none: { label: "無二補", badge: "" },
+        pending: { label: "待二補", badge: "bg-amber-50 text-amber-700 border-amber-200" },
+        paid: { label: "已二補", badge: "bg-indigo-50 text-indigo-700 border-indigo-200" }
+      };
+
+      const DEFAULT_CURRENCIES = {
+        TWD: "TWD 台幣",
+        JPY: "JPY 日圓",
+        KRW: "KRW 韓元"
+      };
+
+      const CURRENCY_PRESETS = {
+        JPY: "JPY 日圓",
+        KRW: "KRW 韓元",
+        USD: "USD 美金",
+        HKD: "HKD 港幣",
+        CNY: "CNY 人民幣",
+        EUR: "EUR 歐元",
+        GBP: "GBP 英鎊",
+        SGD: "SGD 新加坡幣",
+        THB: "THB 泰銖",
+        AUD: "AUD 澳幣",
+        CAD: "CAD 加拿大幣",
+        MYR: "MYR 馬幣",
+        PHP: "PHP 披索"
+      };
+
+      const DEFAULT_RATE_FALLBACK = {
+        TWD: 1,
+        JPY: 0.215,
+        KRW: 0.024,
+        USD: 32.2,
+        HKD: 4.13,
+        CNY: 4.45,
+        EUR: 34.8,
+        GBP: 41.2,
+        SGD: 24.1,
+        THB: 0.94,
+        AUD: 21.1,
+        CAD: 23.2,
+        MYR: 7.3,
+        PHP: 0.56
+      };
+
+      const DEFAULT_IDOLS = [
+        {
+          id: "bts",
+          name: "BTS 防彈少年團",
+          emoji: "💜",
+          color: "#6B7F90",
+          members: ["RM", "Jin", "SUGA", "j-hope", "Jimin", "V", "Jung Kook"]
+        },
+        {
+          id: "svt",
+          name: "Seventeen",
+          emoji: "💎",
+          color: "#C49A9A",
+          members: ["S.COUPS", "JEONGHAN", "JOSHUA", "JUN", "HOSHI", "WONWOO", "WOOZI", "THE 8", "MINGYU", "DK", "SEUNGKWAN", "VERNON", "DINO"]
+        },
+        {
+          id: "ateez",
+          name: "ATEEZ",
+          emoji: "🏴‍☠️",
+          color: "#9DB0BE",
+          members: ["HONGJOONG", "SEONGHWA", "YUNHO", "YEOSANG", "SAN", "MINGI", "WOOYOUNG", "JONGHO"]
+        }
+      ];
+
+      function getCurrentMonthStr() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+      }
+
+      function shiftMonth(ym, delta) {
+        const [y, m] = ym.split("-").map(Number);
+        const d = new Date(y, m - 1 + delta, 1);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+      }
+
+      function makeDefaultState() {
+        const cur = getCurrentMonthStr();
+        const prev1 = shiftMonth(cur, -1);
+        const prev2 = shiftMonth(cur, -2);
+        return {
+          appTitle: "偶像的ATM",
+          appSubtitle: "追星記帳・成員・代購二補管理",
+          theme: "obsidian_dark",
+          budget: 10000,
+          currencies: { ...DEFAULT_CURRENCIES },
+          rates: {
+            TWD: 1,
+            JPY: 0.215,
+            KRW: 0.024
+          },
+          ratesLastUpdated: "",
+          ratesLastSource: "default",
+          ratesHistory: [],
+          paymentMethods: JSON.parse(JSON.stringify(DEFAULT_PAYMENT_METHODS)),
+          idols: JSON.parse(JSON.stringify(DEFAULT_IDOLS)),
+          categories: [
+            "專輯",
+            "小卡 / 特典",
+            "演唱會門票",
+            "官方周邊",
+            "會員 / Bubble",
+            "代購 / 運費",
+            "應援物",
+            "機票住宿",
+            "其他"
+          ],
+          entries: [
+            {
+              id: "e1",
+              date: `${cur}-14`,
+              idolId: "bts",
+              member: "Jimin",
+              item: "SOLO 寫真集特裝版",
+              category: "官方周邊",
+              currency: "KRW",
+              amount: 42000,
+              payment: "轉帳/匯款", paymentDetail: "", itemStatus: "instock", expectedShip: "",
+              status: "paid",
+              groupBuyName: "阿米代購小團",
+              secondPayStatus: "paid",
+              secondPayAmount: 185,
+              note: "含 Weverse 特典明信片"
+            },
+            {
+              id: "e2",
+              date: `${cur}-10`,
+              idolId: "svt",
+              member: "WONWOO",
+              item: "克拉盤 + 通路特典卡",
+              category: "專輯",
+              currency: "TWD",
+              amount: 520,
+              payment: "轉帳/匯款", paymentDetail: "台新 Richart", itemStatus: "preorder", expectedShip: "2027/01 下旬",
+              status: "deposit",
+              groupBuyName: "克拉 12 月通路團",
+              secondPayStatus: "pending",
+              secondPayAmount: 120,
+              note: "已匯款本體，待國際運費二補"
+            },
+            {
+              id: "e3",
+              date: `${cur}-06`,
+              idolId: "ateez",
+              member: "SAN",
+              item: "日本巡迴周邊徽章",
+              category: "官方周邊",
+              currency: "JPY",
+              amount: 3800,
+              payment: "信用卡", paymentDetail: "國泰 CUBE", itemStatus: "preorder", expectedShip: "2027/02 中旬",
+              status: "pending",
+              groupBuyName: "梯子日專應援團",
+              secondPayStatus: "pending",
+              secondPayAmount: 150,
+              note: "預計月底到台補款"
+            },
+            {
+              id: "e4",
+              date: `${cur}-03`,
+              idolId: "svt",
+              member: "MINGYU",
+              item: "重複專卡出售",
+              category: "小卡 / 特典",
+              currency: "TWD",
+              amount: 320,
+              payment: "轉帳/匯款", paymentDetail: "", itemStatus: "instock", expectedShip: "",
+              status: "income",
+              groupBuyName: "",
+              secondPayStatus: "none",
+              secondPayAmount: 0,
+              note: "賣貨便已取貨"
+            },
+            {
+              id: "e5",
+              date: `${prev1}-21`,
+              idolId: "bts",
+              member: "Jung Kook",
+              item: "Weverse Membership 續會",
+              category: "會員 / Bubble",
+              currency: "KRW",
+              amount: 25000,
+              payment: "信用卡", paymentDetail: "", itemStatus: "instock", expectedShip: "",
+              status: "paid",
+              groupBuyName: "",
+              secondPayStatus: "none",
+              secondPayAmount: 0,
+              note: "數位會員"
+            },
+            {
+              id: "e6",
+              date: `${prev2}-15`,
+              idolId: "ateez",
+              member: "",
+              item: "全體回歸迷你專 PB 版",
+              category: "專輯",
+              currency: "TWD",
+              amount: 640,
+              payment: "超商貨到付款", paymentDetail: "", itemStatus: "instock", expectedShip: "",
+              status: "paid",
+              groupBuyName: "梯子小幫手團",
+              secondPayStatus: "paid",
+              secondPayAmount: 95,
+              note: "全專含海報"
+            }
+          ]
+        };
+      }
+
+      let state = loadState();
+      let activeTab = "dashboard";
+      let chartMode = "category";
+      let modalStatus = "paid";
+      let modalPhotoData = "";
+      let supabaseClient = null;
+      let currentUser = null;
+      let authMode = "signin";
+      let cloudSyncTimer = null;
+      let cloudSyncState = "offline"; // offline | idle | syncing | synced | error
+      let lastCloudSyncAt = "";
+      let suppressCloudPush = false;
+      let donutChart = null;
+      let barChart = null;
+      let rateTrendChart = null;
+      let selectedRateChartCur = "KRW";
+      let isFetchingRates = false;
+      let pendingConfirmAction = null;
+
+      const filters = {
+        month: "all",
+        idol: "all",
+        member: "all",
+        category: "all",
+        status: "all",
+        itemStatus: "all",
+        search: "",
+        sort: "date_desc"
+      };
+
+      function loadState() {
+        try {
+          let raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            for (const lk of LEGACY_KEYS) {
+              const lraw = localStorage.getItem(lk);
+              if (lraw) { raw = lraw; break; }
+            }
+          }
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.entries) && Array.isArray(parsed.idols)) {
+              parsed.idols.forEach((i) => {
+                if (!Array.isArray(i.members)) i.members = [];
+              });
+              parsed.entries.forEach((e) => {
+                if (typeof e.member !== "string") e.member = "";
+                if (typeof e.groupBuyName !== "string") e.groupBuyName = "";
+                if (!e.secondPayStatus) e.secondPayStatus = "none";
+                e.secondPayAmount = Number(e.secondPayAmount) || 0;
+                if (typeof e.paymentDetail !== "string") e.paymentDetail = "";
+                if (!e.itemStatus) e.itemStatus = "instock";
+                if (typeof e.expectedShip !== "string") e.expectedShip = "";
+                if (e.payment === "轉帳 / 匯款") e.payment = "轉帳/匯款";
+                if (e.payment === "行動支付 (LINE Pay / 街口)") e.payment = "行動支付";
+              });
+              if (!Array.isArray(parsed.paymentMethods) || parsed.paymentMethods.length === 0) {
+                parsed.paymentMethods = JSON.parse(JSON.stringify(DEFAULT_PAYMENT_METHODS));
+              }
+              if (typeof parsed.ratesLastUpdated !== "string") parsed.ratesLastUpdated = "";
+              if (!parsed.ratesLastSource) parsed.ratesLastSource = "manual";
+              if (!Array.isArray(parsed.ratesHistory)) parsed.ratesHistory = [];
+              if (!parsed.currencies || typeof parsed.currencies !== "object") {
+                parsed.currencies = { ...DEFAULT_CURRENCIES };
+              }
+              if (!parsed.currencies.TWD) parsed.currencies.TWD = "TWD 台幣";
+              if (!["mist_slate","plum_wine","obsidian_dark"].includes(parsed.theme)) parsed.theme = "plum_wine";
+              if (typeof parsed.appTitle !== "string" || !parsed.appTitle.trim()) parsed.appTitle = "偶像的ATM";
+              if (typeof parsed.appSubtitle !== "string") parsed.appSubtitle = "追星記帳・成員・代購二補管理";
+              if (!Array.isArray(parsed.catalog)) parsed.catalog = [];
+              return parsed;
+            }
+          }
+        } catch (err) {
+          // ignore storage error
+        }
+        return makeDefaultState();
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // ignore storage error
+        }
+        if (!suppressCloudPush && currentUser && supabaseClient) {
+          scheduleCloudPush();
+        }
+      }
+
+      function toTwd(amount, currency) {
+        const rate = Number(state.rates[currency] ?? 1);
+        const num = Number(amount) || 0;
+        return Math.round(num * rate);
+      }
+
+      function getEntryTotalTwd(e) {
+        const base = toTwd(e.amount, e.currency);
+        const sp = e.secondPayStatus === "paid" ? (Number(e.secondPayAmount) || 0) : 0;
+        return base + sp;
+      }
+
+      function fmtTwd(num) {
+        const n = Math.round(Number(num) || 0);
+        const prefix = n < 0 ? "-$" : "$";
+        return prefix + Math.abs(n).toLocaleString("zh-TW");
+      }
+
+      function fmtOrig(amount, currency) {
+        const n = Number(amount) || 0;
+        if (currency === "TWD") return `$${n.toLocaleString("zh-TW")}`;
+        return `${n.toLocaleString("zh-TW")} ${currency}`;
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        document.getElementById("toastText").textContent = msg;
+        toast.classList.remove("hidden");
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => {
+          toast.classList.add("hidden");
+        }, 2400);
+      }
+
+      function openConfirm(title, message, onOk) {
+        document.getElementById("confirmTitle").textContent = title;
+        document.getElementById("confirmMessage").textContent = message;
+        pendingConfirmAction = onOk;
+        document.getElementById("confirmModal").classList.remove("hidden");
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function getIdol(id) {
+        return state.idols.find((i) => i.id === id) || { id: "", name: "未指定", emoji: "⭐", color: "#64748b", members: [] };
+      }
+
+      function getFilteredEntries() {
+        const q = filters.search.trim().toLowerCase();
+        const list = state.entries.filter((e) => {
+          if (filters.month !== "all" && !e.date.startsWith(filters.month)) return false;
+          if (filters.idol !== "all" && e.idolId !== filters.idol) return false;
+          if (filters.member !== "all") {
+            if (filters.member === "__none__") {
+              if (e.member) return false;
+            } else if (e.member !== filters.member) {
+              return false;
+            }
+          }
+          if (filters.category !== "all" && e.category !== filters.category) return false;
+          if (filters.itemStatus !== "all" && (e.itemStatus || "instock") !== filters.itemStatus) return false;
+          if (filters.status !== "all") {
+            if (filters.status === "gb_all") {
+              if (!e.groupBuyName && e.secondPayStatus === "none") return false;
+            } else if (filters.status === "gb_pending") {
+              if (e.secondPayStatus !== "pending") return false;
+            } else if (filters.status === "gb_paid") {
+              if (e.secondPayStatus !== "paid") return false;
+            } else if (e.status !== filters.status) {
+              return false;
+            }
+          }
+          if (q) {
+            const idolName = getIdol(e.idolId).name.toLowerCase();
+            const hay = `${e.item} ${e.member || ""} ${e.groupBuyName || ""} ${e.note || ""} ${e.category} ${e.payment} ${e.paymentDetail || ""} ${e.itemStatus === "preorder" ? "預購" : "現貨"} ${e.expectedShip || ""} ${idolName}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        list.sort((a, b) => {
+          if (filters.sort === "date_desc") return b.date.localeCompare(a.date) || b.id.localeCompare(a.id);
+          if (filters.sort === "date_asc") return a.date.localeCompare(b.date) || a.id.localeCompare(b.id);
+          const ta = getEntryTotalTwd(a);
+          const tb = getEntryTotalTwd(b);
+          if (filters.sort === "amount_desc") return tb - ta;
+          if (filters.sort === "amount_asc") return ta - tb;
+          return 0;
+        });
+        return list;
+      }
+
+      function applyBranding() {
+        const title = (state.appTitle || "偶像的ATM").trim() || "偶像的ATM";
+        const subtitle = typeof state.appSubtitle === "string" ? state.appSubtitle.trim() : "追星記帳・成員・代購二補管理";
+        const h1 = document.getElementById("appHeaderTitle");
+        const sub = document.getElementById("appHeaderSubtitle");
+        if (h1) h1.textContent = title;
+        if (sub) {
+          sub.textContent = subtitle;
+          sub.classList.toggle("hidden", !subtitle);
+        }
+        document.title = subtitle ? `${title} — ${subtitle}` : title;
+      }
+
+      function applyTheme() {
+        document.body.setAttribute("data-theme", state.theme || "plum_wine");
+        applyBranding();
+      }
+
+      function renderTabs() {
+        document.querySelectorAll(".nav-tab").forEach((btn) => {
+          const isAct = btn.dataset.tab === activeTab;
+          btn.classList.toggle("tab-active", isAct);
+          btn.classList.toggle("text-slate-600", !isAct);
+          btn.classList.toggle("hover:text-slate-900", !isAct);
+        });
+        document.getElementById("viewDashboard").classList.toggle("hidden", activeTab !== "dashboard");
+        document.getElementById("viewLedger").classList.toggle("hidden", activeTab !== "ledger");
+        document.getElementById("viewSettings").classList.toggle("hidden", activeTab !== "settings");
+        document.getElementById("filterBar").classList.toggle("hidden", activeTab === "settings");
+      }
+
+      function renderFilterOptions() {
+        // Months
+        const monthSet = new Set([getCurrentMonthStr()]);
+        state.entries.forEach((e) => {
+          if (e.date && e.date.length >= 7) monthSet.add(e.date.slice(0, 7));
+        });
+        const months = Array.from(monthSet).sort((a, b) => b.localeCompare(a));
+        const fm = document.getElementById("filterMonth");
+        const prevMonth = filters.month;
+        fm.innerHTML = `<option value="all">全部月份</option>` +
+          months.map((m) => `<option value="${m}">${m.replace("-", " 年 ")} 月</option>`).join("");
+        fm.value = months.includes(prevMonth) || prevMonth === "all" ? prevMonth : "all";
+        filters.month = fm.value;
+
+        // Groups dropdown
+        const fi = document.getElementById("filterIdol");
+        fi.innerHTML = `<option value="all">全部團體</option>` +
+          state.idols.map((i) => `<option value="${i.id}">${escapeHtml(i.emoji)} ${escapeHtml(i.name)}</option>`).join("");
+        fi.value = state.idols.some((i) => i.id === filters.idol) || filters.idol === "all" ? filters.idol : "all";
+        filters.idol = fi.value;
+
+        // Members dropdown (dependent on selected group)
+        const fmem = document.getElementById("filterMember");
+        let memberList = [];
+        if (filters.idol === "all") {
+          const seen = new Set();
+          state.idols.forEach((i) => (i.members || []).forEach((m) => seen.add(m)));
+          state.entries.forEach((e) => { if (e.member) seen.add(e.member); });
+          memberList = Array.from(seen);
+        } else {
+          const g = getIdol(filters.idol);
+          const seen = new Set(g.members || []);
+          state.entries.forEach((e) => { if (e.idolId === filters.idol && e.member) seen.add(e.member); });
+          memberList = Array.from(seen);
+        }
+        const prevMember = filters.member;
+        fmem.innerHTML = `<option value="all">全部成員</option><option value="__none__">全體 / 未指定</option>` +
+          memberList.map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
+        fmem.value = (prevMember === "all" || prevMember === "__none__" || memberList.includes(prevMember)) ? prevMember : "all";
+        filters.member = fmem.value;
+
+        // Category dropdown
+        const fc = document.getElementById("filterCategory");
+        fc.innerHTML = `<option value="all">全部分類</option>` +
+          state.categories.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+        fc.value = state.categories.includes(filters.category) || filters.category === "all" ? filters.category : "all";
+        filters.category = fc.value;
+
+        document.getElementById("filterStatus").value = filters.status;
+        document.getElementById("filterItemStatus").value = filters.itemStatus;
+
+        // Quick Group chips
+        const chips = document.getElementById("idolQuickChips");
+        const allActive = filters.idol === "all";
+        let html = `<button data-idol-chip="all" class="shrink-0 px-3 py-1 rounded-full text-xs font-medium border transition ${allActive ? "chip-active" : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"}">全部團體</button>`;
+        state.idols.forEach((i) => {
+          const act = filters.idol === i.id;
+          html += `<button data-idol-chip="${i.id}" class="shrink-0 px-3 py-1 rounded-full text-xs font-medium border flex items-center gap-1 transition ${act ? "chip-active" : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"}">
+            <span>${escapeHtml(i.emoji)}</span>
+            <span>${escapeHtml(i.name)}</span>
+          </button>`;
+        });
+        chips.innerHTML = html;
+      }
+
+      function renderDashboard(filtered) {
+        let expense = 0;
+        let paidSecondPayTotal = 0;
+        let income = 0;
+        let incomeCount = 0;
+        let pendingAmt = 0;
+        let pendingCount = 0;
+
+        filtered.forEach((e) => {
+          const base = toTwd(e.amount, e.currency);
+          const spAmt = Number(e.secondPayAmount) || 0;
+          const total = getEntryTotalTwd(e);
+
+          if (e.status === "income") {
+            income += base;
+            incomeCount++;
+          } else {
+            expense += total;
+            if (e.secondPayStatus === "paid") paidSecondPayTotal += spAmt;
+
+            let isPending = false;
+            if (e.status === "deposit" || e.status === "pending") {
+              pendingAmt += base;
+              isPending = true;
+            }
+            if (e.secondPayStatus === "pending") {
+              pendingAmt += spAmt;
+              isPending = true;
+            }
+            if (isPending) pendingCount++;
+          }
+        });
+
+        const net = expense - income;
+        document.getElementById("kpiNet").textContent = fmtTwd(net);
+        document.getElementById("kpiCount").textContent = `共 ${filtered.length} 筆紀錄（含已二補）`;
+        document.getElementById("kpiExpense").textContent = fmtTwd(expense);
+        document.getElementById("kpiSecondPayInfo").textContent = `含已付二補 ${fmtTwd(paidSecondPayTotal)}`;
+        document.getElementById("kpiIncome").textContent = fmtTwd(income);
+        document.getElementById("kpiIncomeCount").textContent = `${incomeCount} 筆回血紀錄`;
+        document.getElementById("kpiPendingAmount").textContent = fmtTwd(pendingAmt);
+        document.getElementById("kpiPendingCount").textContent = `${pendingCount} 筆未結清 / 待二補`;
+
+        // Budget progress
+        const targetMonth = filters.month === "all" ? getCurrentMonthStr() : filters.month;
+        const monthSpend = state.entries
+          .filter((e) => e.date.startsWith(targetMonth) && e.status !== "income")
+          .reduce((s, e) => s + getEntryTotalTwd(e), 0);
+        const monthIncome = state.entries
+          .filter((e) => e.date.startsWith(targetMonth) && e.status === "income")
+          .reduce((s, e) => s + toTwd(e.amount, e.currency), 0);
+        const monthNet = Math.max(0, monthSpend - monthIncome);
+        const budget = Math.max(0, Number(state.budget) || 0);
+        const pct = budget > 0 ? Math.min(100, Math.round((monthNet / budget) * 100)) : 0;
+        const remain = budget - monthNet;
+
+        document.getElementById("budgetMonthLabel").textContent = targetMonth.replace("-", "/");
+        document.getElementById("budgetUsedText").textContent = fmtTwd(monthNet);
+        document.getElementById("budgetTargetText").textContent = fmtTwd(budget);
+        document.getElementById("budgetPercentText").textContent = budget > 0 ? `${pct}% 已使用（淨花費）` : "尚未設定預算";
+        document.getElementById("budgetRemainText").textContent = remain >= 0 ? `剩餘 ${fmtTwd(remain)}` : `超支 ${fmtTwd(Math.abs(remain))}`;
+
+        const bar = document.getElementById("budgetBar");
+        bar.style.width = `${pct}%`;
+        const isOver = budget > 0 && remain < 0;
+        const isWarn = budget > 0 && !isOver && pct >= 80;
+        bar.classList.toggle("bg-rose-500", isOver);
+        bar.classList.toggle("bg-amber-500", isWarn);
+        bar.classList.toggle("accent-bar", !isOver && !isWarn);
+
+        // Recent list
+        const recentEl = document.getElementById("recentList");
+        const recent = filtered.slice(0, 6);
+        if (recent.length === 0) {
+          recentEl.innerHTML = `<div class="py-8 text-center text-sm text-slate-400">尚無符合條件的追星紀錄</div>`;
+        } else {
+          recentEl.innerHTML = recent.map((e) => {
+            const idol = getIdol(e.idolId);
+            const meta = STATUS_META[e.status] || STATUS_META.paid;
+            const totalTwd = getEntryTotalTwd(e);
+            const isInc = e.status === "income";
+            const spMeta = SECOND_PAY_META[e.secondPayStatus] || SECOND_PAY_META.none;
+            const spAmt = Number(e.secondPayAmount) || 0;
+            return `<div class="py-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                ${e.photo ? `<button type="button" data-zoom-photo="${escapeHtml(e.id)}" class="w-9 h-10 rounded-lg overflow-hidden border border-slate-200 shrink-0 hover:opacity-90 transition" title="檢視周邊照片"><img src="${e.photo}" alt="" class="w-full h-full object-cover" /></button>` : `<span class="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0 border border-slate-100 bg-slate-50">${escapeHtml(idol.emoji)}</span>`}
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold text-slate-900 truncate flex items-center gap-1.5">
+                    <span class="truncate">${escapeHtml(e.item)}</span>
+                    ${e.member ? `<span class="shrink-0 text-[11px] font-medium px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">${escapeHtml(e.member)}</span>` : ""}
+                  </div>
+                  <div class="text-[11px] text-slate-500 flex flex-wrap items-center gap-1.5 mt-0.5">
+                    <span>${escapeHtml(e.date)}</span>
+                    <span>·</span>
+                    <span>${escapeHtml(idol.name)}</span>
+                    <span class="px-1.5 py-0.5 rounded border ${meta.badge}">${meta.label}</span>
+                    ${e.groupBuyName ? `<span class="px-1.5 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200">代購：${escapeHtml(e.groupBuyName)}</span>` : ""}
+                    ${e.secondPayStatus !== "none" ? `<span class="px-1.5 py-0.5 rounded border ${spMeta.badge}">${spMeta.label}${spAmt > 0 ? ` ${fmtTwd(spAmt)}` : ""}</span>` : ""}
+                    ${e.itemStatus === "preorder" ? `<span class="px-1.5 py-0.5 rounded border ${ITEM_STATUS_META.preorder.badge}">預購${e.expectedShip ? ` · ${escapeHtml(e.expectedShip)}` : ""}</span>` : ""}
+                  </div>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-sm font-bold tabular-nums ${isInc ? "text-emerald-600" : "text-slate-900"}">${isInc ? "+" : "-"}${fmtTwd(totalTwd)}</div>
+                ${e.currency !== "TWD" ? `<div class="text-[11px] text-slate-400 tabular-nums">${fmtOrig(e.amount, e.currency)}</div>` : ""}
+              </div>
+            </div>`;
+          }).join("");
+        }
+
+        // Chart mode toggle buttons
+        document.querySelectorAll(".chart-mode-btn").forEach((b) => {
+          const act = b.dataset.chartMode === chartMode;
+          b.classList.toggle("bg-white", act);
+          b.classList.toggle("shadow-sm", act);
+          b.classList.toggle("text-slate-900", act);
+          b.classList.toggle("text-slate-500", !act);
+        });
+
+        renderCharts(filtered);
+      }
+
+      function renderCharts(filtered) {
+        if (typeof Chart === "undefined") return;
+
+        const expenses = filtered.filter((e) => e.status !== "income");
+        const agg = {};
+        expenses.forEach((e) => {
+          const twd = getEntryTotalTwd(e);
+          if (chartMode === "category") {
+            agg[e.category] = (agg[e.category] || 0) + twd;
+          } else if (chartMode === "idol") {
+            const idol = getIdol(e.idolId);
+            agg[idol.name] = (agg[idol.name] || 0) + twd;
+          } else {
+            const idol = getIdol(e.idolId);
+            const key = e.member ? `${e.member}` : `${idol.name} (全體)`;
+            agg[key] = (agg[key] || 0) + twd;
+          }
+        });
+
+        const labels = Object.keys(agg);
+        const values = Object.values(agg);
+        const isDark = state.theme === "obsidian_dark";
+        const chartTextColor = isDark ? "#b4bcc8" : "#5c6670";
+        const chartGridColor = isDark ? "rgba(255,255,255,0.08)" : "#edf0f4";
+        const pmPalettes = {
+          mist_slate:     ["#a2c0cc", "#c6d8e4", "#ead8cc", "#ccd8de", "#85a7b6"],
+          plum_wine:      ["#824d61", "#9c7fa8", "#4e2d3b", "#b69ec2", "#d9cfd7"],
+          obsidian_dark:  ["#d0d5dd", "#8b94a3", "#5e6675", "#434956", "#a8b1bf"]
+        };
+        const palette = pmPalettes[state.theme] || pmPalettes.plum_wine;
+        const colors = labels.map((l, idx) => palette[idx % palette.length]);
+
+        const donutEmpty = document.getElementById("donutEmpty");
+        donutEmpty.classList.toggle("hidden", labels.length > 0);
+        const donutTotal = values.reduce((a, b) => a + b, 0);
+        const centerLabelEl = document.getElementById("donutCenterLabel");
+        const centerValEl = document.getElementById("donutCenterValue");
+        if (centerLabelEl && centerValEl) {
+          centerLabelEl.classList.toggle("hidden", labels.length === 0);
+          centerValEl.textContent = fmtTwd(donutTotal);
+        }
+
+        if (donutChart) donutChart.destroy();
+        const dCtx = document.getElementById("donutChart").getContext("2d");
+        donutChart = new Chart(dCtx, {
+          type: "doughnut",
+          data: {
+            labels,
+            datasets: [{
+              data: values,
+              backgroundColor: colors,
+              borderWidth: 2,
+              borderColor: isDark ? "#22252b" : "#ffffff"
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: "62%",
+            plugins: {
+              legend: {
+                position: "bottom",
+                labels: { color: chartTextColor, boxWidth: 10, padding: 12, font: { size: 11 } }
+              },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => {
+                    const total = values.reduce((a, b) => a + b, 0) || 1;
+                    const v = ctx.raw || 0;
+                    const p = Math.round((v / total) * 100);
+                    return ` ${ctx.label}: ${fmtTwd(v)} (${p}%)`;
+                  }
+                }
+              }
+            }
+          }
+        });
+
+        const curM = getCurrentMonthStr();
+        const monthList = [];
+        for (let i = 5; i >= 0; i--) monthList.push(shiftMonth(curM, -i));
+        const monthlyExpense = monthList.map((m) =>
+          state.entries
+            .filter((e) => e.date.startsWith(m) && (filters.idol === "all" || e.idolId === filters.idol) && (filters.member === "all" || (filters.member === "__none__" ? !e.member : e.member === filters.member)) && e.status !== "income")
+            .reduce((s, e) => s + getEntryTotalTwd(e), 0)
+        );
+        const monthlyIncome = monthList.map((m) =>
+          state.entries
+            .filter((e) => e.date.startsWith(m) && (filters.idol === "all" || e.idolId === filters.idol) && (filters.member === "all" || (filters.member === "__none__" ? !e.member : e.member === filters.member)) && e.status === "income")
+            .reduce((s, e) => s + toTwd(e.amount, e.currency), 0)
+        );
+
+        const barColors = {
+          mist_slate:     ["#a2c0cc", "#ead8cc"],
+          plum_wine:      ["#9c7fa8", "#824d61"],
+          obsidian_dark:  ["#6e7787", "#c4cad4"]
+        };
+        const bc = barColors[state.theme] || barColors.plum_wine;
+        const themeColor = bc[0];
+
+        if (barChart) barChart.destroy();
+        const bCtx = document.getElementById("barChart").getContext("2d");
+        barChart = new Chart(bCtx, {
+          type: "bar",
+          data: {
+            labels: monthList.map((m) => m.slice(2).replace("-", "/")),
+            datasets: [
+              {
+                label: "支出 (含已二補)",
+                data: monthlyExpense,
+                backgroundColor: themeColor,
+                borderRadius: 6,
+                maxBarThickness: 28
+              },
+              {
+                label: "回血",
+                data: monthlyIncome,
+                backgroundColor: bc[1],
+                borderRadius: 6,
+                maxBarThickness: 28
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: chartGridColor },
+                ticks: {
+                  color: chartTextColor,
+                  font: { size: 11 },
+                  callback: (v) => v >= 1000 ? `${(v / 1000).toFixed(v % 1000 === 0 ? 0 : 1)}k` : v
+                }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { color: chartTextColor, font: { size: 11 } }
+              }
+            },
+            plugins: {
+              legend: {
+                position: "bottom",
+                labels: { color: chartTextColor, boxWidth: 10, padding: 12, font: { size: 11 } }
+              },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => ` ${ctx.dataset.label}: ${fmtTwd(ctx.raw)}`
+                }
+              }
+            }
+          }
+        });
+      }
+
+      function renderLedger(filtered) {
+        const exp = filtered.filter((e) => e.status !== "income").reduce((s, e) => s + getEntryTotalTwd(e), 0);
+        const inc = filtered.filter((e) => e.status === "income").reduce((s, e) => s + toTwd(e.amount, e.currency), 0);
+        const pendingSp = filtered
+          .filter((e) => e.secondPayStatus === "pending")
+          .reduce((s, e) => s + (Number(e.secondPayAmount) || 0), 0);
+        document.getElementById("ledgerSummaryStrip").innerHTML = `
+          <span>顯示 <strong>${filtered.length}</strong> 筆紀錄</span>
+          <div class="flex flex-wrap items-center gap-3 tabular-nums">
+            <span>支出 <strong>${fmtTwd(exp)}</strong></span>
+            <span>待二補 <strong class="text-amber-600">${fmtTwd(pendingSp)}</strong></span>
+            <span>回血 <strong class="text-emerald-600">${fmtTwd(inc)}</strong></span>
+            <span>淨額 <strong>${fmtTwd(exp - inc)}</strong></span>
+          </div>
+        `;
+
+        const tbody = document.getElementById("ledgerTableBody");
+        const empty = document.getElementById("ledgerEmpty");
+        empty.classList.toggle("hidden", filtered.length > 0);
+
+        tbody.innerHTML = filtered.map((e) => {
+          const idol = getIdol(e.idolId);
+          const meta = STATUS_META[e.status] || STATUS_META.paid;
+          const spMeta = SECOND_PAY_META[e.secondPayStatus] || SECOND_PAY_META.none;
+          const spAmt = Number(e.secondPayAmount) || 0;
+          const baseTwd = toTwd(e.amount, e.currency);
+          const totalTwd = getEntryTotalTwd(e);
+          const isInc = e.status === "income";
+          return `<tr class="hover:bg-slate-50/80 transition">
+            <td class="px-4 py-3 text-xs text-slate-600 whitespace-nowrap tabular-nums">${escapeHtml(e.date)}</td>
+            <td class="px-4 py-3 min-w-[210px]">
+              <div class="flex items-start gap-2.5">
+                ${e.photo ? `<button type="button" data-zoom-photo="${escapeHtml(e.id)}" class="w-9 h-11 rounded-lg overflow-hidden border border-slate-200 shrink-0 mt-0.5 hover:opacity-90 transition" title="檢視周邊照片"><img src="${e.photo}" alt="" class="w-full h-full object-cover" /></button>` : ""}
+                <div class="min-w-0">
+                  <div class="font-semibold text-slate-900">${escapeHtml(e.item)}</div>
+              <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                ${e.groupBuyName ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200 text-[11px] font-medium">代購：${escapeHtml(e.groupBuyName)}</span>` : ""}
+                ${e.secondPayStatus !== "none" ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border ${spMeta.badge} text-[11px] font-medium">${spMeta.label}${spAmt > 0 ? ` ${fmtTwd(spAmt)}` : ""}</span>` : ""}
+                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border ${(ITEM_STATUS_META[e.itemStatus] || ITEM_STATUS_META.instock).badge} text-[11px] font-medium">${(ITEM_STATUS_META[e.itemStatus] || ITEM_STATUS_META.instock).label}${e.itemStatus === "preorder" && e.expectedShip ? ` · 預計 ${escapeHtml(e.expectedShip)}` : ""}</span>
+              </div>
+                </div>
+              </div>
+              ${e.note ? `<div class="text-xs text-slate-500 mt-0.5">${escapeHtml(e.note)}</div>` : ""}
+            </td>
+            <td class="px-4 py-3 whitespace-nowrap">
+              <div class="inline-flex flex-col gap-0.5">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium border border-slate-200 bg-white">
+                  <span>${escapeHtml(idol.emoji)}</span>
+                  <span>${escapeHtml(idol.name)}</span>
+                </span>
+                ${e.member ? `<span class="text-[11px] font-semibold text-slate-600 pl-1">成員：${escapeHtml(e.member)}</span>` : `<span class="text-[11px] text-slate-400 pl-1">全體 / 未指定</span>`}
+              </div>
+            </td>
+            <td class="px-4 py-3 text-xs text-slate-700 whitespace-nowrap">${escapeHtml(e.category)}</td>
+            <td class="px-4 py-3 whitespace-nowrap">
+              <button data-cycle-status="${e.id}" title="點擊切換狀態" class="px-2 py-0.5 rounded-full text-xs font-semibold border ${meta.badge} hover:opacity-80 transition">
+                ${meta.label}
+              </button>
+            </td>
+            <td class="px-4 py-3 text-xs text-slate-600 whitespace-nowrap"><div>${escapeHtml(e.payment)}</div>${e.paymentDetail ? `<div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(e.paymentDetail)}</div>` : ""}</td>
+            <td class="px-4 py-3 text-right whitespace-nowrap tabular-nums">
+              <div class="font-bold ${isInc ? "text-emerald-600" : "text-slate-900"}">${isInc ? "+" : "-"}${fmtTwd(totalTwd)}</div>
+              ${e.currency !== "TWD" ? `<div class="text-[11px] text-slate-400">${fmtOrig(e.amount, e.currency)} (${fmtTwd(baseTwd)})</div>` : ""}
+              ${e.secondPayStatus === "paid" && spAmt > 0 ? `<div class="text-[10px] text-indigo-600">含已二補 ${fmtTwd(spAmt)}</div>` : ""}
+            </td>
+            <td class="px-4 py-3 text-right whitespace-nowrap">
+              <div class="row-actions inline-flex items-center gap-1">
+                <button data-edit-id="${e.id}" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition" title="編輯">
+                  <i data-lucide="pencil" class="w-4 h-4"></i>
+                </button>
+                <button data-del-id="${e.id}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="刪除">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </td>
+          </tr>`;
+        }).join("");
+      }
+
+      function renderSettings() {
+        const tp = document.getElementById("themePicker");
+        tp.innerHTML = THEMES.map((t) => {
+          const act = state.theme === t.id;
+          const dots = t.colors.map((c) => `<span class="w-3.5 h-3.5 rounded-full border border-black/10" style="background-color:${c}"></span>`).join("");
+          return `<button data-set-theme="${t.id}" class="px-3 py-2 rounded-xl border text-xs sm:text-sm font-medium flex items-center gap-2 transition ${act ? "chip-active shadow-sm" : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}">
+            <span class="inline-flex items-center gap-0.5">${dots}</span>
+            <span>${t.label}</span>
+          </button>`;
+        }).join("");
+
+        document.getElementById("settingAppTitle").value = state.appTitle || "偶像的ATM";
+        document.getElementById("settingAppSubtitle").value = typeof state.appSubtitle === "string" ? state.appSubtitle : "追星記帳・成員・代購二補管理";
+        document.getElementById("settingBudget").value = state.budget;
+
+        // Groups & Members management cards
+        document.getElementById("idolManageList").innerHTML = state.idols.map((i) => `
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 font-semibold text-sm text-slate-800">
+                <span>${escapeHtml(i.emoji)} ${escapeHtml(i.name)}</span>
+                <span class="text-[11px] text-slate-400 font-normal">(${(i.members || []).length} 位成員)</span>
+              </div>
+              <button data-del-idol="${i.id}" class="text-xs text-slate-400 hover:text-rose-600 px-2 py-0.5 rounded hover:bg-rose-50 transition">移除團體</button>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${(i.members || []).map((m) => `
+                <span class="inline-flex items-center gap-1 pl-2 pr-1 py-0.5 rounded-full text-[11px] font-medium bg-white border border-slate-200 text-slate-700">
+                  <span>${escapeHtml(m)}</span>
+                  <button data-del-member-group="${i.id}" data-del-member-name="${escapeHtml(m)}" class="w-4 h-4 rounded-full hover:bg-slate-200 flex items-center justify-center text-slate-400 hover:text-rose-600">×</button>
+                </span>
+              `).join("")}
+            </div>
+            <div class="flex gap-1.5 pt-1">
+              <input type="text" data-add-member-input="${i.id}" placeholder="新增成員名稱..." class="focus-accent flex-1 px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-xs" />
+              <button type="button" data-add-member-btn="${i.id}" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-medium transition">新增成員</button>
+            </div>
+          </div>
+        `).join("");
+
+        document.getElementById("categoryManageList").innerHTML = state.categories.map((c) => `
+          <span class="inline-flex items-center gap-1 pl-3 pr-1.5 py-1 rounded-full text-xs font-medium border border-slate-200 bg-slate-50">
+            <span>${escapeHtml(c)}</span>
+            <button data-del-cat="${escapeHtml(c)}" class="w-5 h-5 rounded-full hover:bg-slate-200 flex items-center justify-center text-slate-400 hover:text-rose-600" title="移除">×</button>
+          </span>
+        `).join("");
+
+        const pms = Array.isArray(state.paymentMethods) ? state.paymentMethods : DEFAULT_PAYMENT_METHODS;
+        document.getElementById("paymentManageList").innerHTML = pms.map((p) => `
+          <span class="inline-flex items-center gap-1 pl-3 pr-1.5 py-1 rounded-full text-xs font-medium border border-slate-200 bg-slate-50">
+            <span>${escapeHtml(p.name)}${p.needsDetail ? ' <span class="text-[10px] text-slate-400">(含備註)</span>' : ''}</span>
+            <button data-del-pm="${escapeHtml(p.name)}" class="w-5 h-5 rounded-full hover:bg-slate-200 flex items-center justify-center text-slate-400 hover:text-rose-600" title="移除">×</button>
+          </span>
+        `).join("");
+
+        const statusTextEl = document.getElementById("ratesStatusText");
+        const badgeEl = document.getElementById("ratesSourceBadge");
+        if (state.ratesLastUpdated) {
+          statusTextEl.textContent = `最後更新：${state.ratesLastUpdated}`;
+        } else {
+          statusTextEl.textContent = "尚未同步每日匯率（目前使用預設值）";
+        }
+        if (state.ratesLastSource === "live") {
+          badgeEl.textContent = "每日即時匯率";
+          badgeEl.className = "px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[10px] font-semibold text-emerald-700 shrink-0";
+        } else if (state.ratesLastSource === "error") {
+          badgeEl.textContent = "連線失敗（快取）";
+          badgeEl.className = "px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[10px] font-semibold text-amber-700 shrink-0";
+        } else {
+          badgeEl.textContent = "手動 / 預設";
+          badgeEl.className = "px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[10px] font-semibold text-slate-500 shrink-0";
+        }
+
+        const fetchBtn = document.getElementById("btnFetchRates");
+        if (fetchBtn) {
+          fetchBtn.disabled = isFetchingRates;
+          fetchBtn.querySelector("span").textContent = isFetchingRates ? "更新中..." : "更新今日匯率";
+        }
+
+        const curMap = state.currencies || DEFAULT_CURRENCIES;
+        const foreignCurs = Object.keys(curMap).filter((c) => c !== "TWD");
+        const rl = document.getElementById("ratesManageList");
+        if (foreignCurs.length === 0) {
+          rl.innerHTML = `<p class="text-xs text-slate-400 py-1">目前僅啟用 TWD 台幣，可於下方新增其他幣別。</p>`;
+        } else {
+          rl.innerHTML = foreignCurs.map((c) => `
+            <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="flex items-center justify-end gap-1.5 w-[56px] shrink-0">
+                <span class="text-xs font-semibold text-slate-700 tabular-nums">1</span>
+                <span class="text-xs font-bold text-slate-700 tracking-[0.08em]" title="${escapeHtml(curMap[c])}">${escapeHtml(c)}</span>
+              </div>
+              <span class="text-xs font-medium text-slate-400 shrink-0">=</span>
+              <input type="number" step="0.0001" min="0.0001" data-rate-cur="${escapeHtml(c)}" value="${state.rates[c] ?? 1}" class="focus-accent flex-1 min-w-0 px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-sm tabular-nums text-right" />
+              <span class="text-[11px] font-semibold text-slate-500 tracking-[0.08em] shrink-0">TWD</span>
+              <button type="button" data-del-cur="${escapeHtml(c)}" class="w-6 h-6 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center shrink-0 transition" title="移除幣別">×</button>
+            </div>
+          `).join("");
+        }
+
+        // Populate preset dropdown for adding new currencies
+        const presetSel = document.getElementById("newCurrencyPreset");
+        if (presetSel) {
+          const prevVal = presetSel.value;
+          const avail = Object.entries(CURRENCY_PRESETS).filter(([code]) => !curMap[code]);
+          presetSel.innerHTML = avail.map(([code, lbl]) => `<option value="${code}">${escapeHtml(lbl)}</option>`).join("") +
+            `<option value="__CUSTOM__">自訂其他幣別...</option>`;
+          if (prevVal && (prevVal === "__CUSTOM__" || avail.some(([k]) => k === prevVal))) {
+            presetSel.value = prevVal;
+          }
+          document.getElementById("customCurrencyInputs").classList.toggle("hidden", presetSel.value !== "__CUSTOM__");
+        }
+
+        // Populate rate trend currency dropdown dynamically
+        const chartSel = document.getElementById("rateChartCurrency");
+        chartSel.innerHTML = foreignCurs.length
+          ? foreignCurs.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(curMap[c])}</option>`).join("")
+          : `<option value="">無外幣</option>`;
+        if (!foreignCurs.includes(selectedRateChartCur)) {
+          selectedRateChartCur = foreignCurs[0] || "";
+        }
+        chartSel.value = selectedRateChartCur;
+        renderRateTrendChart();
+      }
+
+      function renderAll() {
+        applyTheme();
+        renderTabs();
+        renderFilterOptions();
+        const filtered = getFilteredEntries();
+        renderDashboard(filtered);
+        renderLedger(filtered);
+        renderSettings();
+        if (window.lucide && typeof window.lucide.createIcons === "function") {
+          window.lucide.createIcons();
+        }
+      }
+
+      function populateMemberSelect(idolId, selectedMember = "") {
+        const g = getIdol(idolId);
+        const sel = document.getElementById("entryMember");
+        const members = Array.isArray(g.members) ? g.members : [];
+        sel.innerHTML = `<option value="">全體 / 未指定</option>` +
+          members.map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
+        if (selectedMember && !members.includes(selectedMember)) {
+          sel.innerHTML += `<option value="${escapeHtml(selectedMember)}">${escapeHtml(selectedMember)}</option>`;
+        }
+        sel.value = selectedMember || "";
+      }
+
+      function populateModalSelects() {
+        document.getElementById("entryIdol").innerHTML = state.idols
+          .map((i) => `<option value="${i.id}">${escapeHtml(i.emoji)} ${escapeHtml(i.name)}</option>`)
+          .join("");
+        document.getElementById("entryCategory").innerHTML = state.categories
+          .map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
+          .join("");
+        const pms = Array.isArray(state.paymentMethods) ? state.paymentMethods : DEFAULT_PAYMENT_METHODS;
+        document.getElementById("entryPayment").innerHTML = pms
+          .map((p) => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`)
+          .join("");
+        document.getElementById("entryCurrency").innerHTML = Object.entries(state.currencies || DEFAULT_CURRENCIES)
+          .map(([k, v]) => `<option value="${escapeHtml(k)}">${escapeHtml(v)}</option>`)
+          .join("");
+
+        // Populate group-buy autocomplete datalist
+        const gbNames = Array.from(new Set(state.entries.map((e) => (e.groupBuyName || "").trim()).filter(Boolean)));
+        document.getElementById("groupBuyDatalist").innerHTML = gbNames
+          .map((n) => `<option value="${escapeHtml(n)}"></option>`)
+          .join("");
+      }
+
+      function syncPaymentDetailUI(currentDetail = null) {
+        const payName = document.getElementById("entryPayment").value;
+        const pms = Array.isArray(state.paymentMethods) ? state.paymentMethods : DEFAULT_PAYMENT_METHODS;
+        const meta = pms.find((p) => p.name === payName);
+        const wrap = document.getElementById("entryPaymentDetailWrap");
+        const label = document.getElementById("entryPaymentDetailLabel");
+        const input = document.getElementById("entryPaymentDetail");
+        const datalist = document.getElementById("paymentDetailDatalist");
+
+        if (meta && meta.needsDetail) {
+          wrap.classList.remove("hidden");
+          label.textContent = meta.detailLabel || `${payName} 備註`;
+          input.placeholder = meta.placeholder || `請輸入${payName}明細或名稱...`;
+          const used = state.entries
+            .filter((e) => e.payment === payName && e.paymentDetail)
+            .map((e) => e.paymentDetail.trim());
+          const sugg = Array.from(new Set([...(meta.suggestions || []), ...used].filter(Boolean)));
+          datalist.innerHTML = sugg.map((v) => `<option value="${escapeHtml(v)}"></option>`).join("");
+          if (currentDetail !== null) input.value = currentDetail;
+        } else {
+          wrap.classList.add("hidden");
+          input.value = "";
+        }
+      }
+
+      function syncItemStatusUI() {
+        const st = document.getElementById("entryItemStatus").value;
+        const wrap = document.getElementById("entryExpectedShipWrap");
+        wrap.classList.toggle("hidden", st !== "preorder");
+        if (st !== "preorder") {
+          document.getElementById("entryExpectedShip").value = "";
+        }
+      }
+
+      function syncSecondPayInputState() {
+        const spStatus = document.getElementById("entrySecondPayStatus").value;
+        const spInput = document.getElementById("entrySecondPayAmount");
+        const disabled = spStatus === "none";
+        spInput.disabled = disabled;
+        if (disabled) spInput.value = "";
+      }
+
+      function updateStatusPickerUI() {
+        document.querySelectorAll(".status-opt").forEach((btn) => {
+          const s = btn.dataset.status;
+          const act = s === modalStatus;
+          btn.className = "status-opt py-2 px-2 rounded-xl border text-xs font-semibold transition " + (
+            act
+              ? (s === "income" ? "bg-emerald-600 text-white border-emerald-600" : s === "pending" ? "bg-rose-600 text-white border-rose-600" : s === "deposit" ? "bg-amber-500 text-white border-amber-500" : "chip-active")
+              : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
+          );
+        });
+      }
+
+      function updateTwdPreview() {
+        const amt = document.getElementById("entryAmount").value;
+        const cur = document.getElementById("entryCurrency").value || "TWD";
+        const base = toTwd(amt, cur);
+        const spStatus = document.getElementById("entrySecondPayStatus").value;
+        const spAmt = Number(document.getElementById("entrySecondPayAmount").value) || 0;
+        const lbl = document.getElementById("entryPreviewLabel");
+        const out = document.getElementById("entryTwdPreview");
+
+        if (spStatus === "paid" && spAmt > 0) {
+          lbl.textContent = `總支出預估（本體 ${fmtTwd(base)} + 已二補 ${fmtTwd(spAmt)}）`;
+          out.textContent = `${fmtTwd(base + spAmt)} TWD`;
+        } else if (spStatus === "pending" && spAmt > 0) {
+          lbl.textContent = `目前金額（另計待二補 ${fmtTwd(spAmt)}）`;
+          out.textContent = `${fmtTwd(base)} TWD`;
+        } else {
+          lbl.textContent = "折合新台幣預估";
+          out.textContent = `${fmtTwd(base)} TWD`;
+        }
+      }
+
+      function compressImageFile(file, maxDim = 420, quality = 0.78) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              let w = img.width, h = img.height;
+              if (w > maxDim || h > maxDim) {
+                if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                else { w = Math.round((w * maxDim) / h); h = maxDim; }
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = w; canvas.height = h;
+              canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL("image/jpeg", quality));
+            };
+            img.onerror = reject;
+            img.src = ev.target.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function syncEntryPhotoUI() {
+        const imgEl = document.getElementById("entryPhotoPreviewImg");
+        const phEl = document.getElementById("entryPhotoPlaceholder");
+        const rmBtn = document.getElementById("btnRemoveEntryPhoto");
+        if (!imgEl || !phEl || !rmBtn) return;
+        if (modalPhotoData) {
+          imgEl.src = modalPhotoData;
+          imgEl.classList.remove("hidden");
+          phEl.classList.add("hidden");
+          rmBtn.classList.remove("hidden");
+        } else {
+          imgEl.src = "";
+          imgEl.classList.add("hidden");
+          phEl.classList.remove("hidden");
+          rmBtn.classList.add("hidden");
+        }
+      }
+
+      function refreshCatalogMatches() {
+        const box = document.getElementById("catalogMatchBox");
+        const list = document.getElementById("catalogMatchList");
+        const badge = document.getElementById("catalogMatchBadge");
+        if (!box || !list || !badge) return;
+        const catalog = Array.isArray(state.catalog) ? state.catalog : [];
+        const q = (document.getElementById("entryItem").value || "").trim().toLowerCase();
+        const idolId = document.getElementById("entryIdol").value;
+        const member = document.getElementById("entryMember").value;
+        if (!catalog.length || (!q && !member)) {
+          box.classList.add("hidden");
+          badge.classList.add("hidden");
+          return;
+        }
+        const matches = catalog.filter((c) => {
+          const nameOk = q && c.item && (c.item.toLowerCase().includes(q) || q.includes(c.item.toLowerCase()));
+          const memberOk = member && c.idolId === idolId && c.member === member;
+          return nameOk || memberOk;
+        }).slice(0, 6);
+        if (!matches.length) {
+          box.classList.add("hidden");
+          badge.classList.add("hidden");
+          return;
+        }
+        badge.classList.remove("hidden");
+        box.classList.remove("hidden");
+        list.innerHTML = matches.map((m, idx) => `
+          <button type="button" data-apply-catalog="${escapeHtml(m.id)}" class="flex items-center gap-1.5 pl-1 pr-2 py-1 rounded-lg border border-slate-200 bg-white hover:border-slate-400 text-left text-[11px] font-medium text-slate-700 transition">
+            <img src="${m.photo}" alt="" class="w-6 h-7 rounded object-cover shrink-0 border border-slate-200" />
+            <span class="max-w-[120px] truncate">${escapeHtml(m.item)}</span>
+          </button>
+        `).join("");
+      }
+
+      function openPhotoLightbox(src, title) {
+        if (!src) return;
+        document.getElementById("lightboxImg").src = src;
+        document.getElementById("lightboxTitle").textContent = title || "周邊照片預覽";
+        document.getElementById("photoLightbox").classList.remove("hidden");
+      }
+
+      function openEntryModal(entry = null) {
+        populateModalSelects();
+        const modal = document.getElementById("entryModal");
+        if (entry) {
+          document.getElementById("modalTitle").textContent = "編輯追星紀錄";
+          document.getElementById("entryId").value = entry.id;
+          document.getElementById("entryDate").value = entry.date;
+          const idolId = state.idols.some((i) => i.id === entry.idolId) ? entry.idolId : (state.idols[0]?.id || "");
+          document.getElementById("entryIdol").value = idolId;
+          populateMemberSelect(idolId, entry.member || "");
+          document.getElementById("entryItem").value = entry.item;
+          document.getElementById("entryCategory").value = entry.category;
+          const paySel = document.getElementById("entryPayment");
+          if (entry.payment && !Array.from(paySel.options).some((o) => o.value === entry.payment)) {
+            paySel.innerHTML += `<option value="${escapeHtml(entry.payment)}">${escapeHtml(entry.payment)}</option>`;
+          }
+          paySel.value = entry.payment;
+          syncPaymentDetailUI(entry.paymentDetail || "");
+          document.getElementById("entryItemStatus").value = entry.itemStatus || "instock";
+          document.getElementById("entryExpectedShip").value = entry.expectedShip || "";
+          const curSel = document.getElementById("entryCurrency");
+          if (entry.currency && !(state.currencies || DEFAULT_CURRENCIES)[entry.currency]) {
+            curSel.innerHTML += `<option value="${escapeHtml(entry.currency)}">${escapeHtml(entry.currency)}</option>`;
+          }
+          curSel.value = entry.currency || "TWD";
+          document.getElementById("entryAmount").value = entry.amount;
+          document.getElementById("entryGroupBuyName").value = entry.groupBuyName || "";
+          document.getElementById("entrySecondPayStatus").value = entry.secondPayStatus || "none";
+          document.getElementById("entrySecondPayAmount").value = entry.secondPayAmount ? entry.secondPayAmount : "";
+          document.getElementById("entryNote").value = entry.note || "";
+          modalPhotoData = entry.photo || "";
+          modalStatus = entry.status || "paid";
+        } else {
+          document.getElementById("modalTitle").textContent = "新增追星紀錄";
+          document.getElementById("entryId").value = "";
+          document.getElementById("entryDate").value = new Date().toISOString().slice(0, 10);
+          document.getElementById("entryItem").value = "";
+          document.getElementById("entryAmount").value = "";
+          document.getElementById("entryGroupBuyName").value = "";
+          document.getElementById("entrySecondPayStatus").value = "none";
+          document.getElementById("entrySecondPayAmount").value = "";
+          document.getElementById("entryNote").value = "";
+          modalPhotoData = "";
+          document.getElementById("entryPaymentDetail").value = "";
+          document.getElementById("entryItemStatus").value = "instock";
+          document.getElementById("entryExpectedShip").value = "";
+          syncPaymentDetailUI("");
+          document.getElementById("entryCurrency").value = "TWD";
+          const defaultIdol = (filters.idol !== "all" && state.idols.some((i) => i.id === filters.idol))
+            ? filters.idol
+            : (state.idols[0]?.id || "");
+          document.getElementById("entryIdol").value = defaultIdol;
+          const defaultMember = (filters.member !== "all" && filters.member !== "__none__") ? filters.member : "";
+          populateMemberSelect(defaultIdol, defaultMember);
+          if (filters.category !== "all") document.getElementById("entryCategory").value = filters.category;
+          modalStatus = "paid";
+        }
+        syncSecondPayInputState();
+        syncItemStatusUI();
+        updateStatusPickerUI();
+        syncEntryPhotoUI();
+        refreshCatalogMatches();
+        updateTwdPreview();
+        modal.classList.remove("hidden");
+      }
+
+      function closeEntryModal() {
+        document.getElementById("entryModal").classList.add("hidden");
+      }
+
+      function exportCsv() {
+        const rows = getFilteredEntries();
+        const header = ["日期", "品項", "團體", "成員", "分類", "狀態", "付款方式", "付款備註", "幣別", "原幣金額", "代購名稱", "二補狀態", "二補金額(TWD)", "商品狀態", "預計出貨時間", "總金額(TWD)", "備註"];
+        const lines = [header.join(",")];
+        rows.forEach((e) => {
+          const spLabel = (SECOND_PAY_META[e.secondPayStatus] || SECOND_PAY_META.none).label;
+          const total = e.status === "income" ? -toTwd(e.amount, e.currency) : getEntryTotalTwd(e);
+          const vals = [
+            e.date,
+            e.item,
+            getIdol(e.idolId).name,
+            e.member || "全體 / 未指定",
+            e.category,
+            (STATUS_META[e.status] || STATUS_META.paid).label,
+            e.payment,
+            e.paymentDetail || "",
+            e.currency,
+            e.amount,
+            e.groupBuyName || "",
+            spLabel,
+            Number(e.secondPayAmount) || 0,
+            e.itemStatus === "preorder" ? "預購" : "現貨",
+            e.expectedShip || "",
+            total,
+            e.note || ""
+          ].map((v) => `"${String(v).replace(/"/g, '""')}"`);
+          lines.push(vals.join(","));
+        });
+        const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `starledger_${getCurrentMonthStr()}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("已匯出 CSV 檔案");
+      }
+
+      // Event Listeners
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeTab = btn.dataset.tab;
+          renderAll();
+        });
+      });
+
+      document.getElementById("btnViewAllLedger").addEventListener("click", () => {
+        activeTab = "ledger";
+        renderAll();
+      });
+
+      document.getElementById("btnOpenAdd").addEventListener("click", () => {
+        if (state.idols.length === 0) {
+          showToast("請先到「設定」新增至少一個團體");
+          activeTab = "settings";
+          renderAll();
+          return;
+        }
+        openEntryModal(null);
+      });
+
+      document.getElementById("btnCloseModal").addEventListener("click", closeEntryModal);
+      document.getElementById("btnCancelModal").addEventListener("click", closeEntryModal);
+
+      document.getElementById("entryModal").addEventListener("click", (e) => {
+        if (e.target.id === "entryModal") closeEntryModal();
+      });
+
+      document.getElementById("entryIdol").addEventListener("change", (e) => {
+        populateMemberSelect(e.target.value, "");
+      });
+
+      document.getElementById("entryPayment").addEventListener("change", () => {
+        syncPaymentDetailUI("");
+      });
+
+      document.getElementById("entryItemStatus").addEventListener("change", syncItemStatusUI);
+
+      document.querySelectorAll(".status-opt").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          modalStatus = btn.dataset.status;
+          updateStatusPickerUI();
+        });
+      });
+
+      document.getElementById("entryAmount").addEventListener("input", updateTwdPreview);
+      document.getElementById("entryCurrency").addEventListener("change", updateTwdPreview);
+      document.getElementById("entrySecondPayStatus").addEventListener("change", () => {
+        syncSecondPayInputState();
+        updateTwdPreview();
+      });
+      document.getElementById("entrySecondPayAmount").addEventListener("input", updateTwdPreview);
+
+      document.getElementById("entryForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const id = document.getElementById("entryId").value;
+        const spStatus = document.getElementById("entrySecondPayStatus").value;
+        const payload = {
+          id: id || "e_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          date: document.getElementById("entryDate").value,
+          idolId: document.getElementById("entryIdol").value,
+          member: document.getElementById("entryMember").value,
+          item: document.getElementById("entryItem").value.trim(),
+          category: document.getElementById("entryCategory").value,
+          payment: document.getElementById("entryPayment").value,
+          paymentDetail: document.getElementById("entryPaymentDetail").value.trim(),
+          itemStatus: document.getElementById("entryItemStatus").value || "instock",
+          expectedShip: document.getElementById("entryItemStatus").value === "preorder" ? document.getElementById("entryExpectedShip").value.trim() : "",
+          currency: document.getElementById("entryCurrency").value,
+          amount: Number(document.getElementById("entryAmount").value) || 0,
+          status: modalStatus,
+          groupBuyName: document.getElementById("entryGroupBuyName").value.trim(),
+          secondPayStatus: spStatus,
+          secondPayAmount: spStatus === "none" ? 0 : (Number(document.getElementById("entrySecondPayAmount").value) || 0),
+          note: document.getElementById("entryNote").value.trim(),
+          photo: modalPhotoData || ""
+        };
+        if (!payload.item || payload.amount <= 0) {
+          showToast("請填寫品項名稱並輸入大於 0 的金額");
+          return;
+        }
+        if (id) {
+          const idx = state.entries.findIndex((x) => x.id === id);
+          if (idx >= 0) state.entries[idx] = payload;
+          showToast("已更新紀錄");
+        } else {
+          state.entries.unshift(payload);
+          showToast("已新增一筆追星紀錄");
+        }
+        if (payload.photo && document.getElementById("entrySaveToCatalog")?.checked) {
+          if (!Array.isArray(state.catalog)) state.catalog = [];
+          const existingCat = state.catalog.find((c) => c.item.toLowerCase() === payload.item.toLowerCase() && c.idolId === payload.idolId && (c.member || "") === (payload.member || ""));
+          if (existingCat) {
+            existingCat.photo = payload.photo;
+            existingCat.category = payload.category;
+          } else {
+            state.catalog.unshift({
+              id: "cat_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+              item: payload.item,
+              idolId: payload.idolId,
+              member: payload.member || "",
+              category: payload.category,
+              photo: payload.photo
+            });
+            if (state.catalog.length > 60) state.catalog = state.catalog.slice(0, 60);
+          }
+        }
+        saveState();
+        closeEntryModal();
+        renderAll();
+      });
+
+      // Filters
+      document.getElementById("filterMonth").addEventListener("change", (e) => {
+        filters.month = e.target.value;
+        renderAll();
+      });
+      document.getElementById("filterIdol").addEventListener("change", (e) => {
+        filters.idol = e.target.value;
+        filters.member = "all";
+        renderAll();
+      });
+      document.getElementById("filterMember").addEventListener("change", (e) => {
+        filters.member = e.target.value;
+        renderAll();
+      });
+      document.getElementById("filterCategory").addEventListener("change", (e) => {
+        filters.category = e.target.value;
+        renderAll();
+      });
+      document.getElementById("filterStatus").addEventListener("change", (e) => {
+        filters.status = e.target.value;
+        renderAll();
+      });
+      document.getElementById("filterItemStatus").addEventListener("change", (e) => {
+        filters.itemStatus = e.target.value;
+        renderAll();
+      });
+      document.getElementById("btnResetFilters").addEventListener("click", () => {
+        filters.month = "all";
+        filters.idol = "all";
+        filters.member = "all";
+        filters.category = "all";
+        filters.status = "all";
+        filters.itemStatus = "all";
+        filters.search = "";
+        document.getElementById("searchInput").value = "";
+        renderAll();
+      });
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        filters.search = e.target.value;
+        renderLedger(getFilteredEntries());
+      });
+      document.getElementById("sortSelect").addEventListener("change", (e) => {
+        filters.sort = e.target.value;
+        renderLedger(getFilteredEntries());
+      });
+      document.getElementById("btnExportCsv").addEventListener("click", exportCsv);
+
+      document.getElementById("idolQuickChips").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-idol-chip]");
+        if (!btn) return;
+        filters.idol = btn.dataset.idolChip;
+        filters.member = "all";
+        renderAll();
+      });
+
+      document.querySelectorAll(".chart-mode-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          chartMode = b.dataset.chartMode;
+          renderDashboard(getFilteredEntries());
+        });
+      });
+
+      // Photo upload, catalog matching & lightbox preview
+      document.getElementById("entryPhotoInput").addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          modalPhotoData = await compressImageFile(file);
+          syncEntryPhotoUI();
+          showToast("已載入周邊照片（自動壓縮優化）");
+        } catch (err) {
+          showToast("讀取照片失敗，請改選其他圖片");
+        }
+        e.target.value = "";
+      });
+      document.getElementById("btnRemoveEntryPhoto").addEventListener("click", () => {
+        modalPhotoData = "";
+        syncEntryPhotoUI();
+      });
+      document.getElementById("btnPreviewEntryPhoto").addEventListener("click", () => {
+        if (modalPhotoData) openPhotoLightbox(modalPhotoData, document.getElementById("entryItem").value || "周邊照片預覽");
+      });
+      document.getElementById("btnCloseLightbox").addEventListener("click", () => {
+        document.getElementById("photoLightbox").classList.add("hidden");
+      });
+      document.getElementById("photoLightbox").addEventListener("click", (e) => {
+        if (e.target.id === "photoLightbox") document.getElementById("photoLightbox").classList.add("hidden");
+      });
+      document.getElementById("entryItem").addEventListener("input", refreshCatalogMatches);
+      document.getElementById("entryIdol").addEventListener("change", refreshCatalogMatches);
+      document.getElementById("entryMember").addEventListener("change", refreshCatalogMatches);
+      document.getElementById("catalogMatchList").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-apply-catalog]");
+        if (!btn) return;
+        const cat = (state.catalog || []).find((c) => c.id === btn.dataset.applyCatalog);
+        if (!cat) return;
+        modalPhotoData = cat.photo || "";
+        syncEntryPhotoUI();
+        if (!document.getElementById("entryItem").value.trim()) document.getElementById("entryItem").value = cat.item;
+        if (cat.category) document.getElementById("entryCategory").value = cat.category;
+        showToast("已套用圖鑑照片");
+      });
+      document.body.addEventListener("click", (e) => {
+        const z = e.target.closest("[data-zoom-photo]");
+        if (!z) return;
+        const entry = state.entries.find((x) => x.id === z.dataset.zoomPhoto);
+        if (entry && entry.photo) openPhotoLightbox(entry.photo, entry.item);
+      });
+
+      // Ledger delegated actions
+      document.getElementById("ledgerTableBody").addEventListener("click", (e) => {
+        const editBtn = e.target.closest("[data-edit-id]");
+        if (editBtn) {
+          const item = state.entries.find((x) => x.id === editBtn.dataset.editId);
+          if (item) openEntryModal(item);
+          return;
+        }
+        const delBtn = e.target.closest("[data-del-id]");
+        if (delBtn) {
+          const id = delBtn.dataset.delId;
+          const item = state.entries.find((x) => x.id === id);
+          if (!item) return;
+          openConfirm("刪除紀錄", `確定要刪除「${item.item}」這筆紀錄嗎？`, () => {
+            state.entries = state.entries.filter((x) => x.id !== id);
+            saveState();
+            renderAll();
+            showToast("已刪除紀錄");
+          });
+          return;
+        }
+        const cycleBtn = e.target.closest("[data-cycle-status]");
+        if (cycleBtn) {
+          const order = ["paid", "deposit", "pending", "income"];
+          const item = state.entries.find((x) => x.id === cycleBtn.dataset.cycleStatus);
+          if (item) {
+            item.status = order[(order.indexOf(item.status) + 1) % order.length];
+            saveState();
+            renderAll();
+            showToast(`狀態已切換為：${STATUS_META[item.status].label}`);
+          }
+        }
+      });
+
+      // Settings delegated actions
+      document.getElementById("themePicker").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-set-theme]");
+        if (!btn) return;
+        state.theme = btn.dataset.setTheme;
+        saveState();
+        renderAll();
+        showToast("已切換應援色主題");
+      });
+
+      document.getElementById("btnQuickEditTitle").addEventListener("click", () => {
+        activeTab = "settings";
+        renderAll();
+        setTimeout(() => {
+          const inp = document.getElementById("settingAppTitle");
+          if (inp) { inp.focus(); inp.select(); }
+        }, 50);
+      });
+
+      document.getElementById("btnSaveTitle").addEventListener("click", () => {
+        const titleVal = document.getElementById("settingAppTitle").value.trim();
+        const subVal = document.getElementById("settingAppSubtitle").value.trim();
+        state.appTitle = titleVal || "偶像的ATM";
+        state.appSubtitle = subVal;
+        saveState();
+        applyBranding();
+        showToast("已更新網站標頭名稱");
+      });
+
+      document.getElementById("btnSaveBudget").addEventListener("click", () => {
+        const val = Math.max(0, Number(document.getElementById("settingBudget").value) || 0);
+        state.budget = val;
+        saveState();
+        renderAll();
+        showToast("已更新每月預算");
+      });
+
+      document.getElementById("formAddIdol").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("newIdolName").value.trim();
+        const emoji = document.getElementById("newIdolEmoji").value.trim() || "⭐";
+        const membersRaw = document.getElementById("newIdolMembers").value.trim();
+        const members = membersRaw
+          ? membersRaw.split(/[,，、]/).map((s) => s.trim()).filter(Boolean)
+          : [];
+        if (!name) return;
+        state.idols.push({ id: "idol_" + Date.now(), name, emoji, members });
+        document.getElementById("newIdolName").value = "";
+        document.getElementById("newIdolMembers").value = "";
+        saveState();
+        renderAll();
+        showToast(`已新增「${name}」`);
+      });
+
+      document.getElementById("idolManageList").addEventListener("click", (e) => {
+        const delGroupBtn = e.target.closest("[data-del-idol]");
+        if (delGroupBtn) {
+          if (state.idols.length <= 1) {
+            showToast("至少需保留一個團體選項");
+            return;
+          }
+          const id = delGroupBtn.dataset.delIdol;
+          state.idols = state.idols.filter((i) => i.id !== id);
+          if (filters.idol === id) {
+            filters.idol = "all";
+            filters.member = "all";
+          }
+          saveState();
+          renderAll();
+          showToast("已移除團體");
+          return;
+        }
+        const delMemBtn = e.target.closest("[data-del-member-group]");
+        if (delMemBtn) {
+          const gid = delMemBtn.dataset.delMemberGroup;
+          const mname = delMemBtn.dataset.delMemberName;
+          const group = state.idols.find((i) => i.id === gid);
+          if (group) {
+            group.members = (group.members || []).filter((m) => m !== mname);
+            if (filters.member === mname) filters.member = "all";
+            saveState();
+            renderAll();
+            showToast(`已移除成員「${mname}」`);
+          }
+          return;
+        }
+        const addMemBtn = e.target.closest("[data-add-member-btn]");
+        if (addMemBtn) {
+          const gid = addMemBtn.dataset.addMemberBtn;
+          const input = document.querySelector(`[data-add-member-input="${gid}"]`);
+          const mname = input ? input.value.trim() : "";
+          if (!mname) return;
+          const group = state.idols.find((i) => i.id === gid);
+          if (group) {
+            if (!Array.isArray(group.members)) group.members = [];
+            if (group.members.includes(mname)) {
+              showToast("此成員已存在");
+              return;
+            }
+            group.members.push(mname);
+            saveState();
+            renderAll();
+            showToast(`已新增成員「${mname}」`);
+          }
+        }
+      });
+
+      document.getElementById("formAddCategory").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("newCategoryName").value.trim();
+        if (!name) return;
+        if (state.categories.includes(name)) {
+          showToast("此分類已存在");
+          return;
+        }
+        state.categories.push(name);
+        document.getElementById("newCategoryName").value = "";
+        saveState();
+        renderAll();
+        showToast(`已新增分類「${name}」`);
+      });
+
+      document.getElementById("categoryManageList").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-del-cat]");
+        if (!btn) return;
+        if (state.categories.length <= 1) {
+          showToast("至少需保留一個分類");
+          return;
+        }
+        const cat = btn.dataset.delCat;
+        state.categories = state.categories.filter((c) => c !== cat);
+        if (filters.category === cat) filters.category = "all";
+        saveState();
+        renderAll();
+        showToast("已移除分類");
+      });
+
+      document.getElementById("formAddPayment").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("newPaymentName").value.trim();
+        const needsDetail = document.getElementById("newPaymentNeedsDetail").checked;
+        if (!name) return;
+        if (!Array.isArray(state.paymentMethods)) state.paymentMethods = JSON.parse(JSON.stringify(DEFAULT_PAYMENT_METHODS));
+        if (state.paymentMethods.some((p) => p.name === name)) {
+          showToast("此付款方式已存在");
+          return;
+        }
+        state.paymentMethods.push({
+          name,
+          needsDetail,
+          detailLabel: needsDetail ? `${name} 備註` : "",
+          placeholder: needsDetail ? `請輸入${name}明細或名稱...` : "",
+          suggestions: []
+        });
+        document.getElementById("newPaymentName").value = "";
+        document.getElementById("newPaymentNeedsDetail").checked = false;
+        saveState();
+        renderAll();
+        showToast(`已新增付款方式「${name}」`);
+      });
+
+      document.getElementById("paymentManageList").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-del-pm]");
+        if (!btn) return;
+        if (!Array.isArray(state.paymentMethods) || state.paymentMethods.length <= 1) {
+          showToast("至少需保留一個付款方式");
+          return;
+        }
+        const name = btn.dataset.delPm;
+        state.paymentMethods = state.paymentMethods.filter((p) => p.name !== name);
+        saveState();
+        renderAll();
+        showToast(`已移除付款方式「${name}」`);
+      });
+
+      function getTodayStr() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      }
+
+      function renderRateTrendChart() {
+        if (typeof Chart === "undefined") return;
+        const hist = Array.isArray(state.ratesHistory) ? state.ratesHistory : [];
+        const emptyEl = document.getElementById("rateTrendEmpty");
+        const hasValid = selectedRateChartCur && hist.length > 0;
+        emptyEl.classList.toggle("hidden", Boolean(hasValid));
+
+        if (rateTrendChart) {
+          rateTrendChart.destroy();
+          rateTrendChart = null;
+        }
+        if (!hasValid) return;
+
+        const cur = selectedRateChartCur;
+        const labels = hist.map((h) => h.date.slice(5).replace("-", "/"));
+        const values = hist.map((h) => Number(h.rates?.[cur] ?? 0));
+        const themeColor = "#45496a";
+
+        const ctx = document.getElementById("rateTrendChart").getContext("2d");
+        rateTrendChart = new Chart(ctx, {
+          type: "line",
+          data: {
+            labels,
+            datasets: [{
+              label: `1 ${cur} 折合 TWD`,
+              data: values,
+              borderColor: getComputedStyle(document.body).getPropertyValue("--accent").trim() || "#96c0de",
+              backgroundColor: getComputedStyle(document.body).getPropertyValue("--accent-soft").trim() || "#c6def0",
+              fill: true,
+              tension: 0.3,
+              pointRadius: 3.5,
+              pointHoverRadius: 5
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: {
+                grid: { color: "#edf0f4" },
+                ticks: {
+                  font: { size: 10 },
+                  callback: (v) => Number(v).toFixed(cur === "KRW" ? 4 : 2)
+                }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { font: { size: 10 } }
+              }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (c) => ` 1 ${cur} = ${Number(c.raw).toFixed(cur === "KRW" ? 4 : 3)} TWD`
+                }
+              }
+            }
+          }
+        });
+      }
+
+      function recordRateSnapshot(ratesObj, dateStr) {
+        if (!Array.isArray(state.ratesHistory)) state.ratesHistory = [];
+        const snapshot = { date: dateStr, rates: { ...ratesObj } };
+        const idx = state.ratesHistory.findIndex((h) => h.date === dateStr);
+        if (idx >= 0) {
+          state.ratesHistory[idx] = snapshot;
+        } else {
+          state.ratesHistory.push(snapshot);
+        }
+        state.ratesHistory.sort((a, b) => a.date.localeCompare(b.date));
+        if (state.ratesHistory.length > 30) {
+          state.ratesHistory = state.ratesHistory.slice(-30);
+        }
+      }
+
+      async function fetchDailyRates(silent = false) {
+        if (isFetchingRates) return;
+        isFetchingRates = true;
+        renderSettings();
+        try {
+          const resp = await fetch("https://open.er-api.com/v6/latest/TWD");
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const data = await resp.json();
+          if (!data || data.result !== "success" || !data.rates) {
+            throw new Error("Invalid response");
+          }
+          const targets = Object.keys(state.currencies || DEFAULT_CURRENCIES).filter((c) => c !== "TWD");
+          const nextRates = { TWD: 1 };
+          targets.forEach((c) => {
+            const perTwd = Number(data.rates[c]);
+            if (perTwd > 0) {
+              const decimals = c === "KRW" ? 4 : 3;
+              nextRates[c] = Number((1 / perTwd).toFixed(decimals));
+            } else {
+              nextRates[c] = state.rates[c] ?? 1;
+            }
+          });
+          state.rates = nextRates;
+          const today = getTodayStr();
+          const timeStr = new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit", hour12: false });
+          state.ratesLastUpdated = `${today} ${timeStr}`;
+          state.ratesLastSource = "live";
+          recordRateSnapshot(nextRates, today);
+          saveState();
+          if (!silent) showToast("已更新今日即時匯率並記錄趨勢");
+        } catch (err) {
+          state.ratesLastSource = "error";
+          saveState();
+          if (!silent) showToast("目前無法取得即時匯率，已維持現有匯率");
+        } finally {
+          isFetchingRates = false;
+          renderAll();
+        }
+      }
+
+      document.getElementById("newCurrencyPreset").addEventListener("change", (e) => {
+        document.getElementById("customCurrencyInputs").classList.toggle("hidden", e.target.value !== "__CUSTOM__");
+      });
+
+      document.getElementById("formAddCurrency").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!state.currencies) state.currencies = { ...DEFAULT_CURRENCIES };
+        const sel = document.getElementById("newCurrencyPreset").value;
+        let code = "";
+        let label = "";
+        if (sel === "__CUSTOM__") {
+          code = (document.getElementById("customCurCode").value || "").trim().toUpperCase().replace(/[^A-Z]/g, "");
+          const name = (document.getElementById("customCurLabel").value || "").trim();
+          if (!code || code.length < 3) {
+            showToast("請輸入 3 碼英文幣別代碼（例如 EUR）");
+            return;
+          }
+          label = name ? `${code} ${name}` : code;
+          document.getElementById("customCurCode").value = "";
+          document.getElementById("customCurLabel").value = "";
+        } else {
+          code = sel;
+          label = CURRENCY_PRESETS[sel] || sel;
+        }
+        if (state.currencies[code]) {
+          showToast(`${code} 已在幣別清單中`);
+          return;
+        }
+        state.currencies[code] = label;
+        state.rates[code] = DEFAULT_RATE_FALLBACK[code] ?? 1;
+        selectedRateChartCur = code;
+        saveState();
+        renderAll();
+        showToast(`已新增 ${label}，正在嘗試同步今日匯率...`);
+        await fetchDailyRates(true);
+      });
+
+      document.getElementById("ratesManageList").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-del-cur]");
+        if (!btn) return;
+        const code = btn.dataset.delCur;
+        if (!code || code === "TWD") return;
+        delete state.currencies[code];
+        saveState();
+        renderAll();
+        showToast(`已移除幣別 ${code}`);
+      });
+
+      document.getElementById("btnFetchRates").addEventListener("click", () => {
+        fetchDailyRates(false);
+      });
+
+      document.getElementById("rateChartCurrency").addEventListener("change", (e) => {
+        selectedRateChartCur = e.target.value;
+        renderRateTrendChart();
+      });
+
+      document.getElementById("btnSaveRates").addEventListener("click", () => {
+        document.querySelectorAll("[data-rate-cur]").forEach((inp) => {
+          const v = Number(inp.value);
+          if (v > 0) state.rates[inp.dataset.rateCur] = v;
+        });
+        const today = getTodayStr();
+        state.ratesLastUpdated = `${today}（手動）`;
+        state.ratesLastSource = "manual";
+        recordRateSnapshot(state.rates, today);
+        saveState();
+        renderAll();
+        showToast("已儲存手動匯率並記錄今日數值");
+      });
+
+      document.getElementById("btnBackupJson").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `starledger_backup_${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("已匯出 JSON 備份");
+      });
+
+      document.getElementById("inputImportJson").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (Array.isArray(parsed.entries) && Array.isArray(parsed.idols)) {
+              parsed.idols.forEach((i) => { if (!Array.isArray(i.members)) i.members = []; });
+              parsed.entries.forEach((en) => {
+                if (typeof en.member !== "string") en.member = "";
+                if (typeof en.groupBuyName !== "string") en.groupBuyName = "";
+                if (!en.secondPayStatus) en.secondPayStatus = "none";
+                en.secondPayAmount = Number(en.secondPayAmount) || 0;
+              });
+              state = parsed;
+              saveState();
+              renderAll();
+              showToast("已成功匯入備份資料");
+            } else {
+              showToast("檔案格式不正確");
+            }
+          } catch (err) {
+            showToast("無法讀取此 JSON 檔案");
+          }
+          e.target.value = "";
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById("btnRestoreSample").addEventListener("click", () => {
+        openConfirm("載入範例資料", "這會覆蓋目前的紀錄並還原為初始範例資料，確定繼續嗎？", () => {
+          state = makeDefaultState();
+          saveState();
+          renderAll();
+          showToast("已載入範例資料");
+        });
+      });
+
+      document.getElementById("btnClearAll").addEventListener("click", () => {
+        openConfirm("清空所有紀錄", "確定要清空所有記帳明細嗎？團體、成員與分類設定會保留。", () => {
+          state.entries = [];
+          saveState();
+          renderAll();
+          showToast("已清空所有記帳紀錄");
+        });
+      });
+
+      // Confirm modal
+      document.getElementById("btnConfirmCancel").addEventListener("click", () => {
+        pendingConfirmAction = null;
+        document.getElementById("confirmModal").classList.add("hidden");
+      });
+      document.getElementById("btnConfirmOk").addEventListener("click", () => {
+        document.getElementById("confirmModal").classList.add("hidden");
+        if (typeof pendingConfirmAction === "function") {
+          const fn = pendingConfirmAction;
+          pendingConfirmAction = null;
+          fn();
+        }
+      });
+
+      // ==================== Supabase Cloud Sync ====================
+      function getSupabaseConfig() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(SUPABASE_CFG_KEY) || "{}");
+          if (saved.url && saved.key) return { url: saved.url.trim(), key: saved.key.trim(), source: "local" };
+        } catch (e) {}
+        if (DEFAULT_SUPABASE_URL && DEFAULT_SUPABASE_ANON_KEY) {
+          return { url: DEFAULT_SUPABASE_URL.trim(), key: DEFAULT_SUPABASE_ANON_KEY.trim(), source: "default" };
+        }
+        return { url: "", key: "", source: "none" };
+      }
+
+      function updateCloudSyncUI() {
+        const cfg = getSupabaseConfig();
+        const dot = document.getElementById("headerSyncDot");
+        const label = document.getElementById("headerSyncLabel");
+        const badge = document.getElementById("settingsSyncBadge");
+        const emailEl = document.getElementById("settingsAuthEmail");
+        const lastEl = document.getElementById("settingsLastSync");
+        const actionsEl = document.getElementById("settingsCloudActions");
+        const openAuthBtn = document.getElementById("btnSettingsOpenAuth");
+        const notCfgBox = document.getElementById("authNotConfiguredBox");
+        const loggedInBox = document.getElementById("authLoggedInBox");
+        const formWrap = document.getElementById("authFormWrap");
+
+        if (notCfgBox) notCfgBox.classList.toggle("hidden", !!(cfg.url && cfg.key));
+        if (loggedInBox && formWrap) {
+          loggedInBox.classList.toggle("hidden", !currentUser);
+          formWrap.classList.toggle("hidden", !!currentUser || !(cfg.url && cfg.key));
+        }
+        if (currentUser) {
+          const mail = currentUser.email || "已登入";
+          if (document.getElementById("authCurrentEmail")) document.getElementById("authCurrentEmail").textContent = mail;
+          if (document.getElementById("authCurrentSyncInfo")) {
+            document.getElementById("authCurrentSyncInfo").textContent = lastCloudSyncAt ? `上次同步：${lastCloudSyncAt}` : "尚未同步至雲端";
+          }
+          if (emailEl) emailEl.textContent = mail;
+          if (lastEl) lastEl.textContent = lastCloudSyncAt || "尚未同步";
+          if (actionsEl) actionsEl.classList.remove("hidden");
+          if (openAuthBtn) openAuthBtn.textContent = "帳號與同步";
+          if (label) label.textContent = cloudSyncState === "syncing" ? "同步中..." : (cloudSyncState === "error" ? "同步失敗" : mail.split("@")[0]);
+          if (dot) {
+            dot.className = "w-2 h-2 rounded-full shrink-0 " + (
+              cloudSyncState === "syncing" ? "bg-amber-400 animate-pulse" :
+              cloudSyncState === "error" ? "bg-rose-400" : "bg-emerald-500"
+            );
+          }
+          if (badge) {
+            badge.textContent = cloudSyncState === "syncing" ? "同步中..." : (cloudSyncState === "error" ? "同步失敗" : "已同步");
+            badge.className = "px-2 py-0.5 rounded-full border text-[10px] font-semibold " + (
+              cloudSyncState === "error"
+                ? "bg-rose-50 border-rose-200 text-rose-700"
+                : "bg-emerald-50 border-emerald-200 text-emerald-700"
+            );
+          }
+        } else {
+          if (emailEl) emailEl.textContent = "尚未登入（僅儲存於本機）";
+          if (lastEl) lastEl.textContent = "尚未同步";
+          if (actionsEl) actionsEl.classList.add("hidden");
+          if (openAuthBtn) openAuthBtn.textContent = cfg.url && cfg.key ? "登入 / 註冊信箱" : "設定並登入";
+          if (label) label.textContent = "登入同步";
+          if (dot) dot.className = "w-2 h-2 rounded-full bg-slate-300 shrink-0";
+          if (badge) {
+            badge.textContent = cfg.url && cfg.key ? "已連線・未登入" : "未連線";
+            badge.className = "px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-[10px] font-semibold text-slate-600";
+          }
+        }
+        const urlInp = document.getElementById("inputSupabaseUrl");
+        const keyInp = document.getElementById("inputSupabaseKey");
+        if (urlInp && !urlInp.value && cfg.url) urlInp.value = cfg.url;
+        if (keyInp && !keyInp.value && cfg.key) keyInp.value = cfg.key;
+      }
+
+      function showAuthMessage(msg, isError = false) {
+        const box = document.getElementById("authMessageBox");
+        if (!box) return;
+        box.textContent = msg;
+        box.className = "p-2.5 rounded-xl text-xs leading-relaxed border " + (
+          isError
+            ? "bg-rose-50 border-rose-200 text-rose-700"
+            : "bg-emerald-50 border-emerald-200 text-emerald-700"
+        );
+        box.classList.remove("hidden");
+      }
+
+      function setAuthModeUI(mode) {
+        authMode = mode;
+        document.querySelectorAll(".auth-mode-btn").forEach((btn) => {
+          const active = btn.dataset.authMode === mode;
+          btn.className = "auth-mode-btn py-1.5 rounded-lg transition " + (
+            active ? "bg-white text-slate-900 shadow-sm font-semibold" : "text-slate-500 hover:text-slate-700"
+          );
+        });
+        const pwWrap = document.getElementById("authPasswordWrap");
+        const pwInp = document.getElementById("authPasswordInput");
+        const submitBtn = document.getElementById("btnAuthSubmit");
+        if (pwWrap && pwInp) {
+          pwWrap.classList.toggle("hidden", mode === "magic");
+          pwInp.required = mode !== "magic";
+        }
+        if (submitBtn) {
+          submitBtn.textContent = mode === "signup" ? "註冊並登入" : (mode === "magic" ? "寄送免密碼登入信" : "登入並同步");
+        }
+        const msgBox = document.getElementById("authMessageBox");
+        if (msgBox) msgBox.classList.add("hidden");
+      }
+
+      function openAuthModal() {
+        setAuthModeUI(authMode);
+        updateCloudSyncUI();
+        document.getElementById("authModal").classList.remove("hidden");
+      }
+
+      function scheduleCloudPush() {
+        clearTimeout(cloudSyncTimer);
+        cloudSyncState = "syncing";
+        updateCloudSyncUI();
+        cloudSyncTimer = setTimeout(() => { pushStateToCloud(true); }, 1200);
+      }
+
+      async function pushStateToCloud(silent = false) {
+        if (!supabaseClient || !currentUser) return;
+        cloudSyncState = "syncing";
+        updateCloudSyncUI();
+        try {
+          const nowIso = new Date().toISOString();
+          const { error } = await supabaseClient
+            .from("user_ledgers")
+            .upsert({ user_id: currentUser.id, data: state, updated_at: nowIso }, { onConflict: "user_id" });
+          if (error) throw error;
+          cloudSyncState = "synced";
+          lastCloudSyncAt = new Date().toLocaleString("zh-TW", { hour12: false });
+          updateCloudSyncUI();
+          if (!silent) showToast("已同步儲存至雲端");
+        } catch (err) {
+          cloudSyncState = "error";
+          updateCloudSyncUI();
+          if (!silent) showToast("雲端同步失敗：" + (err?.message || "請確認網路與資料表權限"));
+        }
+      }
+
+      async function pullStateFromCloud(silent = false) {
+        if (!supabaseClient || !currentUser) return;
+        cloudSyncState = "syncing";
+        updateCloudSyncUI();
+        try {
+          const { data, error } = await supabaseClient
+            .from("user_ledgers")
+            .select("data, updated_at")
+            .eq("user_id", currentUser.id)
+            .maybeSingle();
+          if (error) throw error;
+          if (data && data.data && typeof data.data === "object") {
+            suppressCloudPush = true;
+            state = Object.assign(makeDefaultState(), data.data);
+            if (!Array.isArray(state.catalog)) state.catalog = [];
+            if (!["mist_slate", "plum_wine", "obsidian_dark"].includes(state.theme)) state.theme = "obsidian_dark";
+            saveState();
+            suppressCloudPush = false;
+            lastCloudSyncAt = data.updated_at ? new Date(data.updated_at).toLocaleString("zh-TW", { hour12: false }) : new Date().toLocaleString("zh-TW", { hour12: false });
+            cloudSyncState = "synced";
+            updateCloudSyncUI();
+            renderAll();
+            if (!silent) showToast("已從雲端還原紀錄");
+          } else {
+            // Brand-new account: push clean starter state (no sample entries)
+            suppressCloudPush = true;
+            const fresh = makeDefaultState();
+            fresh.entries = [];
+            state = fresh;
+            saveState();
+            suppressCloudPush = false;
+            await pushStateToCloud(true);
+            renderAll();
+            if (!silent) showToast("已建立你的專屬雲端帳本！");
+          }
+        } catch (err) {
+          suppressCloudPush = false;
+          cloudSyncState = "error";
+          updateCloudSyncUI();
+          if (!silent) showToast("讀取雲端資料失敗：" + (err?.message || "請稍後再試"));
+        }
+      }
+
+      async function initSupabaseClient() {
+        const cfg = getSupabaseConfig();
+        if (!cfg.url || !cfg.key || !window.supabase || typeof window.supabase.createClient !== "function") {
+          supabaseClient = null;
+          currentUser = null;
+          updateCloudSyncUI();
+          return;
+        }
+        try {
+          supabaseClient = window.supabase.createClient(cfg.url, cfg.key);
+          const { data } = await supabaseClient.auth.getSession();
+          currentUser = data?.session?.user || null;
+          updateCloudSyncUI();
+          if (currentUser) await pullStateFromCloud(true);
+          supabaseClient.auth.onAuthStateChange(async (event, session) => {
+            const nextUser = session?.user || null;
+            const changed = (nextUser?.id || "") !== (currentUser?.id || "");
+            currentUser = nextUser;
+            updateCloudSyncUI();
+            if (currentUser && changed && (event === "SIGNED_IN" || event === "USER_UPDATED")) {
+              await pullStateFromCloud(false);
+            }
+          });
+        } catch (err) {
+          supabaseClient = null;
+          currentUser = null;
+          updateCloudSyncUI();
+        }
+      }
+
+      // Wire Auth & Cloud Sync UI listeners
+      document.getElementById("btnOpenAuth").addEventListener("click", openAuthModal);
+      document.getElementById("btnSettingsOpenAuth").addEventListener("click", openAuthModal);
+      document.getElementById("btnCloseAuthModal").addEventListener("click", () => {
+        document.getElementById("authModal").classList.add("hidden");
+      });
+      document.getElementById("authModal").addEventListener("click", (e) => {
+        if (e.target.id === "authModal") document.getElementById("authModal").classList.add("hidden");
+      });
+      document.querySelectorAll(".auth-mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setAuthModeUI(btn.dataset.authMode));
+      });
+      document.getElementById("btnGoogleSignIn").addEventListener("click", async () => {
+        if (!supabaseClient) {
+          showAuthMessage("尚未連線至 Supabase，請先在「設定」填入專案 URL 與 anon key。", true);
+          return;
+        }
+        try {
+          const redirectTo = window.location.origin + window.location.pathname;
+          const { error } = await supabaseClient.auth.signInWithOAuth({
+            provider: "google",
+            options: { redirectTo }
+          });
+          if (error) throw error;
+        } catch (err) {
+          showAuthMessage("Google 登入失敗：" + (err?.message || "請確認 Supabase 已開啟 Google Provider 設定。"), true);
+        }
+      });
+
+      document.getElementById("authForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!supabaseClient) {
+          showAuthMessage("尚未連線至 Supabase，請先在「設定」填入專案 URL 與 anon key。", true);
+          return;
+        }
+        const email = document.getElementById("authEmailInput").value.trim();
+        const password = document.getElementById("authPasswordInput").value;
+        const submitBtn = document.getElementById("btnAuthSubmit");
+        submitBtn.disabled = true;
+        try {
+          if (authMode === "signup") {
+            const { data, error } = await supabaseClient.auth.signUp({ email, password });
+            if (error) throw error;
+            if (data?.session) {
+              showAuthMessage("註冊成功，已自動登入並建立雲端帳本！");
+              setTimeout(() => document.getElementById("authModal").classList.add("hidden"), 700);
+            } else {
+              showAuthMessage("驗證信已寄出！請前往你的信箱點擊確認連結後再登入。");
+            }
+          } else if (authMode === "magic") {
+            const redirectTo = window.location.origin + window.location.pathname;
+            const { error } = await supabaseClient.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo } });
+            if (error) throw error;
+            showAuthMessage("免密碼登入信已寄出！請點擊信中連結即可自動登入同步。");
+          } else {
+            const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+            if (error) throw error;
+            showAuthMessage("登入成功，正在同步雲端紀錄...");
+            setTimeout(() => document.getElementById("authModal").classList.add("hidden"), 600);
+          }
+        } catch (err) {
+          showAuthMessage(err?.message || "操作失敗，請確認信箱與密碼。", true);
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+
+      const handleLogout = async () => {
+        if (!supabaseClient) return;
+        await supabaseClient.auth.signOut();
+        currentUser = null;
+        lastCloudSyncAt = "";
+        cloudSyncState = "offline";
+        updateCloudSyncUI();
+        document.getElementById("authModal").classList.add("hidden");
+        showToast("已登出雲端帳號");
+      };
+      document.getElementById("btnModalLogout").addEventListener("click", handleLogout);
+      document.getElementById("btnSettingsLogout").addEventListener("click", handleLogout);
+      document.getElementById("btnModalPushNow").addEventListener("click", () => pushStateToCloud(false));
+      document.getElementById("btnCloudPushNow").addEventListener("click", () => pushStateToCloud(false));
+      document.getElementById("btnModalPullNow").addEventListener("click", () => pullStateFromCloud(false));
+      document.getElementById("btnCloudPullNow").addEventListener("click", () => pullStateFromCloud(false));
+
+      document.getElementById("formSupabaseConfig").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const url = document.getElementById("inputSupabaseUrl").value.trim();
+        const key = document.getElementById("inputSupabaseKey").value.trim();
+        if (!url || !key) {
+          showToast("請同時填寫 Project URL 與 anon key");
+          return;
+        }
+        try {
+          localStorage.setItem(SUPABASE_CFG_KEY, JSON.stringify({ url, key }));
+        } catch (err) {}
+        await initSupabaseClient();
+        showToast("已儲存並連線至 Supabase");
+      });
+      document.getElementById("btnClearSupabaseConfig").addEventListener("click", () => {
+        try { localStorage.removeItem(SUPABASE_CFG_KEY); } catch (err) {}
+        document.getElementById("inputSupabaseUrl").value = "";
+        document.getElementById("inputSupabaseKey").value = "";
+        currentUser = null;
+        supabaseClient = null;
+        updateCloudSyncUI();
+        showToast("已清除本機 Supabase 設定");
+      });
+
+      // Init
+      renderAll();
+      initSupabaseClient();
+      if (!state.ratesLastUpdated || !state.ratesLastUpdated.startsWith(getTodayStr())) {
+        fetchDailyRates(true);
+      }
+    })();
+  </script>
+</body>
+</html>
