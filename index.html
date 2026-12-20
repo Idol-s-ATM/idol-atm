@@ -286,6 +286,7 @@
     @media (max-width: 639px) {
       /* Centered calm editorial mobile header (Bear.saving style) */
       header .header-inner {
+        position: relative !important;
         height: auto !important;
         padding-top: 14px !important;
         padding-bottom: 12px !important;
@@ -300,10 +301,16 @@
       }
       #appHeaderSubtitle {
         display: block !important;
+        font-family: "Noto Serif TC", "PingFang TC", serif !important;
         text-align: center !important;
-        margin-top: 3px !important;
+        margin-top: 7px !important;
         font-size: 11px !important;
-        letter-spacing: 0.02em !important;
+        letter-spacing: 0.03em !important;
+      }
+      #mobileThemeMount {
+        position: absolute !important;
+        top: 14px !important;
+        right: 14px !important;
       }
       /* Softer airy card corners, Noto Serif TC title & top-right corner icon on mobile */
       .kpi-card {
@@ -380,6 +387,26 @@
       #entryModal select, #entryModal input:not([type="checkbox"]):not([type="color"]):not([type="file"]), #entryModal textarea {
         font-size: 14px !important;
       }
+      #ratesManageList input[data-rate-cur],
+      #newCurrencyPreset {
+        font-size: 13px !important;
+      }
+      #rateChartCurrency {
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        width: auto !important;
+        min-width: 0 !important;
+        padding: 5px 22px 5px 11px !important;
+        font-size: 10.5px !important;
+        line-height: 1.25 !important;
+        letter-spacing: 0.06em !important;
+        text-align: center !important;
+        text-align-last: center !important;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%238892a0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+        background-repeat: no-repeat !important;
+        background-position: right 7px center !important;
+        background-size: 11px 11px !important;
+      }
     }
     @media (max-width: 639px) {
       #viewSettings > div.settings-acc-collapsed > :not(:first-child) {
@@ -445,7 +472,7 @@
         <button type="button" id="btnQuickEditTitle" title="點擊修改標頭名稱" class="min-w-0 text-center sm:text-left group flex items-center justify-center sm:justify-start gap-1.5 rounded-lg px-1 -mx-1 py-0.5 hover:bg-slate-100/70 transition">
           <div class="min-w-0">
             <h1 id="appHeaderTitle" class="text-base sm:text-lg font-bold tracking-tight text-slate-900 truncate">偶像的ATM</h1>
-            <p id="appHeaderSubtitle" class="text-[11px] text-slate-500 hidden sm:block leading-tight truncate">追星記帳・成員・代購二補管理</p>
+            <p id="appHeaderSubtitle" class="text-[11px] text-slate-500 hidden sm:block leading-tight truncate mt-1" style="font-family: 'Noto Serif TC', 'PingFang TC', serif;">追星記帳・成員・代購二補管理</p>
           </div>
           <i data-lucide="pencil" class="w-3.5 h-3.5 text-slate-400 opacity-0 group-hover:opacity-100 transition shrink-0"></i>
         </button>
@@ -467,8 +494,23 @@
         </button>
       </nav>
 
-      <!-- Right actions: Cloud Sync + Add button (hidden on mobile; lives in bottom tab bar) -->
+      <!-- Theme switcher (top-right on mobile via absolute mount, inline on desktop) -->
+      <div id="mobileThemeMount" class="sm:hidden z-40">
+        <button type="button" id="btnThemeMenuMobile" aria-label="切換主題色" title="切換主題色" class="w-9 h-9 rounded-full border border-slate-200 bg-white/85 hover:bg-slate-50 text-slate-700 flex items-center justify-center shadow-sm transition">
+          <i data-lucide="palette" class="w-4 h-4"></i>
+        </button>
+        <div id="themeDropdownMobile" class="hidden absolute right-0 mt-2 w-44 rounded-2xl bg-white border border-slate-200 shadow-lg p-1.5 z-50 space-y-1"></div>
+      </div>
+
+      <!-- Right actions: Theme + Cloud Sync + Add button (hidden on mobile; lives in bottom tab bar) -->
       <div class="hidden sm:flex items-center gap-2 shrink-0">
+        <div class="relative">
+          <button type="button" id="btnThemeMenuDesktop" aria-label="切換主題色" title="切換主題色" class="px-2.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 flex items-center gap-1.5 transition shrink-0">
+            <i data-lucide="palette" class="w-4 h-4"></i>
+            <span class="hidden lg:inline">主題</span>
+          </button>
+          <div id="themeDropdownDesktop" class="hidden absolute right-0 mt-2 w-44 rounded-2xl bg-white border border-slate-200 shadow-lg p-1.5 z-50 space-y-1"></div>
+        </div>
         <button type="button" id="btnOpenAuth" class="px-2.5 sm:px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 flex items-center gap-1.5 transition shrink-0" title="信箱雲端同步">
           <span id="headerSyncDot" class="w-2 h-2 rounded-full bg-slate-300 shrink-0"></span>
           <span id="headerSyncLabel" class="hidden md:inline max-w-[110px] truncate">登入同步</span>
@@ -710,72 +752,63 @@
 
     <!-- View: Settings -->
     <section id="viewSettings" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
-      <!-- Theme & Budget -->
-      <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm space-y-5">
-        <div>
-          <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2 mb-2.5">
-            <i data-lucide="type" class="w-4 h-4 accent-text"></i>
-            <span>網站標頭名稱</span>
-          </h2>
-          <div class="space-y-2">
-            <div>
-              <label for="settingAppTitle" class="block text-[11px] font-semibold text-slate-500 mb-1">主標題</label>
-              <input id="settingAppTitle" type="text" maxlength="30" placeholder="例如：偶像的ATM" class="focus-accent w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
-            </div>
-            <div>
-              <label for="settingAppSubtitle" class="block text-[11px] font-semibold text-slate-500 mb-1">副標題（選填）</label>
-              <input id="settingAppSubtitle" type="text" maxlength="50" placeholder="例如：追星記帳・成員・代購二補管理" class="focus-accent w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
-            </div>
+      <!-- Header Title Settings -->
+      <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm space-y-3">
+        <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+          <i data-lucide="type" class="w-4 h-4 accent-text"></i>
+          <span>網站標頭名稱</span>
+        </h2>
+        <div class="space-y-2">
+          <div>
+            <label for="settingAppTitle" class="block text-[11px] font-semibold text-slate-500 mb-1">主標題</label>
+            <input id="settingAppTitle" type="text" maxlength="30" placeholder="例如：偶像的ATM" class="focus-accent w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label for="settingAppSubtitle" class="block text-[11px] font-semibold text-slate-500 mb-1">副標題（選填）</label>
+            <input id="settingAppSubtitle" type="text" maxlength="50" placeholder="例如：追星記帳・成員・代購二補管理" class="focus-accent w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div class="flex justify-end pt-1">
             <button id="btnSaveTitle" type="button" class="btn-accent px-4 py-2 rounded-xl text-sm font-semibold">儲存標頭</button>
           </div>
         </div>
+      </div>
 
-        <hr class="border-slate-100" />
-
-        <div>
-          <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2 mb-3">
-            <i data-lucide="palette" class="w-4 h-4 accent-text"></i>
-            <span>選擇網頁主題配色</span>
-          </h2>
-          <p class="text-xs text-slate-500 mb-2.5">提供霧灰海鹽藍、絲絨酒紅紫與霧感曜石黑三款主題，皆採用耐看低眩光底色與主題綠／紅重點色。</p><div id="themePicker" class="flex flex-wrap gap-2.5"></div>
-        </div>
-
-        <hr class="border-slate-100" />
-
-        <div>
-          <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2 mb-2">
-            <i data-lucide="piggy-bank" class="w-4 h-4 accent-text"></i>
-            <span>每月追星預算 (TWD)</span>
-          </h2>
+      <!-- Monthly Budget -->
+      <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm space-y-3">
+        <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+          <i data-lucide="piggy-bank" class="w-4 h-4 accent-text"></i>
+          <span>設定預算</span>
+        </h2>
+        <div class="space-y-1.5">
+          <label for="settingBudget" class="block text-[11px] font-semibold text-slate-500">每月追星預算 (TWD)</label>
           <div class="flex items-center gap-2">
             <input id="settingBudget" type="number" inputmode="decimal" min="0" step="500" class="focus-accent flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm tabular-nums" />
             <button id="btnSaveBudget" class="btn-accent px-4 py-2 rounded-xl text-sm font-semibold">儲存</button>
           </div>
         </div>
+      </div>
 
-        <hr class="border-slate-100" />
-
-        <div>
-          <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2 mb-2">
-            <i data-lucide="database" class="w-4 h-4 accent-text"></i>
-            <span>資料備份與還原</span>
-          </h2>
-          <div class="flex flex-wrap gap-2">
-            <button id="btnBackupJson" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 flex items-center gap-1.5 transition">
-              <i data-lucide="download" class="w-4 h-4"></i>
-              <span>匯出 JSON 備份</span>
-            </button>
-            <label class="cursor-pointer px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 flex items-center gap-1.5 transition">
-              <i data-lucide="upload" class="w-4 h-4"></i>
-              <span>匯入 JSON</span>
-              <input id="inputImportJson" type="file" accept="application/json" class="hidden" />
-            </label>
-            <button id="btnClearAll" class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs sm:text-sm font-medium text-rose-600 transition">
-              清空所有紀錄
-            </button>
-          </div>
-          <p class="text-[11px] text-slate-400 mt-2">資料保存在此瀏覽器的本機儲存空間，建議定期匯出備份。</p>
+      <!-- Data Backup & Restore -->
+      <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm space-y-3">
+        <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+          <i data-lucide="database" class="w-4 h-4 accent-text"></i>
+          <span>資料備份</span>
+        </h2>
+        <div class="flex flex-wrap gap-2">
+          <button id="btnBackupJson" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 flex items-center gap-1.5 transition">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>匯出 JSON 備份</span>
+          </button>
+          <label class="cursor-pointer px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 flex items-center gap-1.5 transition">
+            <i data-lucide="upload" class="w-4 h-4"></i>
+            <span>匯入 JSON</span>
+            <input id="inputImportJson" type="file" accept="application/json" class="hidden" />
+          </label>
+          <button id="btnClearAll" class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs sm:text-sm font-medium text-rose-600 transition">
+            清空所有紀錄
+          </button>
         </div>
+        <p class="text-[11px] text-slate-400">資料保存在此瀏覽器的本機儲存空間，建議定期匯出備份。</p>
       </div>
 
       <!-- Manage Groups & Members -->
@@ -2063,16 +2096,26 @@
         }
       }
 
-      function renderSettings() {
-        const tp = document.getElementById("themePicker");
-        tp.innerHTML = THEMES.map((t) => {
+      function renderThemeMenus() {
+        const markup = THEMES.map((t) => {
           const act = state.theme === t.id;
-          const dots = t.colors.map((c) => `<span class="w-3.5 h-3.5 rounded-full border border-black/10" style="background-color:${c}"></span>`).join("");
-          return `<button data-set-theme="${t.id}" class="px-3 py-2 rounded-xl border text-xs sm:text-sm font-medium flex items-center gap-2 transition ${act ? "chip-active shadow-sm" : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}">
-            <span class="inline-flex items-center gap-0.5">${dots}</span>
-            <span>${t.label}</span>
+          const dots = t.colors.slice(0, 3).map((c) => `<span class="w-3 h-3 rounded-full border border-black/10 shrink-0" style="background-color:${c}"></span>`).join("");
+          return `<button type="button" data-set-theme="${t.id}" class="w-full px-2.5 py-2 rounded-xl text-xs font-medium flex items-center justify-between gap-2 transition ${act ? "chip-active" : "text-slate-700 hover:bg-slate-100/80"}">
+            <span class="flex items-center gap-1.5 min-w-0">
+              <span class="inline-flex items-center gap-0.5 shrink-0">${dots}</span>
+              <span class="truncate">${t.label}</span>
+            </span>
+            ${act ? '<span class="text-[11px] font-bold shrink-0">✓</span>' : ''}
           </button>`;
         }).join("");
+        ["themeDropdownMobile", "themeDropdownDesktop"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = markup;
+        });
+      }
+
+      function renderSettings() {
+        renderThemeMenus();
 
         document.getElementById("settingAppTitle").value = state.appTitle || "偶像的ATM";
         document.getElementById("settingAppSubtitle").value = typeof state.appSubtitle === "string" ? state.appSubtitle : "追星記帳・成員・代購二補管理";
@@ -2844,14 +2887,43 @@
         });
       }
 
-      // Settings delegated actions
-      document.getElementById("themePicker").addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-set-theme]");
-        if (!btn) return;
-        state.theme = btn.dataset.setTheme;
-        saveState();
-        renderAll();
-        showToast("已切換應援色主題");
+      // Header theme switcher dropdowns (mobile + desktop)
+      const closeAllThemeMenus = () => {
+        ["themeDropdownMobile", "themeDropdownDesktop"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add("hidden");
+        });
+      };
+      [
+        ["btnThemeMenuMobile", "themeDropdownMobile"],
+        ["btnThemeMenuDesktop", "themeDropdownDesktop"]
+      ].forEach(([btnId, menuId]) => {
+        const btn = document.getElementById(btnId);
+        const menu = document.getElementById(menuId);
+        if (!btn || !menu) return;
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const willOpen = menu.classList.contains("hidden");
+          closeAllThemeMenus();
+          if (willOpen) {
+            renderThemeMenus();
+            menu.classList.remove("hidden");
+          }
+        });
+        menu.addEventListener("click", (e) => {
+          const item = e.target.closest("[data-set-theme]");
+          if (!item) return;
+          state.theme = item.dataset.setTheme;
+          saveState();
+          renderAll();
+          closeAllThemeMenus();
+          showToast("已切換應援色主題");
+        });
+      });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("#mobileThemeMount") && !e.target.closest("#btnThemeMenuDesktop") && !e.target.closest("#themeDropdownDesktop")) {
+          closeAllThemeMenus();
+        }
       });
 
       document.getElementById("btnQuickEditTitle").addEventListener("click", () => {
