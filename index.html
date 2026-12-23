@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234c5361'/%3E%3Cpath d='M32 14l4.5 13.5L50 32l-13.5 4.5L32 50l-4.5-13.5L14 32l13.5-4.5z' fill='%23f4f6f8'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -28,8 +28,8 @@
       --bg-soft: #efe9ed;
       --bg-input: #f7f4f6;
       --bg-nav: #e6dde3;
-      --bg-thead: #4e2d3b;
-      --thead-text: #f7f3f5;
+      --bg-thead: #e2d8de;
+      --thead-text: #4e2d3b;
       --border-soft: #dfd5dc;
       --text-main: #33252b;
       --text-sub: #5c4952;
@@ -112,7 +112,7 @@
       --accent-grad: linear-gradient(90deg, #5e6675 0%, #98a2b3 100%);
     }
     html, body {
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang TC", "Hiragino Sans TC", "Noto Sans TC", sans-serif;
+      font-family: "Outfit", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", sans-serif;
       -webkit-text-size-adjust: 100%;
       text-rendering: optimizeLegibility;
       background-color: var(--bg-page);
@@ -125,8 +125,173 @@
       -webkit-backdrop-filter: blur(12px) saturate(140%);
       border-bottom: 1px solid var(--border-soft) !important;
     }
-    h1, h2, .kpi-number {
-      letter-spacing: -0.02em;
+    h1, h2 {
+      letter-spacing: 0.02em;
+    }
+    /* BTS / Seventeen 圖標旁團名微靠 0.5px（僅有相鄰文字時生效） */
+    .idol-logo-svg:not(:last-child) {
+      margin-right: -0.5px;
+    }
+    /* 大標題／副標題、團名、按鈕、標籤：統一 Noto Serif TC */
+    #appHeaderTitle,
+    #appHeaderSubtitle,
+    h2,
+    h3,
+    #modalTitle,
+    .entry-section-title,
+    button,
+    label,
+    .nav-tab,
+    .font-serif-group,
+    #idolQuickChips,
+    #filterIdolBtn,
+    #filterIdolMenu,
+    #entryIdolBtn,
+    #entryIdolMenu,
+    #idolManageList > div > div:first-child,
+    #idolManageList > div > div:nth-child(2) {
+      font-family: "Lora", "Noto Serif TC", "PingFang TC", serif;
+      letter-spacing: 0.025em;
+    }
+    /* 進階篩選列所有下拉與按鈕：統一 Noto Sans TC */
+    #filterDropdownGrid select,
+    #filterDropdownGrid button,
+    #filterIdolBtn,
+    #filterIdolMenu,
+    #filterIdolMenu button,
+    #filterIdolMenu span,
+    #btnBackupJson,
+    #btnBackupJson span,
+    label:has(#inputImportJson),
+    label:has(#inputImportJson) span,
+    #btnClearAll {
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", sans-serif !important;
+    }
+    #filterDropdownGrid select {
+      appearance: none;
+      -webkit-appearance: none;
+      height: 36px;
+      font-size: 13px;
+      padding-left: 11px;
+      padding-right: 26px;
+      line-height: 1.25;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238892a0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 9px center;
+      background-size: 12px 12px;
+    }
+    #filterDropdownGrid #filterIdolBtn {
+      height: 36px;
+      font-size: 13px;
+      padding-left: 11px;
+      padding-right: 9px;
+      line-height: 1.25;
+    }
+    /* Desktop-only enhancements (mobile < 640px completely untouched) */
+    @media (min-width: 640px) {
+      #sortSelect {
+        appearance: none;
+        -webkit-appearance: none;
+        height: 36px;
+        font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", sans-serif;
+        padding-right: 28px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238892a0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 9px center;
+        background-size: 12px 12px;
+      }
+      #entryForm .entry-modal-footer {
+        position: sticky;
+        bottom: 0;
+        background: var(--bg-card);
+        border-top: 1px solid var(--border-soft);
+        margin-left: -1.25rem;
+        margin-right: -1.25rem;
+        margin-bottom: -1.25rem;
+        padding: 0.875rem 1.25rem;
+        border-bottom-left-radius: 1rem;
+        border-bottom-right-radius: 1rem;
+        z-index: 10;
+      }
+    }
+    @media (min-width: 768px) {
+      #viewLedger table thead th {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background-color: var(--bg-thead);
+        color: var(--thead-text) !important;
+      }
+      #viewLedger tbody tr .row-actions {
+        opacity: 0.38;
+        transition: opacity 0.16s ease;
+      }
+      #viewLedger tbody tr:hover .row-actions {
+        opacity: 1;
+      }
+      #viewLedger th[data-sort-col] {
+        cursor: pointer;
+        user-select: none;
+        transition: color 0.15s ease;
+      }
+      #viewLedger th[data-sort-col]:hover {
+        color: var(--accent);
+      }
+      #viewDashboard .kpi-card[data-kpi-jump] {
+        cursor: pointer;
+        transition: border-color 0.16s ease, box-shadow 0.16s ease;
+      }
+      #viewDashboard .kpi-card[data-kpi-jump]:hover {
+        border-color: var(--accent) !important;
+      }
+      #btnResetFilters.has-active-filters {
+        color: var(--accent-text, var(--accent)) !important;
+        background-color: var(--accent-soft, rgba(0,0,0,0.05));
+        font-weight: 600;
+      }
+    }
+    @media (min-width: 1024px) {
+      #viewSettings > div:nth-child(1) { grid-column: 1; grid-row: 1; }
+      #viewSettings > div:nth-child(2) { grid-column: 2; grid-row: 1; }
+      #viewSettings > div:nth-child(3) { grid-column: 1; grid-row: 2 / span 2; }
+      #viewSettings > div:nth-child(4) { grid-column: 2; grid-row: 2; }
+      #viewSettings > div:nth-child(5) { grid-column: 2; grid-row: 3; }
+    }
+    /* 金額與日期數字：統一 Outfit */
+    .kpi-number,
+    .tabular-nums,
+    #entryDate,
+    #entryAmount,
+    #entrySecondPayAmount,
+    #settingBudget,
+    #ratesManageList input[data-rate-cur],
+    #rateStatMin,
+    #rateStatAvg,
+    #rateStatMax {
+      font-family: "Outfit", "Noto Sans TC", sans-serif !important;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .kpi-number {
+      letter-spacing: -0.01em;
+    }
+    #idolManageList,
+    #idolQuickChips,
+    #filterIdol,
+    #filterIdolBtn,
+    #filterIdolMenu,
+    #filterMember,
+    #entryIdol,
+    #entryIdolBtn,
+    #entryIdolMenu,
+    #entryMember {
+      font-family: "Lora", "Noto Serif TC", "PingFang TC", serif;
+      letter-spacing: 0.025em;
+    }
+    #idolManageList input,
+    #idolManageList button[data-add-member-btn],
+    #idolManageList button[data-del-idol] {
+      font-family: "Outfit", "Noto Sans TC", sans-serif;
     }
     .shadow-sm {
       box-shadow: var(--shadow-card) !important;
@@ -293,7 +458,7 @@
         justify-content: center !important;
       }
       #appHeaderTitle {
-        font-family: "Noto Serif TC", "PingFang TC", serif !important;
+        font-family: "Lora", "Noto Serif TC", "PingFang TC", serif !important;
         font-size: 1.55rem !important;
         font-weight: 600 !important;
         letter-spacing: 0.02em !important;
@@ -301,7 +466,7 @@
       }
       #appHeaderSubtitle {
         display: block !important;
-        font-family: "Noto Serif TC", "PingFang TC", serif !important;
+        font-family: "Lora", "Noto Serif TC", "PingFang TC", serif !important;
         text-align: center !important;
         margin-top: 7px !important;
         font-size: 11px !important;
@@ -325,7 +490,7 @@
         padding-right: 0 !important;
       }
       .kpi-card > div:first-child > span:first-child {
-        font-family: "Noto Serif TC", "PingFang TC", serif !important;
+        font-family: "Lora", "Noto Serif TC", "PingFang TC", serif !important;
         letter-spacing: 0.02em !important;
         font-size: 10.5px !important;
         line-height: 1.3 !important;
@@ -342,7 +507,7 @@
         width: 12px !important;
         height: 12px !important;
       }
-      #filterBar, #viewSettings > div, #viewDashboard > div:not(.grid), #viewDashboard .grid > div {
+      #filterBar, #viewSettings > div, #viewDashboard > div:not(.grid), #viewDashboard .grid > div, #viewEntry .entry-header, #viewEntry #modalPanelBasic, #viewEntry #modalPanelExtra > div {
         border-radius: 22px !important;
       }
       #viewSettings > div {
@@ -355,15 +520,27 @@
         color: var(--accent-text) !important;
       }
       #mobileBottomNav {
-        font-family: "Noto Serif TC", "PingFang TC", serif !important;
+        font-family: "Lora", "Noto Serif TC", "PingFang TC", serif !important;
         padding-bottom: calc(8px + env(safe-area-inset-bottom)) !important;
       }
       #mobileBottomNav .nav-tab:not(.tab-active) {
         color: var(--text-muted) !important;
       }
-      h2, h3, #modalTitle {
-        font-family: "Noto Serif TC", "PingFang TC", serif !important;
-        letter-spacing: 0.015em !important;
+      h2, h3, #modalTitle,
+      #viewSettings label[for],
+      #viewSettings .text-xs.font-bold,
+      #viewEntry .modal-tab-btn,
+      #viewEntry .entry-section-title,
+      #viewEntry label:not(.cursor-pointer),
+      #viewEntry .text-xs.font-bold,
+      #ledgerSummaryStrip > span:first-child,
+      #ledgerEmpty p.font-medium {
+        font-family: "Lora", "Noto Serif TC", "PingFang TC", serif !important;
+        letter-spacing: 0.02em !important;
+      }
+      #viewEntry #modalTitle {
+        font-size: 0.95rem !important;
+        font-weight: 600 !important;
       }
     }
     @media (max-width: 639px) {
@@ -380,12 +557,30 @@
         font-size: 12px !important;
         letter-spacing: 0.01em;
       }
-      #filterDropdownGrid select {
-        font-size: 14px !important;
+      #filterDropdownGrid select,
+      #filterDropdownGrid #filterIdolBtn {
+        font-size: 13px !important;
+        height: 36px !important;
         width: 100%;
+        padding-left: 11px !important;
       }
-      #entryModal select, #entryModal input:not([type="checkbox"]):not([type="color"]):not([type="file"]), #entryModal textarea {
-        font-size: 14px !important;
+      #filterDropdownGrid select {
+        padding-right: 26px !important;
+      }
+      #filterDropdownGrid #filterIdolBtn {
+        padding-right: 9px !important;
+      }
+      #viewEntry select, #viewEntry input:not([type="checkbox"]):not([type="color"]):not([type="file"]), #viewEntry textarea {
+        font-size: 16px !important;
+      }
+      #viewEntry #entryDate,
+      #viewEntry #entryPayment,
+      #viewEntry #entryIdol,
+      #viewEntry #entryMember,
+      #viewEntry #entryCategory,
+      #viewEntry #entryCurrency {
+        font-size: 12.5px !important;
+        letter-spacing: 0.02em;
       }
       #ratesManageList input[data-rate-cur],
       #newCurrencyPreset {
@@ -405,6 +600,20 @@
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%238892a0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
         background-repeat: no-repeat !important;
         background-position: right 7px center !important;
+        background-size: 11px 11px !important;
+      }
+      #sortSelect {
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        width: auto !important;
+        min-width: 0 !important;
+        padding: 6px 24px 6px 12px !important;
+        font-size: 11.5px !important;
+        line-height: 1.3 !important;
+        letter-spacing: 0.04em !important;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%238892a0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+        background-repeat: no-repeat !important;
+        background-position: right 8px center !important;
         background-size: 11px 11px !important;
       }
     }
@@ -430,31 +639,209 @@
       .settings-acc-chevron {
         display: none !important;
       }
+      /* Desktop: Add/Edit Entry floats as a centered modal dialog */
+      #viewEntry:not(.hidden) {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        background-color: rgba(46, 55, 68, 0.35);
+        backdrop-filter: blur(4px);
+      }
+      [data-theme="obsidian_dark"] #viewEntry:not(.hidden) {
+        background-color: rgba(10, 11, 14, 0.62);
+      }
+      #viewEntry .entry-shell {
+        width: 100%;
+        max-width: 960px;
+        max-height: 90vh;
+        overflow-y: auto;
+        border-radius: 20px;
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-soft);
+        box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+      }
+      #viewEntry .entry-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background-color: var(--bg-card);
+        border-bottom: 1px solid var(--border-soft);
+      }
+      #viewEntry #modalPanelBasic,
+      #viewEntry #modalPanelExtra > div {
+        box-shadow: none !important;
+        border-color: var(--border-soft) !important;
+      }
+      @media (min-width: 1024px) {
+        #viewEntry #entryForm {
+          gap: 1.5rem !important;
+          padding: 1.5rem !important;
+        }
+        #viewEntry #modalPanelBasic,
+        #viewEntry #modalPanelExtra > div {
+          border: none !important;
+          background: transparent !important;
+          border-radius: 0 !important;
+          padding: 0 !important;
+        }
+        #viewEntry #modalPanelExtra {
+          border-left: 1px solid var(--border-soft);
+          padding-left: 1.5rem;
+        }
+        #viewEntry #modalPanelExtra > div + div {
+          border-top: 1px solid var(--border-soft) !important;
+          padding-top: 1.125rem !important;
+        }
+        #viewEntry .entry-modal-footer {
+          margin-left: -1.5rem !important;
+          margin-right: -1.5rem !important;
+          margin-bottom: -1.5rem !important;
+          padding: 0.875rem 1.5rem !important;
+        }
+      }
     }
     /* Uniform crisp alignment for Add/Edit Entry Modal across iOS & Android */
-    #entryModal select,
-    #entryModal input[type="text"],
-    #entryModal input[type="number"],
-    #entryModal input[type="date"],
-    #entryModal input[type="url"] {
+    #viewEntry select,
+    #viewEntry input[type="text"],
+    #viewEntry input[type="number"],
+    #viewEntry input[type="date"],
+    #viewEntry input[type="url"] {
       height: 40px;
       line-height: 1.25;
       box-sizing: border-box;
     }
-    #entryModal input[type="date"] {
+    #viewEntry input[type="date"] {
       -webkit-appearance: none;
       appearance: none;
     }
-    #entryModal #entryPhotoUrlInput {
+    #viewEntry #entryPhotoUrlInput {
       height: 36px;
     }
-    #entryModal .status-opt {
+    #viewEntry .status-opt {
       height: 36px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    #entryModal label {
+    /* Unified clean select styling inside Add/Edit modal to prevent text overflow */
+    #viewEntry select {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      padding-left: 10px;
+      padding-right: 26px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238892a0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+      background-size: 12px 12px;
+    }
+    #viewEntry #entryDate,
+    #viewEntry #entryPayment,
+    #viewEntry #entryIdol,
+    #viewEntry #entryMember,
+    #viewEntry #entryCategory,
+    #viewEntry #entryCurrency {
+      font-size: 13px;
+      letter-spacing: 0.02em;
+    }
+    #viewEntry #entryCurrency {
+      text-align: center;
+      text-align-last: center;
+      letter-spacing: 0.04em;
+      padding-left: 8px;
+      padding-right: 24px;
+    }
+    #viewEntry #modalTitle,
+    #viewEntry .entry-section-title,
+    #viewEntry .text-xs.font-bold,
+    #viewEntry label:not(.cursor-pointer) {
+      font-family: "Lora", "Noto Serif TC", "PingFang TC", serif;
+      letter-spacing: 0.01em;
+    }
+    /* Refined segmented pill toggles for Item Status & Second Payment Status */
+    #viewEntry .seg-track {
+      height: 40px;
+      padding: 3px;
+      border-radius: 12px;
+      background-color: var(--bg-nav);
+      border: 1px solid var(--border-soft);
+      display: grid;
+      gap: 3px;
+      align-items: stretch;
+    }
+    #viewEntry .seg-opt {
+      height: 100%;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background-color: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    #viewEntry .seg-opt:hover:not(.seg-active) {
+      color: var(--text-main);
+    }
+    #viewEntry .seg-opt.seg-active {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border-color: var(--border-soft);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+    #viewEntry .seg-opt.seg-active-accent {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+    .font-serif-group {
+      font-family: "Lora", "Noto Serif TC", "PingFang TC", serif;
+      letter-spacing: 0.025em;
+    }
+    /* 中英混排團名：讓中文字高與英文字大寫（Lora）等高並對齊基線 */
+    .idol-cjk {
+      font-size: 0.90em;
+      vertical-align: 0.02em;
+    }
+    #viewEntry .seg-opt.seg-active-amber {
+      background-color: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+    #viewEntry .seg-opt.seg-active-red {
+      background-color: var(--red-bg);
+      color: var(--red-text);
+      border-color: var(--red-border);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+    #viewEntry .seg-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: currentColor;
+      opacity: 0.7;
+      flex-shrink: 0;
+    }
+    #viewEntry label {
       letter-spacing: 0.01em;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -464,7 +851,7 @@
 <body data-theme="obsidian_dark" class="min-h-screen flex flex-col">
   <!-- Header -->
   <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200/80">
-    <div class="header-inner max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <div class="header-inner max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="hidden sm:flex w-9 h-9 rounded-xl btn-accent items-center justify-center shadow-sm shrink-0">
           <i data-lucide="sparkles" class="w-5 h-5"></i>
@@ -472,7 +859,7 @@
         <button type="button" id="btnQuickEditTitle" title="點擊修改標頭名稱" class="min-w-0 text-center sm:text-left group flex items-center justify-center sm:justify-start gap-1.5 rounded-lg px-1 -mx-1 py-0.5 hover:bg-slate-100/70 transition">
           <div class="min-w-0">
             <h1 id="appHeaderTitle" class="text-base sm:text-lg font-bold tracking-tight text-slate-900 truncate">偶像的ATM</h1>
-            <p id="appHeaderSubtitle" class="text-[11px] text-slate-500 hidden sm:block leading-tight truncate mt-1" style="font-family: 'Noto Serif TC', 'PingFang TC', serif;">追星記帳・成員・代購二補管理</p>
+            <p id="appHeaderSubtitle" class="text-[11px] text-slate-500 hidden sm:block leading-tight truncate mt-1" style="font-family: 'Lora', 'Noto Serif TC', 'PingFang TC', serif;">追星記帳・成員・代購二補管理</p>
           </div>
           <i data-lucide="pencil" class="w-3.5 h-3.5 text-slate-400 opacity-0 group-hover:opacity-100 transition shrink-0"></i>
         </button>
@@ -516,7 +903,7 @@
           <span id="headerSyncLabel" class="hidden md:inline max-w-[110px] truncate">登入同步</span>
           <i data-lucide="cloud" class="w-4 h-4 md:hidden"></i>
         </button>
-        <button id="btnOpenAdd" class="btn-accent px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm shrink-0">
+        <button id="btnOpenAdd" title="新增紀錄（快捷鍵 N）" class="btn-accent px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm shrink-0">
           <i data-lucide="plus" class="w-4 h-4"></i>
           <span class="hidden sm:inline">記一筆</span>
           <span class="sm:hidden">新增</span>
@@ -526,7 +913,7 @@
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-6 py-4 sm:py-6 pb-24 sm:pb-6 space-y-4 sm:space-y-5">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 py-4 sm:py-6 pb-24 sm:pb-6 space-y-4 sm:space-y-5">
     <!-- Global Filter Strip (shown on dashboard & ledger) -->
     <section id="filterBar" class="bg-white border border-slate-200/80 rounded-2xl p-3 sm:p-4 shadow-sm space-y-2.5 sm:space-y-3">
       <div class="flex sm:hidden items-center justify-between gap-2">
@@ -536,7 +923,7 @@
         </button>
         <button type="button" id="btnResetFiltersMobile" class="text-xs text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg hover:bg-slate-100 transition">重設篩選</button>
       </div>
-      <div id="filterDropdownGrid" class="hidden sm:flex flex-wrap items-center gap-2.5 grid-cols-2 sm:grid-cols-none">
+      <div id="filterDropdownGrid" class="hidden sm:flex flex-wrap lg:flex-nowrap items-center gap-2.5 grid-cols-2 sm:grid-cols-none">
         <div class="hidden sm:flex items-center gap-1.5 text-xs font-semibold text-slate-500 mr-1">
           <i data-lucide="filter" class="w-3.5 h-3.5"></i>
           <span>篩選</span>
@@ -546,9 +933,16 @@
           <option value="all">全部月份</option>
         </select>
 
-        <select id="filterIdol" aria-label="選擇團體" class="focus-accent bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm text-slate-700 font-medium">
-          <option value="all">全部團體</option>
-        </select>
+        <div class="relative min-w-0" id="filterIdolDropdownWrap">
+          <select id="filterIdol" aria-label="選擇團體" class="hidden" tabindex="-1" aria-hidden="true">
+            <option value="all">全部團體</option>
+          </select>
+          <button type="button" id="filterIdolBtn" class="focus-accent w-full sm:w-auto min-w-[112px] sm:min-w-[152px] h-[34px] sm:h-[36px] bg-slate-50 border border-slate-200 rounded-lg px-2.5 sm:px-3 text-xs sm:text-sm text-slate-700 font-medium flex items-center justify-between gap-2 transition">
+            <span id="filterIdolBtnLabel" class="inline-flex items-center gap-1 min-w-0 truncate">全部團體</span>
+            <svg class="w-3 h-3 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="filterIdolMenu" class="hidden absolute left-0 top-full mt-1.5 z-40 min-w-[175px] w-full sm:w-max rounded-xl bg-white border border-slate-200 shadow-lg max-h-60 overflow-y-auto p-1 space-y-0.5"></div>
+        </div>
 
         <select id="filterMember" aria-label="選擇成員" class="focus-accent bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm text-slate-700 font-medium">
           <option value="all">全部成員</option>
@@ -588,7 +982,7 @@
     <section id="viewDashboard" class="space-y-5">
       <!-- KPI Cards -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div class="kpi-card bg-white border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 shadow-sm">
+        <div data-kpi-jump="all" class="kpi-card bg-white border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 shadow-sm">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-medium text-slate-500">淨花費 (TWD)</span>
             <span class="w-7 h-7 rounded-lg accent-bg-soft accent-text flex items-center justify-center">
@@ -599,7 +993,7 @@
           <p id="kpiCount" class="text-[11px] text-slate-500 mt-1">共 0 筆紀錄（含已二補）</p>
         </div>
 
-        <div class="kpi-card bg-white border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 shadow-sm">
+        <div data-kpi-jump="all" class="kpi-card bg-white border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 shadow-sm">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-medium text-slate-500">總支出 (TWD)</span>
             <span class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center">
@@ -610,7 +1004,7 @@
           <p id="kpiSecondPayInfo" class="text-[11px] text-slate-500 mt-1">含已付二補 $0</p>
         </div>
 
-        <div class="kpi-card bg-white border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 shadow-sm">
+        <div data-kpi-jump="income" title="點擊檢視回血紀錄" class="kpi-card bg-white border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 shadow-sm">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-medium text-slate-500">出售回血</span>
             <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
@@ -621,9 +1015,9 @@
           <p id="kpiIncomeCount" class="text-[11px] text-slate-500 mt-1">0 筆回血紀錄</p>
         </div>
 
-        <div class="kpi-card bg-white border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 shadow-sm">
+        <div data-kpi-jump="pending" title="點擊檢視待付尾款紀錄" class="kpi-card bg-white border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 shadow-sm">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-medium text-slate-500">訂金 / 尾款 / 待二補</span>
+            <span class="text-xs font-medium text-slate-500">訂金/尾款/待二補</span>
             <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
               <i data-lucide="clock" class="w-4 h-4"></i>
             </span>
@@ -680,7 +1074,7 @@
         <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-sm">
           <div class="flex items-center justify-between gap-2 mb-4">
             <h2 class="text-sm font-semibold text-slate-800">每月淨花費趨勢</h2>
-            <span class="text-xs text-slate-500">單位：TWD</span>
+            <span class="text-[10.5px] tracking-[0.06em] text-slate-400 font-medium shrink-0">單位：TWD</span>
           </div>
           <div class="relative h-64 sm:h-72">
             <canvas id="barChart"></canvas>
@@ -706,7 +1100,8 @@
       <div class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
         <div class="relative flex-1 min-w-[200px]">
           <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-          <input id="searchInput" type="text" placeholder="搜尋品項、成員、代購名稱、備註..." class="focus-accent w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+          <input id="searchInput" type="text" placeholder="搜尋品項、成員、代購名稱、備註..." class="focus-accent w-full pl-9 pr-3 md:pr-10 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+          <kbd class="hidden md:inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-semibold text-slate-400 bg-white border border-slate-200 rounded absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none select-none">/</kbd>
         </div>
         <div class="flex items-center gap-2">
           <select id="sortSelect" aria-label="排序方式" class="focus-accent bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium text-slate-700">
@@ -729,14 +1124,14 @@
           <table class="w-full text-sm text-left">
             <thead class="bg-slate-50/70 text-xs text-slate-500 border-b border-slate-200/70">
               <tr>
-                <th class="px-4 py-3 font-semibold whitespace-nowrap">日期</th>
+                <th data-sort-col="date" class="px-4 py-3 font-semibold whitespace-nowrap" title="點擊切換日期排序">日期 <span data-sort-arrow="date" class="inline-block ml-0.5 text-[10px] opacity-70">↓</span></th>
                 <th class="px-4 py-3 font-semibold">品項 / 代購二補與備註</th>
                 <th class="px-4 py-3 font-semibold whitespace-nowrap">團體 / 成員</th>
                 <th class="px-4 py-3 font-semibold whitespace-nowrap">分類</th>
                 <th class="px-4 py-3 font-semibold whitespace-nowrap">狀態</th>
                 <th class="px-4 py-3 font-semibold whitespace-nowrap">付款方式</th>
-                <th class="px-4 py-3 font-semibold text-right whitespace-nowrap">總額 (TWD)</th>
-                <th class="px-4 py-3 font-semibold text-right whitespace-nowrap">操作</th>
+                <th data-sort-col="amount" class="px-4 py-3 font-semibold text-right whitespace-nowrap" title="點擊切換金額排序">總額 (TWD) <span data-sort-arrow="amount" class="inline-block ml-0.5 text-[10px] opacity-40"></span></th>
+                <th class="px-4 py-3 font-semibold text-right whitespace-nowrap"><span class="sr-only">操作</span></th>
               </tr>
             </thead>
             <tbody id="ledgerTableBody" class="divide-y divide-slate-100"></tbody>
@@ -745,13 +1140,13 @@
         <div id="ledgerEmpty" class="hidden py-12 text-center text-slate-400">
           <i data-lucide="inbox" class="w-10 h-10 mx-auto mb-2 opacity-60"></i>
           <p class="text-sm font-medium">找不到符合條件的紀錄</p>
-          <p class="text-xs mt-1">試著調整上方篩選條件，或點擊「記一筆」新增資料。</p>
+          <p class="text-xs mt-1">試著調整上方篩選條件，或點擊「<span class="hidden sm:inline">記一筆</span><span class="sm:hidden">記帳</span>」新增資料。</p>
         </div>
       </div>
     </section>
 
     <!-- View: Settings -->
-    <section id="viewSettings" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+    <section id="viewSettings" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6 items-start">
       <!-- Header Title Settings -->
       <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm space-y-3">
         <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
@@ -788,42 +1183,26 @@
         </div>
       </div>
 
-      <!-- Data Backup & Restore -->
-      <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm space-y-3">
-        <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
-          <i data-lucide="database" class="w-4 h-4 accent-text"></i>
-          <span>資料備份</span>
-        </h2>
-        <div class="flex flex-wrap gap-2">
-          <button id="btnBackupJson" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 flex items-center gap-1.5 transition">
-            <i data-lucide="download" class="w-4 h-4"></i>
-            <span>匯出 JSON 備份</span>
-          </button>
-          <label class="cursor-pointer px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 flex items-center gap-1.5 transition">
-            <i data-lucide="upload" class="w-4 h-4"></i>
-            <span>匯入 JSON</span>
-            <input id="inputImportJson" type="file" accept="application/json" class="hidden" />
-          </label>
-          <button id="btnClearAll" class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs sm:text-sm font-medium text-rose-600 transition">
-            清空所有紀錄
-          </button>
-        </div>
-        <p class="text-[11px] text-slate-400">資料保存在此瀏覽器的本機儲存空間，建議定期匯出備份。</p>
-      </div>
-
       <!-- Manage Groups & Members -->
       <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm space-y-4">
         <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
           <i data-lucide="heart" class="w-4 h-4 accent-text"></i>
           <span>管理團體與成員名單</span>
         </h2>
-        <form id="formAddIdol" class="space-y-2">
+        <form id="formAddIdol" class="space-y-2 relative">
           <div class="flex flex-wrap gap-2">
             <input id="newIdolEmoji" type="text" maxlength="2" placeholder="Emoji" value="⭐" class="focus-accent w-16 text-center px-2 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
-            <input id="newIdolName" type="text" placeholder="新增團體名稱..." class="focus-accent flex-1 min-w-[140px] px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+            <div class="relative flex-1 min-w-[140px]">
+              <input id="newIdolName" type="text" autocomplete="off" placeholder="輸入團名關鍵字..." class="focus-accent w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+              <div id="kpopSuggestBox" class="hidden absolute left-0 right-0 top-full mt-1.5 z-40 rounded-xl bg-white border border-slate-200 shadow-lg max-h-52 overflow-y-auto p-1 space-y-0.5"></div>
+            </div>
             <button type="submit" class="btn-accent px-4 py-2 rounded-xl text-sm font-semibold">新增</button>
           </div>
-          <input id="newIdolMembers" type="text" placeholder="成員名單（選填，用逗號分隔，例如：成員A, 成員B）" class="focus-accent w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs" />
+          <div class="flex items-center gap-1.5">
+            <input id="newIdolMembers" type="text" placeholder="輸入常見團名會自動填入成員，也可手動編輯（逗號分隔）" class="focus-accent flex-1 min-w-0 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs" />
+            <button type="button" id="btnClearNewIdolMembers" class="hidden px-2.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold whitespace-nowrap shrink-0 transition" title="清空已帶入的成員">一鍵清空</button>
+          </div>
+          <p id="idolPresetHint" class="hidden text-[11px] text-emerald-600 pl-0.5"></p>
         </form>
         <div id="idolManageList" class="space-y-3 pt-1"></div>
       </div>
@@ -868,7 +1247,10 @@
             <span>幣別與每日匯率追蹤</span>
           </h2>
           <div class="flex items-center gap-2">
-            <button id="btnSaveRates" type="button" class="btn-accent px-3.5 py-1.5 rounded-xl text-xs font-semibold transition">儲存手動匯率</button>
+            <button id="btnSaveRates" type="button" class="btn-accent px-3.5 py-1.5 rounded-xl text-xs font-semibold transition inline-flex items-center gap-1.5 opacity-75" title="儲存手動修改的匯率">
+              <span id="ratesDirtyDot" class="hidden w-1.5 h-1.5 rounded-full bg-amber-300 shrink-0"></span>
+              <span>儲存手動匯率</span>
+            </button>
             <button id="btnFetchRates" type="button" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1.5 transition">
               <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
               <span>更新今日匯率</span>
@@ -876,15 +1258,20 @@
           </div>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          <!-- Left: Compact rates list + status + add currency -->
+          <!-- Left: Status + compact rates list + quick converter + collapsible add currency -->
           <div class="lg:col-span-5 space-y-3">
             <div id="ratesStatusBox" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-600 flex items-center justify-between gap-2">
               <span id="ratesStatusText" class="truncate">尚未同步每日匯率（目前使用預設值）</span>
               <span id="ratesSourceBadge" class="px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[10px] font-semibold text-slate-500 shrink-0">手動 / 快取</span>
             </div>
             <div id="ratesManageList" class="space-y-2"></div>
-            <form id="formAddCurrency" class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
-              <label for="newCurrencyPreset" class="block text-[11px] font-semibold text-slate-600">新增其他幣別</label>
+            <!-- 收合式新增幣別 -->
+            <button id="btnToggleAddCurrency" type="button" class="w-full py-1.5 px-3 rounded-xl border border-dashed border-slate-300 text-xs font-medium text-slate-500 hover:text-slate-700 hover:bg-slate-50 flex items-center justify-center gap-1 transition">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              <span>新增其他幣別</span>
+            </button>
+            <form id="formAddCurrency" class="hidden p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+              <label for="newCurrencyPreset" class="block text-[11px] font-semibold text-slate-600">選擇要新增的幣別</label>
               <div class="flex gap-2">
                 <select id="newCurrencyPreset" class="focus-accent flex-1 min-w-0 px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-medium text-slate-700"></select>
                 <button type="submit" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition shrink-0">新增幣別</button>
@@ -896,10 +1283,31 @@
             </form>
           </div>
           <!-- Right: Daily rate trend chart -->
-          <div class="lg:col-span-7 p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
+          <div class="lg:col-span-7 p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs font-bold text-slate-700">每日匯率紀錄趨勢</span>
-              <select id="rateChartCurrency" aria-label="選擇匯率幣別" class="focus-accent bg-white border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-medium text-slate-700"></select>
+              <div class="flex items-center gap-2">
+                <div id="rateRangeSeg" class="seg-track !p-0.5 inline-flex items-center gap-0.5" role="tablist" aria-label="趨勢區間">
+                  <button type="button" data-rate-range="7" class="seg-opt !px-2 !py-1 !text-[11px]">7天</button>
+                  <button type="button" data-rate-range="30" class="seg-opt seg-active !px-2 !py-1 !text-[11px]">30天</button>
+                  <button type="button" data-rate-range="all" class="seg-opt !px-2 !py-1 !text-[11px]">全部</button>
+                </div>
+                <select id="rateChartCurrency" aria-label="選擇匯率幣別" class="focus-accent bg-white border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-medium text-slate-700"></select>
+              </div>
+            </div>
+            <div id="rateTrendStats" class="hidden grid grid-cols-3 gap-2">
+              <div class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200/70 flex flex-col">
+                <span class="text-[10px] text-slate-400">區間最低</span>
+                <span id="rateStatMin" class="text-xs font-bold text-emerald-600 tabular-nums">—</span>
+              </div>
+              <div class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200/70 flex flex-col">
+                <span class="text-[10px] text-slate-400">區間平均</span>
+                <span id="rateStatAvg" class="text-xs font-bold text-slate-700 tabular-nums">—</span>
+              </div>
+              <div class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200/70 flex flex-col">
+                <span class="text-[10px] text-slate-400">區間最高</span>
+                <span id="rateStatMax" class="text-xs font-bold text-rose-500 tabular-nums">—</span>
+              </div>
             </div>
             <div class="relative h-52">
               <canvas id="rateTrendChart"></canvas>
@@ -916,7 +1324,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <i data-lucide="cloud" class="w-4 h-4 accent-text"></i>
-            <h2 class="text-sm font-bold text-slate-800">雲端帳號同步</h2>
+            <h2 class="text-sm font-bold text-slate-800">雲端帳號同步與備份</h2>
             <span id="settingsSyncBadge" class="px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-[10px] font-semibold text-slate-600">未登入</span>
           </div>
           <button type="button" id="btnSettingsOpenAuth" class="btn-accent px-3.5 py-1.5 rounded-xl text-xs font-semibold transition">登入 / 註冊信箱</button>
@@ -940,33 +1348,60 @@
           </div>
           <p class="text-[11px] text-slate-400 leading-relaxed">登入後每次新增、編輯或刪除紀錄都會自動同步至雲端，不同裝置登入同一個帳號即可恢復自己的帳本（每位使用者的資料彼此完全獨立）。</p>
         </div>
+
+        <div class="pt-3.5 border-t border-slate-100 space-y-2.5">
+          <h3 class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+            <i data-lucide="database" class="w-3.5 h-3.5 accent-text"></i>
+            <span>本機資料備份與還原</span>
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnBackupJson" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 flex items-center gap-1.5 transition">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>匯出 JSON 備份</span>
+            </button>
+            <label class="cursor-pointer px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 flex items-center gap-1.5 transition">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+              <span>匯入 JSON</span>
+              <input id="inputImportJson" type="file" accept="application/json" class="hidden" />
+            </label>
+            <button id="btnClearAll" class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs font-medium text-rose-600 transition">
+              清空所有紀錄
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-400">未登入時資料僅保存在此瀏覽器，建議定期匯出 JSON 備份。</p>
+        </div>
       </div>
     </section>
-  </main>
-
-  <!-- Add / Edit Entry Modal -->
-  <div id="entryModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 modal-backdrop">
-    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 max-h-[94dvh] sm:max-h-[92vh] overflow-y-auto overflow-x-hidden">
-      <div class="flex items-center justify-between px-4 sm:px-5 py-3 sm:py-4 border-b border-slate-100 sticky top-0 bg-white rounded-t-2xl z-10">
-        <h3 id="modalTitle" class="text-sm sm:text-base font-bold text-slate-900">新增追星紀錄</h3>
-        <button id="btnCloseModal" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <form id="entryForm" class="p-3.5 sm:p-5 space-y-3 sm:space-y-4">
-        <input type="hidden" id="entryId" />
-
-        <!-- Mobile-only 2-tab switcher so form fits on one screen without scrolling -->
-        <div class="sm:hidden grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl text-xs font-medium">
-          <button type="button" data-modal-tab="basic" class="modal-tab-btn py-1.5 rounded-lg transition bg-white text-slate-900 shadow-sm font-semibold">基本資料</button>
-          <button type="button" data-modal-tab="extra" class="modal-tab-btn py-1.5 rounded-lg transition text-slate-500">代購・照片・備註</button>
+    <!-- View: Add / Edit Entry (Mobile: full page / Desktop: modal dialog) -->
+    <section id="viewEntry" class="hidden">
+      <div class="entry-shell space-y-4 sm:space-y-0">
+        <div class="entry-header bg-white border border-slate-200/80 rounded-2xl sm:rounded-none sm:rounded-t-2xl sm:border-x-0 sm:border-t-0 px-4 sm:px-5 py-3 sm:py-4 shadow-sm sm:shadow-none flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <button id="btnCloseModal" type="button" class="w-8 h-8 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-slate-600 shrink-0 transition sm:hidden" title="返回">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <h2 id="modalTitle" class="text-sm sm:text-base font-bold text-slate-900 truncate">新增追星紀錄</h2>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="submit" form="entryForm" class="sm:hidden btn-accent px-4 py-1.5 rounded-xl text-xs font-semibold shrink-0">儲存</button>
+            <button id="btnCloseModalDesktop" type="button" class="hidden sm:flex w-8 h-8 rounded-lg hover:bg-slate-100 items-center justify-center text-slate-500 transition" title="關閉視窗">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
         </div>
 
-        <!-- Panel 1: Basic Info (always visible on desktop) -->
-        <div id="modalPanelBasic" class="space-y-2.5 sm:space-y-4">
+        <form id="entryForm" class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start sm:p-5">
+        <input type="hidden" id="entryId" />
+
+        <!-- Card 1: Basic Info -->
+        <div id="modalPanelBasic" class="lg:col-span-7 bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3.5 sm:space-y-4">
+          <div class="entry-section-title flex items-center gap-2 text-sm font-bold text-slate-800 pb-1.5 border-b border-slate-100">
+            <i data-lucide="receipt-text" class="w-4 h-4 accent-text"></i>
+            <span>基本資料</span>
+          </div>
+
           <div>
-            <label class="block text-[11px] sm:text-xs font-semibold text-slate-600 mb-1 sm:mb-1.5">收支 / 付款狀態</label>
+            <label class="block text-[11px] sm:text-xs font-semibold text-slate-600 mb-1.5">收支 / 付款狀態</label>
             <div class="grid grid-cols-4 gap-1.5 sm:gap-2" id="statusPicker">
               <button type="button" data-status="paid" class="status-opt py-1.5 sm:py-2 px-1 sm:px-2 rounded-xl border text-[11px] sm:text-xs font-semibold whitespace-nowrap transition">全額已付</button>
               <button type="button" data-status="deposit" class="status-opt py-1.5 sm:py-2 px-1 sm:px-2 rounded-xl border text-[11px] sm:text-xs font-semibold whitespace-nowrap transition">已付訂金</button>
@@ -992,96 +1427,103 @@
             <datalist id="paymentDetailDatalist"></datalist>
           </div>
 
-          <div class="grid grid-cols-2 gap-2.5 sm:gap-3.5">
-            <div class="min-w-0">
-              <label for="entryIdol" class="block text-[11px] sm:text-xs font-semibold text-slate-600 mb-1">選擇團體</label>
-              <select id="entryIdol" required class="focus-accent w-full min-w-0 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></select>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-2.5 sm:gap-3.5">
+            <div class="min-w-0 relative" id="entryIdolDropdownWrap">
+              <label for="entryIdolBtn" class="block text-[11px] sm:text-xs font-semibold text-slate-600 mb-1">選擇團體</label>
+              <select id="entryIdol" required class="hidden" tabindex="-1" aria-hidden="true"></select>
+              <button type="button" id="entryIdolBtn" class="focus-accent w-full min-w-0 h-[40px] px-2.5 sm:px-3 bg-slate-50 border border-slate-200 rounded-xl text-[12.5px] sm:text-[13px] flex items-center justify-between gap-2 transition">
+                <span id="entryIdolBtnLabel" class="inline-flex items-center gap-1.5 min-w-0 truncate"></span>
+                <svg class="w-3 h-3 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div id="entryIdolMenu" class="hidden absolute left-0 right-0 top-full mt-1.5 z-40 rounded-xl bg-white border border-slate-200 shadow-lg max-h-56 overflow-y-auto p-1 space-y-0.5"></div>
             </div>
             <div class="min-w-0">
               <label for="entryMember" class="block text-[11px] sm:text-xs font-semibold text-slate-600 mb-1">指定成員</label>
-              <select id="entryMember" class="focus-accent w-full min-w-0 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></select>
+              <select id="entryMember" class="focus-accent w-full min-w-0 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-[13px]"></select>
             </div>
           </div>
 
-          <div class="grid grid-cols-3 gap-2.5 sm:gap-3.5">
-            <div class="col-span-2 min-w-0">
+          <div class="grid grid-cols-5 gap-2.5 sm:gap-3.5">
+            <div class="col-span-3 min-w-0">
               <label for="entryItem" class="block text-[11px] sm:text-xs font-semibold text-slate-600 mb-1">品項名稱</label>
               <input id="entryItem" type="text" required placeholder="例如：克拉盤、特典小卡" class="focus-accent w-full min-w-0 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
             </div>
-            <div class="min-w-0">
+            <div class="col-span-2 min-w-0">
               <label for="entryCategory" class="block text-[11px] sm:text-xs font-semibold text-slate-600 mb-1">分類</label>
-              <select id="entryCategory" required class="focus-accent w-full min-w-0 px-2 sm:px-3 py-1.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></select>
+              <select id="entryCategory" required class="focus-accent w-full min-w-0 py-1.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></select>
             </div>
           </div>
 
-          <div class="grid grid-cols-3 gap-2.5">
-            <div class="min-w-0">
-              <label for="entryCurrency" class="block text-[11px] sm:text-xs font-semibold text-slate-600 mb-1">幣別</label>
-              <select id="entryCurrency" class="focus-accent w-full min-w-0 px-2 sm:px-2.5 py-1.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium"></select>
-            </div>
+          <div class="grid grid-cols-5 gap-2.5">
             <div class="col-span-2 min-w-0">
+              <label for="entryCurrency" class="block text-[11px] sm:text-xs font-semibold text-slate-600 mb-1">幣別</label>
+              <select id="entryCurrency" class="focus-accent w-full min-w-0 py-1.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium"></select>
+            </div>
+            <div class="col-span-3 min-w-0">
               <label for="entryAmount" class="block text-[11px] sm:text-xs font-semibold text-slate-600 mb-1">商品 / 一次付款金額</label>
               <input id="entryAmount" type="number" inputmode="decimal" min="0" step="0.01" required placeholder="0" class="focus-accent w-full min-w-0 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm tabular-nums" />
             </div>
           </div>
 
-          <div class="px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2 text-xs">
+          <div class="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2 text-xs">
             <span id="entryPreviewLabel" class="text-slate-500">折合新台幣預估</span>
             <span id="entryTwdPreview" class="text-sm font-bold text-slate-900 tabular-nums">$0 TWD</span>
           </div>
         </div>
 
-        <!-- Panel 2: Extra Info (hidden on mobile until switched, always visible on desktop) -->
-        <div id="modalPanelExtra" class="hidden sm:block space-y-2.5 sm:space-y-4">
-          <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2.5 sm:space-y-3">
-            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-700">
-              <i data-lucide="package" class="w-3.5 h-3.5 accent-text"></i>
+        <!-- Column 2: Extra Info (Group Buy, Photos, Note) -->
+        <div id="modalPanelExtra" class="lg:col-span-5 space-y-4">
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
+            <div class="entry-section-title flex items-center gap-2 text-sm font-bold text-slate-800 pb-1.5 border-b border-slate-100">
+              <i data-lucide="package" class="w-4 h-4 accent-text"></i>
               <span>代購與二補資訊（選填）</span>
             </div>
             <div>
               <label for="entryGroupBuyName" class="block text-[11px] font-semibold text-slate-500 mb-1">代購名稱</label>
-              <input id="entryGroupBuyName" type="text" list="groupBuyDatalist" placeholder="例如：小花代購、克拉 12 月通路團..." class="focus-accent w-full min-w-0 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-white border border-slate-200 rounded-xl text-sm" />
+              <input id="entryGroupBuyName" type="text" list="groupBuyDatalist" placeholder="例如：小花代購、克拉 12 月通路團..." class="focus-accent w-full min-w-0 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
               <datalist id="groupBuyDatalist"></datalist>
             </div>
-            <div class="grid grid-cols-2 gap-2.5">
+            <div class="space-y-2.5">
               <div class="min-w-0">
-                <label for="entrySecondPayStatus" class="block text-[11px] font-semibold text-slate-500 mb-1">代購二補狀態</label>
-                <select id="entrySecondPayStatus" class="focus-accent w-full min-w-0 px-2 sm:px-3 py-1.5 sm:py-2 bg-white border border-slate-200 rounded-xl text-sm">
-                  <option value="none">非代購 / 無二補</option>
-                  <option value="pending">待二補（未付款）</option>
-                  <option value="paid">已二補（計入總支出）</option>
-                </select>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">代購二補狀態</label>
+                <input type="hidden" id="entrySecondPayStatus" value="none" />
+                <div class="seg-track grid-cols-3" id="secondPayStatusPicker">
+                  <button type="button" data-secondpay-status="none" class="seg-opt secondpay-status-opt">無二補</button>
+                  <button type="button" data-secondpay-status="pending" class="seg-opt secondpay-status-opt">待二補</button>
+                  <button type="button" data-secondpay-status="paid" class="seg-opt secondpay-status-opt">已二補</button>
+                </div>
               </div>
-              <div class="min-w-0">
+              <div id="entrySecondPayAmountWrap" class="hidden min-w-0">
                 <label for="entrySecondPayAmount" class="block text-[11px] font-semibold text-slate-500 mb-1">二補金額 (TWD)</label>
-                <input id="entrySecondPayAmount" type="number" inputmode="decimal" min="0" step="1" placeholder="0" class="focus-accent w-full min-w-0 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-white border border-slate-200 rounded-xl text-sm tabular-nums disabled:bg-slate-100 disabled:text-slate-400" />
+                <input id="entrySecondPayAmount" type="number" inputmode="decimal" min="0" step="1" placeholder="請輸入二補金額" class="focus-accent w-full min-w-0 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm tabular-nums" />
               </div>
             </div>
-            <div class="grid grid-cols-2 gap-2.5 pt-1 border-t border-slate-200/70">
+            <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
               <div class="min-w-0">
-                <label for="entryItemStatus" class="block text-[11px] font-semibold text-slate-500 mb-1">商品狀態</label>
-                <select id="entryItemStatus" class="focus-accent w-full min-w-0 px-2 sm:px-3 py-1.5 sm:py-2 bg-white border border-slate-200 rounded-xl text-sm">
-                  <option value="instock">現貨</option>
-                  <option value="preorder">預購</option>
-                </select>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">商品狀態</label>
+                <input type="hidden" id="entryItemStatus" value="instock" />
+                <div class="seg-track grid-cols-2" id="itemStatusPicker">
+                  <button type="button" data-item-status="instock" class="seg-opt item-status-opt">現貨</button>
+                  <button type="button" data-item-status="preorder" class="seg-opt item-status-opt">預購</button>
+                </div>
               </div>
               <div id="entryExpectedShipWrap" class="hidden min-w-0">
                 <label for="entryExpectedShip" class="block text-[11px] font-semibold text-slate-500 mb-1">預計出貨時間</label>
-                <input id="entryExpectedShip" type="text" placeholder="2027/02 下旬" class="focus-accent w-full min-w-0 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-white border border-slate-200 rounded-xl text-sm" />
+                <input id="entryExpectedShip" type="text" placeholder="2027/02 下旬" class="focus-accent w-full min-w-0 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
               </div>
             </div>
           </div>
 
-          <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5 text-xs font-bold text-slate-700">
-                <i data-lucide="image" class="w-3.5 h-3.5 accent-text"></i>
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-100">
+              <div class="entry-section-title flex items-center gap-2 text-sm font-bold text-slate-800">
+                <i data-lucide="image" class="w-4 h-4 accent-text"></i>
                 <span>周邊照片與圖鑑配對（選填）</span>
               </div>
               <span id="catalogMatchBadge" class="hidden px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[10px] font-semibold text-emerald-700">已找到圖鑑</span>
             </div>
             <div class="flex items-start gap-2.5">
-              <button type="button" id="btnPreviewEntryPhoto" class="w-14 h-16 sm:w-16 sm:h-20 rounded-xl border border-dashed border-slate-200 bg-white overflow-hidden flex items-center justify-center shrink-0 text-slate-400 hover:border-slate-300 transition" title="點擊預覽照片">
+              <button type="button" id="btnPreviewEntryPhoto" class="w-16 h-20 rounded-xl border border-dashed border-slate-200 bg-slate-50 overflow-hidden flex items-center justify-center shrink-0 text-slate-400 hover:border-slate-300 transition" title="點擊預覽照片">
                 <img id="entryPhotoPreviewImg" src="" alt="周邊預覽" class="hidden w-full h-full object-cover" />
                 <span id="entryPhotoPlaceholder" class="text-[10px] text-center px-1 leading-tight">無照片</span>
               </button>
@@ -1092,14 +1534,14 @@
                     <span>上傳照片</span>
                     <input id="entryPhotoInput" type="file" accept="image/*" class="hidden" />
                   </label>
-                  <button type="button" id="btnWebSearchPhoto" class="h-9 px-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 inline-flex items-center justify-center gap-1 whitespace-nowrap transition" title="自動帶入團體、成員與品項搜尋圖片">
+                  <button type="button" id="btnWebSearchPhoto" class="h-9 px-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 inline-flex items-center justify-center gap-1 whitespace-nowrap transition" title="自動帶入團體、成員與品項搜尋圖片">
                     <i data-lucide="search" class="w-3.5 h-3.5 shrink-0"></i>
                     <span>網路搜尋圖鑑</span>
                   </button>
                 </div>
                 <div class="flex items-center gap-1.5">
-                  <input id="entryPhotoUrlInput" type="url" placeholder="貼上圖片網址或 Ctrl+V 貼圖" class="focus-accent flex-1 min-w-0 px-2.5 bg-white border border-slate-200 rounded-lg text-xs" />
-                  <button type="button" id="btnApplyPhotoUrl" class="h-9 px-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 whitespace-nowrap shrink-0 transition">套用</button>
+                  <input id="entryPhotoUrlInput" type="url" placeholder="貼上圖片網址或 Ctrl+V 貼圖" class="focus-accent flex-1 min-w-0 px-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs" />
+                  <button type="button" id="btnApplyPhotoUrl" class="h-9 px-3 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 whitespace-nowrap shrink-0 transition">套用</button>
                   <button type="button" id="btnRemoveEntryPhoto" class="hidden h-9 px-2.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs font-semibold text-rose-600 whitespace-nowrap shrink-0 transition">移除</button>
                 </div>
                 <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-600 cursor-pointer select-none">
@@ -1114,19 +1556,25 @@
             </div>
           </div>
 
-          <div>
-            <label for="entryNote" class="block text-[11px] sm:text-xs font-semibold text-slate-600 mb-1">備註（選填）</label>
-            <textarea id="entryNote" rows="2" placeholder="可填寫特典版本、匯款末五碼、寄送方式..." class="focus-accent w-full min-w-0 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm resize-none"></textarea>
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-sm space-y-2">
+            <label for="entryNote" class="entry-section-title block text-sm font-bold text-slate-800">備註（選填）</label>
+            <textarea id="entryNote" rows="3" placeholder="可填寫特典版本、匯款末五碼、寄送方式..." class="focus-accent w-full min-w-0 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm resize-none"></textarea>
           </div>
         </div>
 
-        <div class="flex items-center justify-end gap-2 pt-1 sm:pt-2">
-          <button type="button" id="btnCancelModal" class="flex-1 sm:flex-none px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50 transition">取消</button>
-          <button type="submit" class="flex-1 sm:flex-none btn-accent px-5 py-2 rounded-xl text-sm font-semibold">儲存紀錄</button>
+        <div class="entry-modal-footer lg:col-span-12 flex items-center justify-end gap-2.5 pt-1">
+          <div id="entryFooterTotal" class="hidden sm:flex items-center gap-2 text-xs text-slate-500 mr-auto min-w-0">
+            <span class="shrink-0">計入總額</span>
+            <strong id="entryFooterTotalVal" class="kpi-number text-base font-bold text-slate-900 tabular-nums shrink-0">NT$ 0</strong>
+            <span id="entryFooterTotalMeta" class="text-[11px] text-slate-400 truncate"></span>
+          </div>
+          <button type="button" id="btnCancelModal" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-600 hover:bg-slate-50 transition">取消</button>
+          <button type="submit" class="flex-1 sm:flex-none btn-accent px-6 py-2.5 rounded-xl text-sm font-semibold shadow-sm">儲存紀錄</button>
         </div>
-      </form>
-    </div>
-  </div>
+        </form>
+      </div>
+    </section>
+  </main>
 
   <!-- Auth Modal (Supabase Email Sync) -->
   <div id="authModal" class="hidden fixed inset-0 z-[55] flex items-center justify-center p-4 modal-backdrop">
@@ -1356,6 +1804,57 @@
         }
       ];
 
+      const KPOP_GROUP_PRESETS = [
+        { name: "BTS 防彈少年團", aliases: ["bts", "防彈", "防彈少年團"], emoji: "💜", members: ["RM", "Jin", "SUGA", "j-hope", "Jimin", "V", "Jung Kook"] },
+        { name: "BIGBANG", aliases: ["bigbang", "big bang", "bigband", "big band", "bb", "大棒"], emoji: "👑", members: ["G-DRAGON", "TAEYANG", "DAESUNG"] },
+        { name: "PENTAGON", aliases: ["pentagon", "ptg", "五角"], emoji: "💙", members: ["JINHO", "HUI", "HONGSEOK", "SHINWON", "YEO ONE", "YAN AN", "YUTO", "KINO", "WOOSEOK"] },
+        { name: "SUPER JUNIOR", aliases: ["super junior", "sj", "suju", "老少年"], emoji: "💙", members: ["LEETEUK", "HEECHUL", "YESUNG", "SHINDONG", "EUNHYUK", "DONGHAE", "SIWON", "RYEOWOOK", "KYUHYUN"] },
+        { name: "GOT7", aliases: ["got7", "搞基"], emoji: "💚", members: ["JAY B", "MARK", "JACKSON", "JINYOUNG", "YOUNGJAE", "BAMBAM", "YUGYEOM"] },
+        { name: "MAMAMOO", aliases: ["mamamoo", "mmm", "媽木"], emoji: "🌼", members: ["SOLAR", "MOONBYUL", "WHEEIN", "HWASA"] },
+        { name: "KISS OF LIFE", aliases: ["kiss of life", "kiof"], emoji: "💋", members: ["JULIE", "NATTY", "BELLE", "HANEUL"] },
+        { name: "Seventeen", aliases: ["svt", "seventeen", "次", "17"], emoji: "💎", members: ["S.COUPS", "JEONGHAN", "JOSHUA", "JUN", "HOSHI", "WONWOO", "WOOZI", "THE 8", "MINGYU", "DK", "SEUNGKWAN", "VERNON", "DINO"] },
+        { name: "ATEEZ", aliases: ["ateez", "梯", "阿梯"], emoji: "🏴‍☠️", members: ["HONGJOONG", "SEONGHWA", "YUNHO", "YEOSANG", "SAN", "MINGI", "WOOYOUNG", "JONGHO"] },
+        { name: "TXT", aliases: ["txt", "tomorrow x together", "檔"], emoji: "✖️", members: ["SOOBIN", "YEONJUN", "BEOMGYU", "TAEHYUN", "HUENINGKAI"] },
+        { name: "ENHYPEN", aliases: ["enhypen", "符", "enha"], emoji: "🧛", members: ["JUNGWON", "HEESEUNG", "JAY", "JAKE", "SUNGHOON", "SUNOO", "NI-KI"] },
+        { name: "Stray Kids", aliases: ["stray kids", "skz", "迷孩", "流浪兒童"], emoji: "🧭", members: ["Bang Chan", "Lee Know", "Changbin", "Hyunjin", "HAN", "Felix", "Seungmin", "I.N"] },
+        { name: "ZEROBASEONE", aliases: ["zb1", "zerobaseone", "藍"], emoji: "🌹", members: ["SUNG HANBIN", "KIM JIWOONG", "ZHANG HAO", "SEOK MATTHEW", "KIM TAERAE", "RICKY", "KIM GYUVIN", "PARK GUNWOOK", "HAN YUJIN"] },
+        { name: "BOYNEXTDOOR", aliases: ["bnd", "boynextdoor", "鄰"], emoji: "🚪", members: ["SUNGHO", "RIWOO", "JAEHYUN", "TAESAN", "LEEHAN", "WOONHAK"] },
+        { name: "RIIZE", aliases: ["riize", "椅"], emoji: "🧡", members: ["SHOTARO", "EUNSEOK", "SUNGCHAN", "WONBIN", "SOHEE", "ANTON"] },
+        { name: "TWS", aliases: ["tws", "吐司"], emoji: "🫧", members: ["SHINYU", "DOHOON", "YOUNGJAE", "HANJIN", "JIHOON", "KYUNGMIN"] },
+        { name: "NCT DREAM", aliases: ["nct dream", "dream", "夢隊"], emoji: "💚", members: ["MARK", "RENJUN", "JENO", "HAECHAN", "JAEMIN", "CHENLE", "JISUNG"] },
+        { name: "NCT 127", aliases: ["nct 127", "127"], emoji: "💚", members: ["TAEIL", "JOHNNY", "TAEYONG", "YUTA", "DOYOUNG", "JAEHYUN", "JUNGWOO", "MARK", "HAECHAN"] },
+        { name: "THE BOYZ", aliases: ["the boyz", "tbz", "得"], emoji: "👑", members: ["SANGYEON", "JACOB", "YOUNGHOON", "HYUNJAE", "JUYEON", "KEVIN", "NEW", "Q", "JU HAKNYEON", "SUNWOO", "ERIC"] },
+        { name: "TREASURE", aliases: ["treasure", "盒"], emoji: "💙", members: ["CHOI HYUNSUK", "JIHOON", "YOSHI", "JUNKYU", "YOON JAEHYUK", "ASAHI", "DOYOUNG", "HARUTO", "PARK JEONGWOO", "SO JUNGHWAN"] },
+        { name: "MONSTA X", aliases: ["monsta x", "mx", "芒"], emoji: "❤️", members: ["SHOWNU", "MINHYUK", "KIHYUN", "HYUNGWON", "JOOHONEY", "I.M"] },
+        { name: "SHINee", aliases: ["shinee", "閃"], emoji: "💎", members: ["ONEW", "JONGHYUN", "KEY", "MINHO", "TAEMIN"] },
+        { name: "EXO", aliases: ["exo", "茶蛋"], emoji: "🤍", members: ["XIUMIN", "SUHO", "LAY", "BAEKHYUN", "CHEN", "CHANYEOL", "D.O.", "KAI", "SEHUN"] },
+        { name: "DAY6", aliases: ["day6"], emoji: "🍀", members: ["SUNGJIN", "YOUNG K", "WONPIL", "DOWOON"] },
+        { name: "BTOB", aliases: ["btob", "兔逼"], emoji: "💙", members: ["EUNKWANG", "MINHYUK", "CHANGSUB", "HYUNSIK", "PENIEL", "SUNGJAE"] },
+        { name: "TWICE", aliases: ["twice", "兔瓦斯", "兔"], emoji: "🍭", members: ["NAYEON", "JEONGYEON", "MOMO", "SANA", "JIHYO", "MINA", "DAHYUN", "CHAEYOUNG", "TZUYU"] },
+        { name: "BLACKPINK", aliases: ["blackpink", "bp", "粉墨"], emoji: "🖤", members: ["JISOO", "JENNIE", "ROSÉ", "LISA"] },
+        { name: "NewJeans", aliases: ["newjeans", "nj", "鯨"], emoji: "🐰", members: ["MINJI", "HANNI", "DANIELLE", "HAERIN", "HYEIN"] },
+        { name: "LE SSERAFIM", aliases: ["le sserafim", "lsf", "熾"], emoji: "🪽", members: ["SAKURA", "KIM CHAEWON", "HUH YUNJIN", "KAZUHA", "HONG EUNCHAE"] },
+        { name: "IVE", aliases: ["ive", "芙"], emoji: "🤍", members: ["YUJIN", "GAEUL", "REI", "WONYOUNG", "LIZ", "LEESEO"] },
+        { name: "aespa", aliases: ["aespa", "吒"], emoji: "🦋", members: ["KARINA", "GISELLE", "WINTER", "NINGNING"] },
+        { name: "(G)I-DLE", aliases: ["(g)i-dle", "gidle", "i-dle", "娃"], emoji: "💜", members: ["MIYEON", "MINNIE", "SOYEON", "YUQI", "SHUHUA"] },
+        { name: "ITZY", aliases: ["itzy", "梯子"], emoji: "👑", members: ["YEJI", "LIA", "RYUJIN", "CHAERYEONG", "YUNA"] },
+        { name: "Red Velvet", aliases: ["red velvet", "rv", "貝貝"], emoji: "🍰", members: ["IRENE", "SEULGI", "WENDY", "JOY", "YERI"] },
+        { name: "NMIXX", aliases: ["nmixx", "爻"], emoji: "🌊", members: ["LILY", "HAEWON", "SULLYOON", "BAE", "JIWOO", "KYUJIN"] },
+        { name: "ILLIT", aliases: ["illit", "阮"], emoji: "🎀", members: ["YUNAH", "MINJU", "MOKA", "WONHEE", "IROHA"] },
+        { name: "PLAVE", aliases: ["plave", "噗蕾芙", "藝俊", "諾亞", "斑比", "銀虎", "河民"], emoji: "💙", members: ["Yejun", "Noah", "Bamby", "Eunho", "Hamin"] }
+      ];
+
+      function findGroupPreset(rawName) {
+        const q = (rawName || "").trim().toLowerCase();
+        if (!q) return null;
+        return KPOP_GROUP_PRESETS.find((g) =>
+          g.name.toLowerCase() === q ||
+          (g.aliases || []).some((a) => a.toLowerCase() === q)
+        ) || KPOP_GROUP_PRESETS.find((g) =>
+          g.name.toLowerCase().includes(q) && q.length >= 2
+        ) || null;
+      }
+
       function getCurrentMonthStr() {
         const d = new Date();
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
@@ -1401,6 +1900,7 @@
 
       let state = loadState();
       let activeTab = "dashboard";
+      let previousTab = "dashboard";
       let chartMode = "category";
       let modalStatus = "paid";
       let modalPhotoData = "";
@@ -1415,6 +1915,8 @@
       let barChart = null;
       let rateTrendChart = null;
       let selectedRateChartCur = "KRW";
+      let selectedRateRange = "30";
+      let ratesDirty = false;
       let isFetchingRates = false;
       let pendingConfirmAction = null;
 
@@ -1543,6 +2045,26 @@
         return state.idols.find((i) => i.id === id) || { id: "", name: "未指定", emoji: "⭐", color: "#64748b", members: [] };
       }
 
+      function renderIdolIcon(idol, cls = "w-3.5 h-3.5") {
+        const id = (idol && idol.id) || "";
+        const name = ((idol && idol.name) || "").toLowerCase();
+        // BTS official twin-door emblem (geometrically balanced, centered to text line)
+        if (id === "bts" || name.includes("bts")) {
+          return `<svg class="${cls} idol-logo-svg block shrink-0 self-center align-middle" style="transform: translateY(0.5px);" viewBox="0 0.1 24 24" fill="currentColor" aria-hidden="true"><path d="M4.2 3.2L10.7 7.1V17.4L4.2 21V3.2ZM19.8 3.2V21L13.3 17.4V7.1L19.8 3.2Z"/></svg>`;
+        }
+        // Seventeen official 17 emblem (shifted slightly down so top-heavy optical mass centers on text)
+        if (id === "svt" || name.includes("seventeen")) {
+          return `<svg class="${cls} idol-logo-svg block shrink-0 self-center align-middle" style="transform: translateY(1.25px) scale(0.92); transform-origin: center;" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><polygon points="3.83,9.86 22.25,9.86 43.84,47.44 25.42,47.44"/><polygon points="40.55,9.86 96.17,9.86 87.27,25.72 31.64,25.72"/><polygon points="68.6,26.09 77.88,41.95 49.94,90.14 40.79,74.15"/></svg>`;
+        }
+        return `<span>${escapeHtml((idol && idol.emoji) || "⭐")}</span>`;
+      }
+
+      function formatIdolName(name) {
+        const s = String(name || "");
+        if (!/[A-Za-z]/.test(s) || !/[\u4e00-\u9fff]/.test(s)) return escapeHtml(s);
+        return escapeHtml(s).replace(/([\u4e00-\u9fff]+)/g, '<span class="idol-cjk">$1</span>');
+      }
+
       function getFilteredEntries() {
         const q = filters.search.trim().toLowerCase();
         const list = state.entries.filter((e) => {
@@ -1613,16 +2135,41 @@
       }
 
       function renderTabs() {
+        const isDesktop = window.innerWidth >= 640;
+        const isEntry = activeTab === "entry";
+        const bgTab = isEntry && isDesktop ? (previousTab || "dashboard") : activeTab;
+
         document.querySelectorAll(".nav-tab").forEach((btn) => {
-          const isAct = btn.dataset.tab === activeTab;
+          const isAct = btn.dataset.tab === bgTab;
           btn.classList.toggle("tab-active", isAct);
           btn.classList.toggle("text-slate-600", !isAct);
           btn.classList.toggle("hover:text-slate-900", !isAct);
         });
-        document.getElementById("viewDashboard").classList.toggle("hidden", activeTab !== "dashboard");
-        document.getElementById("viewLedger").classList.toggle("hidden", activeTab !== "ledger");
-        document.getElementById("viewSettings").classList.toggle("hidden", activeTab !== "settings");
-        document.getElementById("filterBar").classList.toggle("hidden", activeTab === "settings");
+        document.getElementById("viewDashboard").classList.toggle("hidden", bgTab !== "dashboard");
+        document.getElementById("viewLedger").classList.toggle("hidden", bgTab !== "ledger");
+        document.getElementById("viewSettings").classList.toggle("hidden", bgTab !== "settings");
+        document.getElementById("viewEntry").classList.toggle("hidden", !isEntry);
+        document.getElementById("filterBar").classList.toggle("hidden", bgTab === "settings" || (isEntry && !isDesktop));
+        document.body.style.overflow = (isEntry && isDesktop) ? "hidden" : "";
+      }
+
+      function renderFilterIdolDropdown() {
+        const btnLabel = document.getElementById("filterIdolBtnLabel");
+        const menu = document.getElementById("filterIdolMenu");
+        if (!btnLabel || !menu) return;
+        if (filters.idol === "all") {
+          btnLabel.innerHTML = `<span class="truncate leading-none">全部團體</span>`;
+        } else {
+          const activeIdol = getIdol(filters.idol);
+          btnLabel.innerHTML = `${renderIdolIcon(activeIdol, "w-3.5 h-3.5")}<span class="truncate leading-none">${formatIdolName(activeIdol.name)}</span>`;
+        }
+        const allAct = filters.idol === "all";
+        let menuHtml = `<button type="button" data-pick-filter-idol="all" class="w-full px-2.5 py-2 rounded-lg text-xs flex items-center gap-1.5 text-left transition ${allAct ? "chip-active" : "text-slate-700 hover:bg-slate-100/80"}"><span class="truncate leading-none">全部團體</span></button>`;
+        menuHtml += state.idols.map((i) => {
+          const act = i.id === filters.idol;
+          return `<button type="button" data-pick-filter-idol="${escapeHtml(i.id)}" class="w-full px-2.5 py-2 rounded-lg text-xs flex items-center gap-1.5 text-left transition ${act ? "chip-active" : "text-slate-700 hover:bg-slate-100/80"}">${renderIdolIcon(i, "w-3.5 h-3.5")}<span class="truncate leading-none">${formatIdolName(i.name)}</span></button>`;
+        }).join("");
+        menu.innerHTML = menuHtml;
       }
 
       function renderFilterOptions() {
@@ -1645,6 +2192,7 @@
           state.idols.map((i) => `<option value="${i.id}">${escapeHtml(i.emoji)} ${escapeHtml(i.name)}</option>`).join("");
         fi.value = state.idols.some((i) => i.id === filters.idol) || filters.idol === "all" ? filters.idol : "all";
         filters.idol = fi.value;
+        renderFilterIdolDropdown();
 
         // Members dropdown (dependent on selected group)
         const fmem = document.getElementById("filterMember");
@@ -1661,7 +2209,7 @@
           memberList = Array.from(seen);
         }
         const prevMember = filters.member;
-        fmem.innerHTML = `<option value="all">全部成員</option><option value="__none__">全體 / 未指定</option>` +
+        fmem.innerHTML = `<option value="all">全部成員</option><option value="__none__">全體</option>` +
           memberList.map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
         fmem.value = (prevMember === "all" || prevMember === "__none__" || memberList.includes(prevMember)) ? prevMember : "all";
         filters.member = fmem.value;
@@ -1679,12 +2227,12 @@
         // Quick Group chips
         const chips = document.getElementById("idolQuickChips");
         const allActive = filters.idol === "all";
-        let html = `<button data-idol-chip="all" class="shrink-0 px-3 py-1 rounded-full text-xs font-medium border transition ${allActive ? "chip-active" : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"}">全部團體</button>`;
+        let html = `<button data-idol-chip="all" class="shrink-0 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-xs sm:text-[13px] font-medium border transition ${allActive ? "chip-active" : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"}">全部團體</button>`;
         state.idols.forEach((i) => {
           const act = filters.idol === i.id;
-          html += `<button data-idol-chip="${i.id}" class="shrink-0 px-3 py-1 rounded-full text-xs font-medium border flex items-center gap-1 transition ${act ? "chip-active" : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"}">
-            <span>${escapeHtml(i.emoji)}</span>
-            <span>${escapeHtml(i.name)}</span>
+          html += `<button data-idol-chip="${i.id}" class="shrink-0 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-xs sm:text-[13px] font-medium leading-none border inline-flex items-center gap-1 sm:gap-1.5 transition ${act ? "chip-active" : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"}">
+            ${renderIdolIcon(i, "w-3.5 h-3.5")}
+            <span class="leading-none">${formatIdolName(i.name)}</span>
           </button>`;
         });
         chips.innerHTML = html;
@@ -1775,7 +2323,7 @@
             const spAmt = Number(e.secondPayAmount) || 0;
             return `<div class="py-3 flex items-center justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
-                ${e.photo ? `<button type="button" data-zoom-photo="${escapeHtml(e.id)}" class="w-9 h-10 rounded-lg overflow-hidden border border-slate-200 shrink-0 hover:opacity-90 transition" title="檢視周邊照片"><img src="${e.photo}" alt="" class="w-full h-full object-cover" /></button>` : `<span class="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0 border border-slate-100 bg-slate-50">${escapeHtml(idol.emoji)}</span>`}
+                ${e.photo ? `<button type="button" data-zoom-photo="${escapeHtml(e.id)}" class="w-9 h-10 rounded-lg overflow-hidden border border-slate-200 shrink-0 hover:opacity-90 transition" title="檢視周邊照片"><img src="${e.photo}" alt="" class="w-full h-full object-cover" /></button>` : `<span class="w-9 h-9 rounded-xl flex items-center justify-center text-base text-slate-700 shrink-0 border border-slate-100 bg-slate-50">${renderIdolIcon(idol, "w-4 h-4")}</span>`}
                 <div class="min-w-0">
                   <div class="text-sm font-semibold text-slate-900 truncate flex items-center gap-1.5">
                     <span class="truncate">${escapeHtml(e.item)}</span>
@@ -1784,7 +2332,7 @@
                   <div class="text-[11px] text-slate-500 flex flex-wrap items-center gap-1.5 mt-0.5">
                     <span>${escapeHtml(e.date)}</span>
                     <span>·</span>
-                    <span>${escapeHtml(idol.name)}</span>
+                    <span class="font-serif-group">${formatIdolName(idol.name)}</span>
                     <span class="px-1.5 py-0.5 rounded border ${meta.badge}">${meta.label}</span>
                     ${e.groupBuyName ? `<span class="px-1.5 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200">代購：${escapeHtml(e.groupBuyName)}</span>` : ""}
                     ${e.secondPayStatus !== "none" ? `<span class="px-1.5 py-0.5 rounded border ${spMeta.badge}">${spMeta.label}${spAmt > 0 ? ` ${fmtTwd(spAmt)}` : ""}</span>` : ""}
@@ -1996,7 +2544,7 @@
           const baseTwd = toTwd(e.amount, e.currency);
           const totalTwd = getEntryTotalTwd(e);
           const isInc = e.status === "income";
-          return `<tr class="hover:bg-slate-50/80 transition">
+          return `<tr data-entry-id="${escapeHtml(e.id)}" class="hover:bg-slate-50/80 transition md:cursor-pointer" title="雙擊編輯">
             <td class="px-4 py-3 text-xs text-slate-600 whitespace-nowrap tabular-nums">${escapeHtml(e.date)}</td>
             <td class="px-4 py-3 min-w-[210px]">
               <div class="flex items-start gap-2.5">
@@ -2005,7 +2553,7 @@
                   <div class="font-semibold text-slate-900">${escapeHtml(e.item)}</div>
               <div class="flex flex-wrap items-center gap-1.5 mt-1">
                 ${e.groupBuyName ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200 text-[11px] font-medium">代購：${escapeHtml(e.groupBuyName)}</span>` : ""}
-                ${e.secondPayStatus !== "none" ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border ${spMeta.badge} text-[11px] font-medium">${spMeta.label}${spAmt > 0 ? ` ${fmtTwd(spAmt)}` : ""}</span>` : ""}
+                ${e.secondPayStatus !== "none" ? `<button type="button" data-toggle-secondpay="${e.id}" title="點擊切換待二補／已二補" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border ${spMeta.badge} text-[11px] font-medium hover:opacity-80 active:scale-95 transition">${spMeta.label}${spAmt > 0 ? ` ${fmtTwd(spAmt)}` : ""}</button>` : ""}
                 <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border ${(ITEM_STATUS_META[e.itemStatus] || ITEM_STATUS_META.instock).badge} text-[11px] font-medium">${(ITEM_STATUS_META[e.itemStatus] || ITEM_STATUS_META.instock).label}${e.itemStatus === "preorder" && e.expectedShip ? ` · 預計 ${escapeHtml(e.expectedShip)}` : ""}</span>
               </div>
                 </div>
@@ -2014,11 +2562,11 @@
             </td>
             <td class="px-4 py-3 whitespace-nowrap">
               <div class="inline-flex flex-col gap-0.5">
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium border border-slate-200 bg-white">
-                  <span>${escapeHtml(idol.emoji)}</span>
-                  <span>${escapeHtml(idol.name)}</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium leading-none border border-slate-200 bg-white">
+                  ${renderIdolIcon(idol, "w-3.5 h-3.5")}
+                  <span class="font-serif-group leading-none">${formatIdolName(idol.name)}</span>
                 </span>
-                ${e.member ? `<span class="text-[11px] font-semibold text-slate-600 pl-1">成員：${escapeHtml(e.member)}</span>` : `<span class="text-[11px] text-slate-400 pl-1">全體 / 未指定</span>`}
+                ${e.member ? `<span class="text-[11px] font-semibold text-slate-600 pl-1">成員：${escapeHtml(e.member)}</span>` : `<span class="text-[11px] text-slate-400 pl-1">全體</span>`}
               </div>
             </td>
             <td class="px-4 py-3 text-xs text-slate-700 whitespace-nowrap">${escapeHtml(e.category)}</td>
@@ -2060,7 +2608,7 @@
               <div class="flex items-start gap-2.5">
                 ${e.photo
                   ? `<button type="button" data-zoom-photo="${escapeHtml(e.id)}" class="w-11 h-12 rounded-lg overflow-hidden border border-slate-200 shrink-0" title="檢視周邊照片"><img src="${e.photo}" alt="" class="w-full h-full object-cover" /></button>`
-                  : `<span class="w-10 h-10 rounded-xl flex items-center justify-center text-base shrink-0 border border-slate-100 bg-slate-50">${escapeHtml(idol.emoji)}</span>`}
+                  : `<span class="w-10 h-10 rounded-xl flex items-center justify-center text-base text-slate-700 shrink-0 border border-slate-100 bg-slate-50">${renderIdolIcon(idol, "w-4.5 h-4.5")}</span>`}
                 <div class="flex-1 min-w-0">
                   <div class="flex items-start justify-between gap-2">
                     <div class="font-semibold text-sm text-slate-900 leading-snug">${escapeHtml(e.item)}</div>
@@ -2069,7 +2617,7 @@
                   <div class="text-[11px] text-slate-500 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 mt-0.5">
                     <span>${escapeHtml(e.date)}</span>
                     <span>·</span>
-                    <span>${escapeHtml(idol.name)}${e.member ? "・" + escapeHtml(e.member) : ""}</span>
+                    <span class="font-serif-group">${formatIdolName(idol.name)}${e.member ? "・" + escapeHtml(e.member) : ""}</span>
                     <span>·</span>
                     <span>${escapeHtml(e.category)}</span>
                   </div>
@@ -2080,7 +2628,7 @@
                   <span class="px-1.5 py-0.5 rounded border ${stMeta.badge} text-[10px] font-medium">${stMeta.label}</span>
                   <span class="px-1.5 py-0.5 rounded border ${itemMeta.badge} text-[10px] font-medium">${itemMeta.label}</span>
                   ${e.groupBuyName ? `<span class="px-1.5 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200 text-[10px] font-medium">代購：${escapeHtml(e.groupBuyName)}</span>` : ""}
-                  ${e.secondPayStatus !== "none" ? `<span class="px-1.5 py-0.5 rounded border ${spMeta.badge} text-[10px] font-medium">${spMeta.label}${spAmt > 0 ? ` ${fmtTwd(spAmt)}` : ""}</span>` : ""}
+                  ${e.secondPayStatus !== "none" ? `<button type="button" data-toggle-secondpay="${e.id}" title="點擊切換待二補／已二補" class="px-1.5 py-0.5 rounded border ${spMeta.badge} text-[10px] font-medium hover:opacity-80 active:scale-95 transition">${spMeta.label}${spAmt > 0 ? ` ${fmtTwd(spAmt)}` : ""}</button>` : ""}
                 </div>
                 <div class="inline-flex items-center gap-1 shrink-0">
                   <button type="button" data-edit-id="${e.id}" class="p-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 transition" title="編輯">
@@ -2122,20 +2670,23 @@
         document.getElementById("settingBudget").value = state.budget;
 
         // Groups & Members management cards
-        document.getElementById("idolManageList").innerHTML = state.idols.map((i) => `
+        document.getElementById("idolManageList").innerHTML = state.idols.map((i, idx) => `
           <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2 font-semibold text-sm text-slate-800">
-                <span>${escapeHtml(i.emoji)} ${escapeHtml(i.name)}</span>
-                <span class="text-[11px] text-slate-400 font-normal">(${(i.members || []).length} 位成員)</span>
+              <div class="flex items-center gap-2 font-semibold text-sm text-slate-800 min-w-0">
+                <span class="inline-flex items-center gap-1.5 truncate leading-none">${renderIdolIcon(i, "w-4 h-4")}<span class="truncate leading-none">${formatIdolName(i.name)}</span></span>
               </div>
-              <button data-del-idol="${i.id}" class="text-xs text-slate-400 hover:text-rose-600 px-2 py-0.5 rounded hover:bg-rose-50 transition">移除團體</button>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-move-idol="${i.id}" data-move-dir="-1" ${idx === 0 ? "disabled" : ""} class="w-6 h-6 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none flex items-center justify-center text-slate-500 transition" title="上移團體" aria-label="上移團體"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg></button>
+                <button type="button" data-move-idol="${i.id}" data-move-dir="1" ${idx === state.idols.length - 1 ? "disabled" : ""} class="w-6 h-6 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none flex items-center justify-center text-slate-500 transition" title="下移團體" aria-label="下移團體"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                <button data-del-idol="${i.id}" class="text-xs text-slate-400 hover:text-rose-600 px-2 py-0.5 rounded hover:bg-rose-50 transition">移除團體</button>
+              </div>
             </div>
             <div class="flex flex-wrap gap-1.5">
               ${(i.members || []).map((m) => `
-                <span class="inline-flex items-center gap-1 pl-2 pr-1 py-0.5 rounded-full text-[11px] font-medium bg-white border border-slate-200 text-slate-700">
-                  <span>${escapeHtml(m)}</span>
-                  <button data-del-member-group="${i.id}" data-del-member-name="${escapeHtml(m)}" class="w-4 h-4 rounded-full hover:bg-slate-200 flex items-center justify-center text-slate-400 hover:text-rose-600">×</button>
+                <span class="inline-flex items-center gap-1.5 pl-2.5 pr-1 py-1 rounded-full text-[11px] font-medium leading-none bg-white border border-slate-200 text-slate-700">
+                  <span class="inline-flex items-center leading-none">${escapeHtml(m)}</span>
+                  <button data-del-member-group="${i.id}" data-del-member-name="${escapeHtml(m)}" class="w-3.5 h-3.5 rounded-full hover:bg-slate-200 inline-flex items-center justify-center text-slate-400 hover:text-rose-600 shrink-0" aria-label="移除成員"><svg class="w-2 h-2" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button>
                 </span>
               `).join("")}
             </div>
@@ -2147,17 +2698,17 @@
         `).join("");
 
         document.getElementById("categoryManageList").innerHTML = state.categories.map((c) => `
-          <span class="inline-flex items-center gap-1 pl-3 pr-1.5 py-1 rounded-full text-xs font-medium border border-slate-200 bg-slate-50">
-            <span>${escapeHtml(c)}</span>
-            <button data-del-cat="${escapeHtml(c)}" class="w-5 h-5 rounded-full hover:bg-slate-200 flex items-center justify-center text-slate-400 hover:text-rose-600" title="移除">×</button>
+          <span class="inline-flex items-center gap-1.5 pl-3 pr-1.5 py-1 rounded-full text-xs font-medium leading-none border border-slate-200 bg-slate-50">
+            <span class="inline-flex items-center leading-none">${escapeHtml(c)}</span>
+            <button data-del-cat="${escapeHtml(c)}" class="w-3.5 h-3.5 rounded-full hover:bg-slate-200 inline-flex items-center justify-center text-slate-400 hover:text-rose-600 shrink-0" title="移除"><svg class="w-2 h-2" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button>
           </span>
         `).join("");
 
         const pms = Array.isArray(state.paymentMethods) ? state.paymentMethods : DEFAULT_PAYMENT_METHODS;
         document.getElementById("paymentManageList").innerHTML = pms.map((p) => `
-          <span class="inline-flex items-center gap-1 pl-3 pr-1.5 py-1 rounded-full text-xs font-medium border border-slate-200 bg-slate-50">
-            <span>${escapeHtml(p.name)}${p.needsDetail ? ' <span class="text-[10px] text-slate-400">(含備註)</span>' : ''}</span>
-            <button data-del-pm="${escapeHtml(p.name)}" class="w-5 h-5 rounded-full hover:bg-slate-200 flex items-center justify-center text-slate-400 hover:text-rose-600" title="移除">×</button>
+          <span class="inline-flex items-center gap-1.5 pl-3 pr-1.5 py-1 rounded-full text-xs font-medium leading-none border border-slate-200 bg-slate-50">
+            <span class="inline-flex items-center leading-none">${escapeHtml(p.name)}${p.needsDetail ? ' <span class="text-[10px] text-slate-400 ml-1">(含備註)</span>' : ''}</span>
+            <button data-del-pm="${escapeHtml(p.name)}" class="w-3.5 h-3.5 rounded-full hover:bg-slate-200 inline-flex items-center justify-center text-slate-400 hover:text-rose-600 shrink-0" title="移除"><svg class="w-2 h-2" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button>
           </span>
         `).join("");
 
@@ -2188,10 +2739,34 @@
         const curMap = state.currencies || DEFAULT_CURRENCIES;
         const foreignCurs = Object.keys(curMap).filter((c) => c !== "TWD");
         const rl = document.getElementById("ratesManageList");
+        const hist = Array.isArray(state.ratesHistory) ? state.ratesHistory : [];
+        const prevSnap = hist.length >= 2 ? hist[hist.length - 2] : null;
+        const currSnap = hist.length >= 1 ? hist[hist.length - 1] : null;
+        const setDirty = (dirty) => {
+          ratesDirty = dirty;
+          const dot = document.getElementById("ratesDirtyDot");
+          const saveBtn = document.getElementById("btnSaveRates");
+          if (dot) dot.classList.toggle("hidden", !dirty);
+          if (saveBtn) saveBtn.classList.toggle("opacity-75", !dirty);
+        };
+        setDirty(false);
+
         if (foreignCurs.length === 0) {
           rl.innerHTML = `<p class="text-xs text-slate-400 py-1">目前僅啟用 TWD 台幣，可於下方新增其他幣別。</p>`;
         } else {
-          rl.innerHTML = foreignCurs.map((c) => `
+          rl.innerHTML = foreignCurs.map((c) => {
+            const digits = c === "KRW" || c === "JPY" ? 4 : 3;
+            let deltaHtml = "";
+            if (prevSnap && currSnap && prevSnap.rates?.[c] != null && currSnap.rates?.[c] != null) {
+              const diff = Number(currSnap.rates[c]) - Number(prevSnap.rates[c]);
+              if (Math.abs(diff) >= 0.00005) {
+                const up = diff > 0;
+                const cls = up ? "text-rose-500" : "text-emerald-600";
+                const arrow = up ? "▲" : "▼";
+                deltaHtml = `<span class="text-[10px] font-medium tabular-nums ${cls} shrink-0">${arrow}${up ? "+" : ""}${diff.toFixed(digits)}</span>`;
+              }
+            }
+            return `
             <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80">
               <div class="flex items-center justify-end gap-1.5 w-[56px] shrink-0">
                 <span class="text-xs font-semibold text-slate-700 tabular-nums">1</span>
@@ -2200,10 +2775,12 @@
               <span class="text-xs font-medium text-slate-400 shrink-0">=</span>
               <input type="number" inputmode="decimal" step="0.0001" min="0.0001" data-rate-cur="${escapeHtml(c)}" value="${state.rates[c] ?? 1}" class="focus-accent flex-1 min-w-0 px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-sm tabular-nums text-right" />
               <span class="text-[11px] font-semibold text-slate-500 tracking-[0.08em] shrink-0">TWD</span>
-              <button type="button" data-del-cur="${escapeHtml(c)}" class="w-6 h-6 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center shrink-0 transition" title="移除幣別">×</button>
-            </div>
-          `).join("");
+              ${deltaHtml}
+              <button type="button" data-del-cur="${escapeHtml(c)}" class="w-6 h-6 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center shrink-0 transition" title="移除幣別" aria-label="移除幣別"><svg class="w-2.5 h-2.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button>
+            </div>`;
+          }).join("");
         }
+
 
         // Populate preset dropdown for adding new currencies
         const presetSel = document.getElementById("newCurrencyPreset");
@@ -2247,7 +2824,7 @@
         const g = getIdol(idolId);
         const sel = document.getElementById("entryMember");
         const members = Array.isArray(g.members) ? g.members : [];
-        sel.innerHTML = `<option value="">全體 / 未指定</option>` +
+        sel.innerHTML = `<option value="">全體</option>` +
           members.map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
         if (selectedMember && !members.includes(selectedMember)) {
           sel.innerHTML += `<option value="${escapeHtml(selectedMember)}">${escapeHtml(selectedMember)}</option>`;
@@ -2255,10 +2832,32 @@
         sel.value = selectedMember || "";
       }
 
+      function renderEntryIdolDropdown() {
+        const sel = document.getElementById("entryIdol");
+        const btnLabel = document.getElementById("entryIdolBtnLabel");
+        const menu = document.getElementById("entryIdolMenu");
+        if (!sel || !btnLabel || !menu) return;
+        const activeId = sel.value || (state.idols[0]?.id || "");
+        const activeIdol = state.idols.find((i) => i.id === activeId) || state.idols[0];
+        if (activeIdol) {
+          btnLabel.innerHTML = `${renderIdolIcon(activeIdol, "w-3.5 h-3.5")}<span class="truncate leading-none">${formatIdolName(activeIdol.name)}</span>`;
+        } else {
+          btnLabel.innerHTML = `<span class="text-slate-400">請選擇團體</span>`;
+        }
+        menu.innerHTML = state.idols.map((i) => {
+          const act = i.id === activeId;
+          return `<button type="button" data-pick-entry-idol="${escapeHtml(i.id)}" class="w-full px-2.5 py-2 rounded-lg text-[12.5px] sm:text-[13px] flex items-center gap-1.5 text-left transition ${act ? "chip-active" : "text-slate-700 hover:bg-slate-100/80"}">
+            ${renderIdolIcon(i, "w-3.5 h-3.5")}
+            <span class="truncate leading-none">${formatIdolName(i.name)}</span>
+          </button>`;
+        }).join("");
+      }
+
       function populateModalSelects() {
         document.getElementById("entryIdol").innerHTML = state.idols
           .map((i) => `<option value="${i.id}">${escapeHtml(i.emoji)} ${escapeHtml(i.name)}</option>`)
           .join("");
+        renderEntryIdolDropdown();
         document.getElementById("entryCategory").innerHTML = state.categories
           .map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
           .join("");
@@ -2303,20 +2902,34 @@
       }
 
       function syncItemStatusUI() {
-        const st = document.getElementById("entryItemStatus").value;
+        const st = document.getElementById("entryItemStatus").value || "instock";
         const wrap = document.getElementById("entryExpectedShipWrap");
         wrap.classList.toggle("hidden", st !== "preorder");
         if (st !== "preorder") {
           document.getElementById("entryExpectedShip").value = "";
         }
+        document.querySelectorAll(".item-status-opt").forEach((btn) => {
+          const s = btn.dataset.itemStatus;
+          const act = s === st;
+          btn.className = "seg-opt item-status-opt" + (act ? (s === "preorder" ? " seg-active-red" : " seg-active") : "");
+        });
       }
 
       function syncSecondPayInputState() {
-        const spStatus = document.getElementById("entrySecondPayStatus").value;
+        const spStatus = document.getElementById("entrySecondPayStatus").value || "none";
+        const wrap = document.getElementById("entrySecondPayAmountWrap");
         const spInput = document.getElementById("entrySecondPayAmount");
-        const disabled = spStatus === "none";
-        spInput.disabled = disabled;
-        if (disabled) spInput.value = "";
+        const showAmt = spStatus !== "none";
+        if (wrap) wrap.classList.toggle("hidden", !showAmt);
+        spInput.disabled = !showAmt;
+        if (!showAmt) spInput.value = "";
+        document.querySelectorAll(".secondpay-status-opt").forEach((btn) => {
+          const s = btn.dataset.secondpayStatus;
+          const act = s === spStatus;
+          btn.className = "seg-opt secondpay-status-opt" + (
+            act ? (s === "pending" ? " seg-active-amber" : s === "paid" ? " seg-active-accent" : " seg-active") : ""
+          );
+        });
       }
 
       function updateStatusPickerUI() {
@@ -2437,36 +3050,40 @@
         document.getElementById("photoLightbox").classList.remove("hidden");
       }
 
-      function setModalTab(tabName) {
-        const pBasic = document.getElementById("modalPanelBasic");
-        const pExtra = document.getElementById("modalPanelExtra");
-        if (pBasic && pExtra) {
-          pBasic.classList.toggle("hidden", tabName !== "basic");
-          pBasic.classList.add("sm:block");
-          pExtra.classList.toggle("hidden", tabName !== "extra");
-          pExtra.classList.add("sm:block");
-        }
-        document.querySelectorAll(".modal-tab-btn").forEach((btn) => {
-          const active = btn.dataset.modalTab === tabName;
-          btn.className = "modal-tab-btn py-1.5 rounded-lg transition " + (
-            active ? "bg-white text-slate-900 shadow-sm font-semibold" : "text-slate-500"
-          );
-        });
+      function setModalTab() {
+        // Full-page view shows both columns/cards directly with native scrolling
       }
 
-      document.querySelectorAll(".modal-tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => setModalTab(btn.dataset.modalTab));
-      });
+      function updateEntryFooterTotal() {
+        const valEl = document.getElementById("entryFooterTotalVal");
+        const metaEl = document.getElementById("entryFooterTotalMeta");
+        if (!valEl) return;
+        const amt = Number(document.getElementById("entryAmount")?.value) || 0;
+        const cur = document.getElementById("entryCurrency")?.value || "TWD";
+        const spStatus = document.getElementById("entrySecondPayStatus")?.value || "none";
+        const spAmt = spStatus === "paid" ? (Number(document.getElementById("entrySecondPayAmount")?.value) || 0) : 0;
+        const baseTwd = typeof toTwd === "function" ? toTwd(amt, cur) : amt;
+        const total = baseTwd + spAmt;
+        valEl.textContent = typeof fmtTwd === "function" ? fmtTwd(total) : `NT$ ${Math.round(total).toLocaleString("zh-TW")}`;
+        if (metaEl) {
+          const parts = [];
+          if (cur !== "TWD" && amt > 0) parts.push(`${cur} ${amt.toLocaleString("zh-TW")}`);
+          if (spAmt > 0) parts.push(`含已二補 NT$ ${Math.round(spAmt).toLocaleString("zh-TW")}`);
+          else if (spStatus === "pending") parts.push("另有待二補");
+          metaEl.textContent = parts.length ? `（${parts.join("・")}）` : "";
+        }
+      }
 
       function openEntryModal(entry = null) {
         populateModalSelects();
-        const modal = document.getElementById("entryModal");
+        const modal = document.getElementById("viewEntry");
         if (entry) {
           document.getElementById("modalTitle").textContent = "編輯追星紀錄";
           document.getElementById("entryId").value = entry.id;
           document.getElementById("entryDate").value = entry.date;
           const idolId = state.idols.some((i) => i.id === entry.idolId) ? entry.idolId : (state.idols[0]?.id || "");
           document.getElementById("entryIdol").value = idolId;
+          renderEntryIdolDropdown();
           populateMemberSelect(idolId, entry.member || "");
           document.getElementById("entryItem").value = entry.item;
           document.getElementById("entryCategory").value = entry.category;
@@ -2510,6 +3127,7 @@
             ? filters.idol
             : (state.idols[0]?.id || "");
           document.getElementById("entryIdol").value = defaultIdol;
+          renderEntryIdolDropdown();
           const defaultMember = (filters.member !== "all" && filters.member !== "__none__") ? filters.member : "";
           populateMemberSelect(defaultIdol, defaultMember);
           if (filters.category !== "all") document.getElementById("entryCategory").value = filters.category;
@@ -2521,12 +3139,18 @@
         syncEntryPhotoUI();
         refreshCatalogMatches();
         updateTwdPreview();
-        setModalTab("basic");
-        modal.classList.remove("hidden");
+        if (activeTab !== "entry") previousTab = activeTab;
+        activeTab = "entry";
+        renderTabs();
+        updateEntryFooterTotal();
+        if (window.innerWidth < 640) window.scrollTo({ top: 0, behavior: "smooth" });
+        else if (!entry) setTimeout(() => document.getElementById("entryItem")?.focus(), 60);
       }
 
       function closeEntryModal() {
-        document.getElementById("entryModal").classList.add("hidden");
+        activeTab = previousTab || "dashboard";
+        renderTabs();
+        if (window.innerWidth < 640) window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
       function exportCsv() {
@@ -2540,7 +3164,7 @@
             e.date,
             e.item,
             getIdol(e.idolId).name,
-            e.member || "全體 / 未指定",
+            e.member || "全體",
             e.category,
             (STATUS_META[e.status] || STATUS_META.paid).label,
             e.payment,
@@ -2593,21 +3217,119 @@
       });
 
       document.getElementById("btnCloseModal").addEventListener("click", closeEntryModal);
+      document.getElementById("btnCloseModalDesktop")?.addEventListener("click", closeEntryModal);
       document.getElementById("btnCancelModal").addEventListener("click", closeEntryModal);
+      document.getElementById("viewEntry").addEventListener("click", (e) => {
+        if (window.innerWidth >= 640 && e.target.id === "viewEntry") closeEntryModal();
+      });
+      function syncSortArrows() {
+        const s = document.getElementById("sortSelect")?.value || "date_desc";
+        const dEl = document.querySelector('[data-sort-arrow="date"]');
+        const aEl = document.querySelector('[data-sort-arrow="amount"]');
+        if (dEl) {
+          dEl.textContent = s === "date_asc" ? "↑" : s === "date_desc" ? "↓" : "";
+          dEl.classList.toggle("opacity-70", s.startsWith("date_"));
+          dEl.classList.toggle("opacity-40", !s.startsWith("date_"));
+        }
+        if (aEl) {
+          aEl.textContent = s === "amount_asc" ? "↑" : s === "amount_desc" ? "↓" : "";
+          aEl.classList.toggle("opacity-70", s.startsWith("amount_"));
+          aEl.classList.toggle("opacity-40", !s.startsWith("amount_"));
+        }
+      }
 
-      document.getElementById("entryModal").addEventListener("click", (e) => {
-        if (e.target.id === "entryModal") closeEntryModal();
+      document.querySelectorAll('#viewLedger th[data-sort-col]').forEach((th) => {
+        th.addEventListener("click", () => {
+          const sel = document.getElementById("sortSelect");
+          if (!sel) return;
+          const col = th.dataset.sortCol;
+          if (col === "date") {
+            sel.value = sel.value === "date_desc" ? "date_asc" : "date_desc";
+          } else if (col === "amount") {
+            sel.value = sel.value === "amount_desc" ? "amount_asc" : "amount_desc";
+          }
+          sel.dispatchEvent(new Event("change", { bubbles: true }));
+          syncSortArrows();
+        });
+      });
+      document.getElementById("sortSelect")?.addEventListener("change", syncSortArrows);
+
+      document.addEventListener("keydown", (e) => {
+        if (activeTab === "entry" && window.innerWidth >= 640) {
+          if (e.key === "Escape") {
+            closeEntryModal();
+            return;
+          }
+          if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+            e.preventDefault();
+            document.getElementById("entryForm")?.requestSubmit();
+            return;
+          }
+        }
+        if (window.innerWidth < 768) return;
+        const tag = (e.target && e.target.tagName) || "";
+        const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (e.target && e.target.isContentEditable);
+        if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.key === "/") {
+          e.preventDefault();
+          if (activeTab !== "ledger") {
+            activeTab = "ledger";
+            renderAll();
+          }
+          setTimeout(() => document.getElementById("searchInput")?.focus(), 40);
+        } else if ((e.key === "n" || e.key === "N") && activeTab !== "entry") {
+          e.preventDefault();
+          if (typeof openEntryModal === "function") openEntryModal(null);
+          else document.getElementById("btnOpenAdd")?.click();
+        }
+      });
+      window.addEventListener("resize", () => {
+        if (activeTab === "entry") renderTabs();
       });
 
+      document.getElementById("entryForm")?.addEventListener("input", updateEntryFooterTotal);
+      document.getElementById("entryForm")?.addEventListener("change", updateEntryFooterTotal);
+      document.getElementById("secondPayStatusPicker")?.addEventListener("click", () => setTimeout(updateEntryFooterTotal, 0));
+
       document.getElementById("entryIdol").addEventListener("change", (e) => {
+        renderEntryIdolDropdown();
         populateMemberSelect(e.target.value, "");
+      });
+      document.getElementById("entryIdolBtn")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        renderEntryIdolDropdown();
+        document.getElementById("entryIdolMenu")?.classList.toggle("hidden");
+      });
+      document.getElementById("entryIdolMenu")?.addEventListener("click", (e) => {
+        const pick = e.target.closest("[data-pick-entry-idol]");
+        if (!pick) return;
+        const sel = document.getElementById("entryIdol");
+        sel.value = pick.dataset.pickEntryIdol;
+        document.getElementById("entryIdolMenu")?.classList.add("hidden");
+        sel.dispatchEvent(new Event("change"));
+      });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("#entryIdolDropdownWrap")) {
+          document.getElementById("entryIdolMenu")?.classList.add("hidden");
+        }
+        if (!e.target.closest("#filterIdolDropdownWrap")) {
+          document.getElementById("filterIdolMenu")?.classList.add("hidden");
+        }
+        if (!e.target.closest("#formAddIdol")) {
+          document.getElementById("kpopSuggestBox")?.classList.add("hidden");
+        }
       });
 
       document.getElementById("entryPayment").addEventListener("change", () => {
         syncPaymentDetailUI("");
       });
 
-      document.getElementById("entryItemStatus").addEventListener("change", syncItemStatusUI);
+      document.querySelectorAll(".item-status-opt").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("entryItemStatus").value = btn.dataset.itemStatus;
+          syncItemStatusUI();
+        });
+      });
 
       document.querySelectorAll(".status-opt").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -2618,9 +3340,12 @@
 
       document.getElementById("entryAmount").addEventListener("input", updateTwdPreview);
       document.getElementById("entryCurrency").addEventListener("change", updateTwdPreview);
-      document.getElementById("entrySecondPayStatus").addEventListener("change", () => {
-        syncSecondPayInputState();
-        updateTwdPreview();
+      document.querySelectorAll(".secondpay-status-opt").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("entrySecondPayStatus").value = btn.dataset.secondpayStatus;
+          syncSecondPayInputState();
+          updateTwdPreview();
+        });
       });
       document.getElementById("entrySecondPayAmount").addEventListener("input", updateTwdPreview);
 
@@ -2691,6 +3416,19 @@
       document.getElementById("filterIdol").addEventListener("change", (e) => {
         filters.idol = e.target.value;
         filters.member = "all";
+        renderAll();
+      });
+      document.getElementById("filterIdolBtn")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        renderFilterIdolDropdown();
+        document.getElementById("filterIdolMenu")?.classList.toggle("hidden");
+      });
+      document.getElementById("filterIdolMenu")?.addEventListener("click", (e) => {
+        const pick = e.target.closest("[data-pick-filter-idol]");
+        if (!pick) return;
+        filters.idol = pick.dataset.pickFilterIdol;
+        filters.member = "all";
+        document.getElementById("filterIdolMenu")?.classList.add("hidden");
         renderAll();
       });
       document.getElementById("filterMember").addEventListener("change", (e) => {
@@ -2787,7 +3525,7 @@
         syncEntryPhotoUI();
         showToast("已套用網路圖片");
       });
-      document.getElementById("entryModal").addEventListener("paste", async (e) => {
+      document.getElementById("viewEntry").addEventListener("paste", async (e) => {
         const items = e.clipboardData?.items || [];
         for (const it of items) {
           if (it.type && it.type.startsWith("image/")) {
@@ -2853,6 +3591,17 @@
             renderAll();
             showToast("已刪除紀錄");
           });
+          return;
+        }
+        const toggleSpBtn = e.target.closest("[data-toggle-secondpay]");
+        if (toggleSpBtn) {
+          const item = state.entries.find((x) => x.id === toggleSpBtn.dataset.toggleSecondpay);
+          if (item && item.secondPayStatus !== "none") {
+            item.secondPayStatus = item.secondPayStatus === "pending" ? "paid" : "pending";
+            saveState();
+            renderAll();
+            showToast(`二補狀態已切換為：${SECOND_PAY_META[item.secondPayStatus].label}`);
+          }
           return;
         }
         const cycleBtn = e.target.closest("[data-cycle-status]");
@@ -2953,6 +3702,75 @@
         showToast("已更新每月預算");
       });
 
+      function syncClearMembersBtn() {
+        const memInp = document.getElementById("newIdolMembers");
+        const clrBtn = document.getElementById("btnClearNewIdolMembers");
+        if (clrBtn && memInp) clrBtn.classList.toggle("hidden", !memInp.value.trim());
+      }
+      function applyGroupPreset(preset) {
+        if (!preset) return;
+        document.getElementById("newIdolName").value = preset.name;
+        document.getElementById("newIdolMembers").value = preset.members.join(", ");
+        const emojiInp = document.getElementById("newIdolEmoji");
+        if (emojiInp && (!emojiInp.value || emojiInp.value === "⭐" || KPOP_GROUP_PRESETS.some((g) => g.emoji === emojiInp.value))) {
+          emojiInp.value = preset.emoji;
+        }
+        const hintEl = document.getElementById("idolPresetHint");
+        if (hintEl) {
+          hintEl.textContent = `已帶入「${preset.name}」${preset.members.length} 位成員（可自由修改或點「一鍵清空」）`;
+          hintEl.classList.remove("hidden");
+        }
+        document.getElementById("kpopSuggestBox")?.classList.add("hidden");
+        syncClearMembersBtn();
+      }
+      document.getElementById("newIdolName").addEventListener("input", (e) => {
+        const raw = e.target.value.trim();
+        const q = raw.toLowerCase();
+        const box = document.getElementById("kpopSuggestBox");
+        const hintEl = document.getElementById("idolPresetHint");
+        if (!q) {
+          if (box) box.classList.add("hidden");
+          if (hintEl) hintEl.classList.add("hidden");
+          return;
+        }
+        const matches = KPOP_GROUP_PRESETS.filter((g) =>
+          g.name.toLowerCase().includes(q) ||
+          (g.aliases || []).some((a) => a.toLowerCase().includes(q))
+        ).slice(0, 6);
+        if (box) {
+          if (matches.length > 0) {
+            box.innerHTML = matches.map((g) => `
+              <button type="button" data-apply-preset="${escapeHtml(g.name)}" class="w-full px-2.5 py-2 rounded-lg text-xs flex items-center justify-between gap-2 text-left text-slate-700 hover:bg-slate-100/80 transition">
+                <span class="inline-flex items-center gap-1.5 font-semibold truncate leading-none">${renderIdolIcon(g, "w-3.5 h-3.5")}<span class="truncate leading-none">${formatIdolName(g.name)}</span></span>
+                <span class="text-[10px] text-slate-400 shrink-0">${g.members.length} 人</span>
+              </button>
+            `).join("");
+            box.classList.remove("hidden");
+          } else {
+            box.classList.add("hidden");
+          }
+        }
+        const exact = KPOP_GROUP_PRESETS.find((g) => g.name.toLowerCase() === q || (g.aliases || []).some((a) => a.toLowerCase() === q));
+        if (exact) {
+          applyGroupPreset(exact);
+        } else if (hintEl) {
+          hintEl.classList.add("hidden");
+        }
+      });
+      document.getElementById("kpopSuggestBox")?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-apply-preset]");
+        if (!btn) return;
+        const preset = KPOP_GROUP_PRESETS.find((g) => g.name === btn.dataset.applyPreset);
+        if (preset) applyGroupPreset(preset);
+      });
+      document.getElementById("newIdolMembers").addEventListener("input", syncClearMembersBtn);
+      document.getElementById("btnClearNewIdolMembers")?.addEventListener("click", () => {
+        document.getElementById("newIdolMembers").value = "";
+        document.getElementById("newIdolEmoji").value = "⭐";
+        document.getElementById("idolPresetHint")?.classList.add("hidden");
+        syncClearMembersBtn();
+      });
+
       document.getElementById("formAddIdol").addEventListener("submit", (e) => {
         e.preventDefault();
         const name = document.getElementById("newIdolName").value.trim();
@@ -2965,12 +3783,31 @@
         state.idols.push({ id: "idol_" + Date.now(), name, emoji, members });
         document.getElementById("newIdolName").value = "";
         document.getElementById("newIdolMembers").value = "";
+        document.getElementById("newIdolEmoji").value = "⭐";
+        document.getElementById("idolPresetHint")?.classList.add("hidden");
+        document.getElementById("kpopSuggestBox")?.classList.add("hidden");
+        syncClearMembersBtn();
         saveState();
         renderAll();
         showToast(`已新增「${name}」`);
       });
 
       document.getElementById("idolManageList").addEventListener("click", (e) => {
+        const moveGroupBtn = e.target.closest("[data-move-idol]");
+        if (moveGroupBtn) {
+          const id = moveGroupBtn.dataset.moveIdol;
+          const dir = Number(moveGroupBtn.dataset.moveDir);
+          const idx = state.idols.findIndex((i) => i.id === id);
+          const targetIdx = idx + dir;
+          if (idx >= 0 && targetIdx >= 0 && targetIdx < state.idols.length) {
+            const temp = state.idols[idx];
+            state.idols[idx] = state.idols[targetIdx];
+            state.idols[targetIdx] = temp;
+            saveState();
+            renderAll();
+          }
+          return;
+        }
         const delGroupBtn = e.target.closest("[data-del-idol]");
         if (delGroupBtn) {
           if (state.idols.length <= 1) {
@@ -3098,10 +3935,16 @@
 
       function renderRateTrendChart() {
         if (typeof Chart === "undefined") return;
-        const hist = Array.isArray(state.ratesHistory) ? state.ratesHistory : [];
+        const allHist = Array.isArray(state.ratesHistory) ? state.ratesHistory : [];
+        let hist = allHist;
+        if (selectedRateRange === "7") hist = allHist.slice(-7);
+        else if (selectedRateRange === "30") hist = allHist.slice(-30);
+
         const emptyEl = document.getElementById("rateTrendEmpty");
+        const statsEl = document.getElementById("rateTrendStats");
         const hasValid = selectedRateChartCur && hist.length > 0;
         emptyEl.classList.toggle("hidden", Boolean(hasValid));
+        if (statsEl) statsEl.classList.toggle("hidden", !hasValid);
 
         if (rateTrendChart) {
           rateTrendChart.destroy();
@@ -3110,9 +3953,23 @@
         if (!hasValid) return;
 
         const cur = selectedRateChartCur;
+        const digits = cur === "KRW" || cur === "JPY" ? 4 : 3;
         const labels = hist.map((h) => h.date.slice(5).replace("-", "/"));
-        const values = hist.map((h) => Number(h.rates?.[cur] ?? 0));
-        const themeColor = "#45496a";
+        const values = hist.map((h) => Number(h.rates?.[cur] ?? 0)).filter((v) => !Number.isNaN(v));
+        const plotValues = hist.map((h) => Number(h.rates?.[cur] ?? 0));
+
+        if (statsEl && values.length > 0) {
+          const minV = Math.min(...values);
+          const maxV = Math.max(...values);
+          const avgV = values.reduce((a, b) => a + b, 0) / values.length;
+          document.getElementById("rateStatMin").textContent = minV.toFixed(digits);
+          document.getElementById("rateStatAvg").textContent = avgV.toFixed(digits);
+          document.getElementById("rateStatMax").textContent = maxV.toFixed(digits);
+        }
+
+        const isDark = document.body.getAttribute("data-theme") === "obsidian_dark";
+        const gridColor = isDark ? "rgba(255,255,255,0.08)" : "#edf0f4";
+        const tickColor = isDark ? "#9aa3b2" : "#64748b";
 
         const ctx = document.getElementById("rateTrendChart").getContext("2d");
         rateTrendChart = new Chart(ctx, {
@@ -3121,7 +3978,7 @@
             labels,
             datasets: [{
               label: `1 ${cur} 折合 TWD`,
-              data: values,
+              data: plotValues,
               borderColor: getComputedStyle(document.body).getPropertyValue("--accent").trim() || "#96c0de",
               backgroundColor: getComputedStyle(document.body).getPropertyValue("--accent-soft").trim() || "#c6def0",
               fill: true,
@@ -3135,22 +3992,23 @@
             maintainAspectRatio: false,
             scales: {
               y: {
-                grid: { color: "#edf0f4" },
+                grid: { color: gridColor },
                 ticks: {
+                  color: tickColor,
                   font: { size: 10 },
                   callback: (v) => Number(v).toFixed(cur === "KRW" ? 4 : 2)
                 }
               },
               x: {
                 grid: { display: false },
-                ticks: { font: { size: 10 } }
+                ticks: { color: tickColor, font: { size: 10 } }
               }
             },
             plugins: {
               legend: { display: false },
               tooltip: {
                 callbacks: {
-                  label: (c) => ` 1 ${cur} = ${Number(c.raw).toFixed(cur === "KRW" ? 4 : 3)} TWD`
+                  label: (c) => ` 1 ${cur} = ${Number(c.raw).toFixed(digits)} TWD`
                 }
               }
             }
@@ -3168,8 +4026,8 @@
           state.ratesHistory.push(snapshot);
         }
         state.ratesHistory.sort((a, b) => a.date.localeCompare(b.date));
-        if (state.ratesHistory.length > 30) {
-          state.ratesHistory = state.ratesHistory.slice(-30);
+        if (state.ratesHistory.length > 90) {
+          state.ratesHistory = state.ratesHistory.slice(-90);
         }
       }
 
@@ -3263,6 +4121,33 @@
 
       document.getElementById("btnFetchRates").addEventListener("click", () => {
         fetchDailyRates(false);
+      });
+
+      document.getElementById("ratesManageList").addEventListener("input", (e) => {
+        if (!e.target.matches("[data-rate-cur]")) return;
+        ratesDirty = true;
+        const dot = document.getElementById("ratesDirtyDot");
+        const saveBtn = document.getElementById("btnSaveRates");
+        if (dot) dot.classList.remove("hidden");
+        if (saveBtn) saveBtn.classList.remove("opacity-75");
+      });
+
+      document.getElementById("btnToggleAddCurrency").addEventListener("click", () => {
+        const form = document.getElementById("formAddCurrency");
+        const btn = document.getElementById("btnToggleAddCurrency");
+        const willOpen = form.classList.contains("hidden");
+        form.classList.toggle("hidden", !willOpen);
+        btn.querySelector("span").textContent = willOpen ? "收合新增幣別" : "新增其他幣別";
+      });
+
+      document.getElementById("rateRangeSeg").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-rate-range]");
+        if (!btn) return;
+        selectedRateRange = btn.dataset.rateRange;
+        document.querySelectorAll("#rateRangeSeg [data-rate-range]").forEach((el) => {
+          el.classList.toggle("seg-active", el.dataset.rateRange === selectedRateRange);
+        });
+        renderRateTrendChart();
       });
 
       document.getElementById("rateChartCurrency").addEventListener("change", (e) => {
@@ -3644,7 +4529,15 @@
       // Init
       // Mobile Floating Action Button
       const fabAdd = document.getElementById("mobileFabAdd");
-      if (fabAdd) fabAdd.addEventListener("click", () => openEntryModal(null));
+      if (fabAdd) fabAdd.addEventListener("click", () => {
+        if (state.idols.length === 0) {
+          showToast("請先到「設定」新增至少一個團體");
+          activeTab = "settings";
+          renderAll();
+          return;
+        }
+        openEntryModal(null);
+      });
 
       // Mobile Settings Accordion (keeps desktop permanently expanded)
       const settingsCards = Array.from(document.querySelectorAll("#viewSettings > div"));
@@ -3680,7 +4573,80 @@
       if (!state.ratesLastUpdated || !state.ratesLastUpdated.startsWith(getTodayStr())) {
         fetchDailyRates(true);
       }
+
+      // Desktop polish: KPI card jump, dblclick edit, active filter counter, back-to-top
+      function updateResetFilterBadge() {
+        const btn = document.getElementById("btnResetFilters");
+        if (!btn) return;
+        let count = 0;
+        if (filters.month !== "all") count++;
+        if (filters.idol !== "all") count++;
+        if (filters.member !== "all") count++;
+        if (filters.category !== "all") count++;
+        if (filters.status !== "all") count++;
+        if (filters.itemStatus !== "all") count++;
+        if ((filters.search || "").trim() !== "") count++;
+        btn.textContent = count > 0 ? `重設篩選 (${count})` : "重設篩選";
+        btn.classList.toggle("has-active-filters", count > 0);
+      }
+
+      document.querySelectorAll('#viewDashboard .kpi-card[data-kpi-jump]').forEach((card) => {
+        card.addEventListener("click", () => {
+          if (window.innerWidth < 768) return;
+          const target = card.dataset.kpiJump;
+          if (target === "income" || target === "pending") {
+            filters.status = target;
+            const fs = document.getElementById("filterStatus");
+            if (fs) fs.value = target;
+          } else {
+            filters.status = "all";
+            const fs = document.getElementById("filterStatus");
+            if (fs) fs.value = "all";
+          }
+          activeTab = "ledger";
+          renderAll();
+          updateResetFilterBadge();
+          if (target === "pending") showToast("已篩選：待付尾款紀錄");
+          else if (target === "income") showToast("已篩選：已出售／回血紀錄");
+        });
+      });
+
+      document.getElementById("ledgerTableBody")?.addEventListener("dblclick", (e) => {
+        if (window.innerWidth < 768) return;
+        if (e.target.closest("button, a, input, select, [data-toggle-secondpay]")) return;
+        const tr = e.target.closest("tr[data-entry-id]");
+        if (!tr) return;
+        const entry = state.entries.find((x) => x.id === tr.dataset.entryId);
+        if (entry && typeof openEntryModal === "function") openEntryModal(entry);
+      });
+
+      ["filterMonth", "filterMember", "filterCategory", "filterStatus", "filterItemStatus", "searchInput"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("change", () => setTimeout(updateResetFilterBadge, 0));
+        if (id === "searchInput") el.addEventListener("input", () => setTimeout(updateResetFilterBadge, 0));
+      });
+      document.getElementById("filterIdolMenu")?.addEventListener("click", () => setTimeout(updateResetFilterBadge, 0));
+      document.getElementById("idolQuickChips")?.addEventListener("click", () => setTimeout(updateResetFilterBadge, 0));
+      document.getElementById("btnResetFilters")?.addEventListener("click", () => setTimeout(updateResetFilterBadge, 0));
+      updateResetFilterBadge();
+
+      const backTopBtn = document.getElementById("btnBackToTop");
+      if (backTopBtn) {
+        window.addEventListener("scroll", () => {
+          const show = window.innerWidth >= 768 && window.scrollY > 360;
+          backTopBtn.classList.toggle("opacity-0", !show);
+          backTopBtn.classList.toggle("pointer-events-none", !show);
+          backTopBtn.classList.toggle("translate-y-2", !show);
+        }, { passive: true });
+        backTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+      }
+
     })();
-  </script>
+      </script>
+  <!-- Desktop Back-to-top button -->
+  <button type="button" id="btnBackToTop" aria-label="回到頂部" title="回到頂部" class="hidden md:flex fixed bottom-6 right-6 z-30 w-10 h-10 rounded-full border border-slate-200 bg-white/95 hover:bg-slate-50 text-slate-600 shadow-md items-center justify-center opacity-0 pointer-events-none translate-y-2 transition-all duration-200">
+    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
 </body>
 </html>
