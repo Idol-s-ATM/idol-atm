@@ -1177,7 +1177,7 @@
         <div class="space-y-1.5">
           <label for="settingBudget" class="block text-[11px] font-semibold text-slate-500">每月追星預算 (TWD)</label>
           <div class="flex items-center gap-2">
-            <input id="settingBudget" type="number" inputmode="decimal" min="0" step="500" class="focus-accent flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm tabular-nums" />
+            <input id="settingBudget" type="number" inputmode="decimal" min="0" step="500" placeholder="尚未設定預算" class="focus-accent flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm tabular-nums" />
             <button id="btnSaveBudget" class="btn-accent px-4 py-2 rounded-xl text-sm font-semibold">儲存</button>
           </div>
         </div>
@@ -1871,7 +1871,7 @@
           appTitle: "偶像的ATM",
           appSubtitle: "追星記帳・成員・代購二補管理",
           theme: "obsidian_dark",
-          budget: 10000,
+          budget: 0,
           currencies: { ...DEFAULT_CURRENCIES },
           rates: {
             TWD: 1,
@@ -2667,7 +2667,7 @@
 
         document.getElementById("settingAppTitle").value = state.appTitle || "偶像的ATM";
         document.getElementById("settingAppSubtitle").value = typeof state.appSubtitle === "string" ? state.appSubtitle : "追星記帳・成員・代購二補管理";
-        document.getElementById("settingBudget").value = state.budget;
+        document.getElementById("settingBudget").value = state.budget > 0 ? state.budget : "";
 
         // Groups & Members management cards
         document.getElementById("idolManageList").innerHTML = state.idols.map((i, idx) => `
